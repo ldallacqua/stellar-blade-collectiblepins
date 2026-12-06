@@ -38,6 +38,12 @@ work stopped and what to do next.**
    - modify UMG widgets **only inside a Blueprint Tick hook**, never from `ExecuteInGameThread`,
      `LoopAsync` or a key bind callback;
    - never compare game objects with `==` — compare `obj:GetAddress()`;
+   - never keep a game object from one tick to the next: keep its address and get it again
+     from a fresh actor list (streaming and GC free objects, and `IsValid()` on a freed one
+     crashes);
+   - pass `ExecuteInGameThread` the same pre-created function every time, never call it from
+     inside the game thread, and reuse one out table per `GetAllActorsOfClass` /
+     `GetAllWidgetsOfClass` call site: this UE4SS keeps both forever (ENGINE §11);
    - never call `FindAllOf`/`FindFirstOf`/`StaticFindObject` blindly in a loop (each miss
      costs ~0.4 s of frozen game); cache failures;
    - never read arbitrary property types generically; never `LoadAsset` while a map is loading;

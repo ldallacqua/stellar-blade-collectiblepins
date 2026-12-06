@@ -29,6 +29,14 @@ measuring.
 3. Work that must touch game objects but not widgets, such as reading the save, can run from
    `ExecuteInGameThread`. The mod still queues the save read into the tick through
    `shared.pendingJob`, to be safe.
+4. **Never call `ExecuteInGameThread` from inside the game thread** (inside another
+   `ExecuteInGameThread` action or a hook callback). UE4SS appends to `m_game_thread_actions` while
+   `process_event_hook` iterates that list with `remove_if` (LuaMod.cpp:3508) and then reads freed
+   memory. A dev probe that queued 3000 calls from inside one crashed the game (HISTORY #25).
+5. **Each `ExecuteInGameThread` call leaks the function passed to it** (§11). Pass the same
+   pre-created function every time, never a new closure. Periodic reads (the live pass) run from
+   the compass Tick hook through `shared.gameTick`. While that tick is stopped (game paused in a
+   menu or reading a document), `main.lua` falls back to one `ExecuteInGameThread` per second.
 
 ## 2. Hooks
 
@@ -108,8 +116,9 @@ rate limit.
 | `FindAllOf(cls)` / `FindFirstOf(cls)` | ~400–550 ms | Walks every UObject. Use rarely: one save read per load, and a PC fallback at most every 60 s. |
 | `StaticFindObject(path)`, **path missing** | ~380 ms | Never probe blindly. Cache failures (`triedPath` in `ui.lua`). |
 | `StaticFindObject(path)`, found | ~0 | |
+| `StaticFindObject(actor path)` (a level actor, found) | ~344 ms | Not cheap for actors: use `GetAllActorsOfClass` and compare names. |
 | `WidgetBlueprintLibrary:GetAllWidgetsOfClass(pc, out, cls, true)` | ~0.1 ms | Top-level widgets only. Out items are `RemoteUnrealParam`. |
-| `GameplayStatics:GetAllActorsOfClass(pc, cls, out)` | ~0 ms | Used for `SBWorldMapVolume` and `SBZoneEnvActor` (180 actors in Xion, < 1 ms). |
+| `GameplayStatics:GetAllActorsOfClass(pc, cls, out)` | ~0.3 ms + ~4 µs per actor taken out of the list | Used for `SBWorldMapVolume` and `SBZoneEnvActor` (180 actors in Xion; 308 in Terras Áridas, ~1.7 ms). **Reuse one out table per call site** (§11). |
 | Reading `EnvSpawnAlias` + `StateTagName` + location of 180 env actors | 13 ms | `live.lua` spreads the names over ticks and reads states only near the player. |
 | `actor:GetActorBounds(false, o, e, false)` | ~0 | Pass Lua tables as out params. |
 | `panel:RemoveChildAt(i)` from the end | ~0.1 ms each | 29k removals took about 2 s in batches. |
@@ -261,3 +270,33 @@ local slot = canvas:AddChildToCanvas(w)       -- CanvasPanelSlot: SetAnchors/Set
 - Call a setter only when the value changed. Cache `shown`, `text`, position and scale per widget.
 - Never leave a background watcher polling the game or the log aggressively. The user felt
   stutter from a watcher script once.
+
+## 11. Memory: what this UE4SS keeps forever
+
+Measured on 2026-12-06 (`devcmds/test_outparam_leak.lua`, a heap probe run before and after
+`collectgarbage("collect")` twice, and the UE4SS source of 47477f8). The mod's Lua heap had
+reached 336 MB in Terras Áridas, and incremental GC steps of up to 113 ms landed inside a live pass
+(Lua 5.4 sweep work counts objects, so a bloated heap makes every allocation burst pay for a long
+sweep).
+
+| What | Retained | Rule |
+|---|---|---|
+| Array out param (`GetAllActorsOfClass`, `GetAllWidgetsOfClass`): a new Lua table per call | The table and everything UE4SS put in it, forever: ~85 KB per call for 308 actors | One fixed table per call site, emptied (`for i = #t, 1, -1 do t[i] = nil end`) before each call. Then 0 KB per call after the first fill. |
+| `ExecuteInGameThread(fn)` | `fn` stays in the Lua registry: `luaL_ref` for the function is never released (only the thread ref is, LuaMod.cpp ~3528). A new closure per call kept ~170–330 bytes | Always pass the same function, created once. Then only a ~16-byte registry slot per call. |
+| `RegisterHook` callback dispatch | Nothing measurable | |
+| Garbage (not retained) per `GetAllActorsOfClass` with a reused table, 308 actors | 77 KB for the list, +72 KB for `:get()` on every item, +12 KB for an address map (`devcmds/probe_alloc.lua`) | Ask for the list only when needed (`live.lua` reads only new addresses at reindex). |
+| Struct input params (tables passed by value) | Nothing measurable | |
+
+After the fixes: heap ~2 MB; longest live pass ~9–12 ms (was 113 ms); growth 0.02–0.03 KB/s in the
+Lobby and 0.00–0.18 KB/s idle in a world. `live.stats()` keeps the longest pass with the KB the GC freed
+during it (`maxGcFreedKB`), so a GC spike shows up there (`devcmds/live_cost.lua`); measure the
+heap with `devcmds/heap_now.lua`.
+
+What remains is GC work, not a leak: the default incremental GC finishes a whole cycle inside the
+pass that allocates (a 308-actor list is ~160 KB of garbage), so the longest pass is ~9–12 ms once per
+cycle. Lowering the step multiplier to 25 or 5 did not spread it (measured). The lever that works is
+allocating less: `live.lua` asks for the list only when it needs one.
+
+Never retain wrappers of game objects across ticks either: streaming and GC can free the object, and
+even `IsValid()` on a freed one crashes UE4SS (HISTORY #23). Keep the address, and get the object
+again from a fresh actor list.

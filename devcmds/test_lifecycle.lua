@@ -112,7 +112,7 @@ local function loading() return upv(shared.worldReady, "mapLoading") end
 local observer, liveLoop
 for _, l in ipairs(loops) do
     if l.ms == 1000 and not observer then observer = l.f end
-    if l.ms == 100 then liveLoop = l.f end
+    if l.ms == 250 then liveLoop = l.f end -- reserva da leitura ao vivo (jogo pausado)
 end
 check("laços registrados", observer ~= nil and liveLoop ~= nil and shared ~= nil)
 local function observe(dt, w, dreal)
@@ -160,9 +160,22 @@ check("bússola presa de novo", counts.attach > attach0)
 check("worldReady volta", shared.worldReady() == true)
 liveLoop()
 check("leitura ao vivo volta", counts.live > live0)
+-- Caminho principal: o tick da bússola chama shared.gameTick; a reserva só entra quando ele para.
+local lv = counts.live
+clock.t = clock.t + 0.05; shared.gameTick(clock.t)
+check("tick do jogo respeita 0,1 s", counts.live == lv)
+clock.t = clock.t + 0.06; shared.gameTick(clock.t)
+check("tick do jogo lê depois de 0,1 s", counts.live == lv + 1)
+liveLoop()
+check("reserva não lê com o tick do jogo ativo", counts.live == lv + 1)
+clock.t = clock.t + 1.1; liveLoop()
+check("reserva lê com o tick do jogo parado", counts.live == lv + 2)
 
 -- 3. Um LoadMap post sozinho não destrava; mundo novo no mesmo endereço recomeça a conta.
 hooks.pre()
+local lvT = counts.live
+clock.t = clock.t + 5; shared.gameTick(clock.t); liveLoop()
+check("tick do jogo e reserva não leem durante a troca", counts.live == lvT)
 hooks.post()
 check("post sozinho não destrava", loading() == true and hasLog("ciclo: #2 LoadMap post"))
 observe(1, ta, 0) -- mundo antigo, relógio alto e parado

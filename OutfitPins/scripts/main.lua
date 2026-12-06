@@ -297,113 +297,138 @@ local function readSaves()
         findMs, (ok and not full) and " (sem save completo)" or "")
 end
 
+-- Cada ExecuteInGameThread deste UE4SS (47477f8) deixa a função passada presa para sempre no
+-- registro do Lua: o func_ref de LuaMod.cpp nunca é solto. Uma closure nova por chamada fica
+-- inteira na memória (~330 bytes esta, com seus upvalues; medido em 2026-12-06). Por isso as
+-- chamadas periódicas passam sempre a mesma função, criada uma vez: sobra uma entrada de
+-- registro por chamada (~16 bytes). Nunca chame ExecuteInGameThread de dentro do game thread
+-- (de uma função já agendada ou de um gancho): o UE4SS cresce a fila de ações enquanto a
+-- percorre e lê memória liberada (crash de 2026-12-06 com 3000 chamadas num comando de dev).
+local function observeOnce()
+    -- Conferido aqui, na thread do jogo: a troca pode ter começado com a chamada na fila.
+    if mapLoading then
+        worldReady = false
+        local ok, err = pcall(watchLoad)
+        if not ok then lifeLog("#%d erro ao conferir o mundo: %s", loadGen, tostring(err)) end
+        checking = false
+        return
+    end
+    worldReady = false
+    pcall(function()
+        local viewport = getViewport()
+        local w = viewport and viewport.World
+        -- Mundo que some ou troca sem LoadMap pre nem InitGameState (um callback que não
+        -- chegou) também é troca: suspende e espera o mundo seguinte firmar.
+        if not (w and w:IsValid()) then
+            if worldAddress then beginLoad("mundo sumiu sem aviso") else suspendWorld() end
+            return
+        end
+        local address = w:GetAddress()
+        if address ~= worldAddress and worldAddress then beginLoad("mundo trocou sem aviso"); return end
+        if address ~= worldAddress then
+            suspendWorld()
+            local name = w:GetFullName()
+            worldAddress = address
+            current.worldPath, current.worldAlias = worldAliasFromName(name)
+            local n = current.worldAlias and byWorld[current.worldAlias] and #byWorld[current.worldAlias] or 0
+            log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
+            if loadGen > 0 then lifeLog("#%d mundo reconhecido (+%.2f s)", loadGen, sinceLoad()) end
+            worldEnteredAt = os.time()
+            idleSince = nil
+            ctxBusy = false
+            if current.worldPath and current.worldPath:find("Lobby") then fullSinceLobby = false end
+            armed = not fullSinceLobby
+        end
+        if not (current.worldAlias and byWorld[current.worldAlias]) then return end
+        local p = getPc()
+        local pawn = p and p.Pawn
+        if not (pawn and pawn:IsValid()) then idleSince = nil; return end
+        -- Só olha os ponteiros de contexto (barato); nunca lê o save enquanto estão ativos.
+        local busy = #tracker.contextSaves() > 0
+        if busy ~= ctxBusy then
+            ctxBusy = busy
+            if busy then
+                ctxSince = os.time()
+                log("save: jogo carregando/gravando (%d s no mapa)", os.time() - worldEnteredAt)
+            else
+                log("save: jogo livre (%d s no mapa, ocupado por %d s)", os.time() - worldEnteredAt, os.time() - ctxSince)
+                saveWatch.poke() -- o arquivo deve ter mudado: olha já
+                if not fullSinceLobby and not armed and not saveWatch.ok() then
+                    armed = true
+                    log("save: nova tentativa de leitura depois da gravação")
+                end
+            end
+        end
+        worldReady = not busy and os.time() - worldEnteredAt >= LIVE_START_AFTER
+        if worldReady then
+            ui.attach(p)
+            if okM then pcall(mappins.attach, p) end
+        end
+        if not armed or saveWatch.ok() then return end
+        if os.time() - worldEnteredAt < SCAN_AFTER then return end
+        if busy then idleSince = nil; return end
+        idleSince = idleSince or os.time()
+        if os.time() - idleSince < IDLE_BEFORE_READ then return end
+        armed = false
+        -- Ler o save também no tick seguro, quando houver um.
+        if ui.hasTick() then
+            local scheduledWorld = worldAddress
+            shared.pendingJob = function()
+                if worldAddress == scheduledWorld and isCurrentWorldReady() then readSaves() end
+            end
+        else
+            readSaves()
+        end
+    end)
+    checking = false
+end
+
 LoopAsync(1000, function()
     if checking then return false end
     checking = true
-    ExecuteInGameThread(function()
-        -- Conferido aqui, na thread do jogo: a troca pode ter começado com a chamada na fila.
-        if mapLoading then
-            worldReady = false
-            local ok, err = pcall(watchLoad)
-            if not ok then lifeLog("#%d erro ao conferir o mundo: %s", loadGen, tostring(err)) end
-            checking = false
-            return
-        end
-        worldReady = false
-        pcall(function()
-            local viewport = getViewport()
-            local w = viewport and viewport.World
-            -- Mundo que some ou troca sem LoadMap pre nem InitGameState (um callback que não
-            -- chegou) também é troca: suspende e espera o mundo seguinte firmar.
-            if not (w and w:IsValid()) then
-                if worldAddress then beginLoad("mundo sumiu sem aviso") else suspendWorld() end
-                return
-            end
-            local address = w:GetAddress()
-            if address ~= worldAddress and worldAddress then beginLoad("mundo trocou sem aviso"); return end
-            if address ~= worldAddress then
-                suspendWorld()
-                local name = w:GetFullName()
-                worldAddress = address
-                current.worldPath, current.worldAlias = worldAliasFromName(name)
-                local n = current.worldAlias and byWorld[current.worldAlias] and #byWorld[current.worldAlias] or 0
-                log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
-                if loadGen > 0 then lifeLog("#%d mundo reconhecido (+%.2f s)", loadGen, sinceLoad()) end
-                worldEnteredAt = os.time()
-                idleSince = nil
-                ctxBusy = false
-                if current.worldPath and current.worldPath:find("Lobby") then fullSinceLobby = false end
-                armed = not fullSinceLobby
-            end
-            if not (current.worldAlias and byWorld[current.worldAlias]) then return end
-            local p = getPc()
-            local pawn = p and p.Pawn
-            if not (pawn and pawn:IsValid()) then idleSince = nil; return end
-            -- Só olha os ponteiros de contexto (barato); nunca lê o save enquanto estão ativos.
-            local busy = #tracker.contextSaves() > 0
-            if busy ~= ctxBusy then
-                ctxBusy = busy
-                if busy then
-                    ctxSince = os.time()
-                    log("save: jogo carregando/gravando (%d s no mapa)", os.time() - worldEnteredAt)
-                else
-                    log("save: jogo livre (%d s no mapa, ocupado por %d s)", os.time() - worldEnteredAt, os.time() - ctxSince)
-                    saveWatch.poke() -- o arquivo deve ter mudado: olha já
-                    if not fullSinceLobby and not armed and not saveWatch.ok() then
-                        armed = true
-                        log("save: nova tentativa de leitura depois da gravação")
-                    end
-                end
-            end
-            worldReady = not busy and os.time() - worldEnteredAt >= LIVE_START_AFTER
-            if worldReady then
-                ui.attach(p)
-                if okM then pcall(mappins.attach, p) end
-            end
-            if not armed or saveWatch.ok() then return end
-            if os.time() - worldEnteredAt < SCAN_AFTER then return end
-            if busy then idleSince = nil; return end
-            idleSince = idleSince or os.time()
-            if os.time() - idleSince < IDLE_BEFORE_READ then return end
-            armed = false
-            -- Ler o save também no tick seguro, quando houver um.
-            if ui.hasTick() then
-                local scheduledWorld = worldAddress
-                shared.pendingJob = function()
-                    if worldAddress == scheduledWorld and isCurrentWorldReady() then readSaves() end
-                end
-            else
-                readSaves()
-            end
-        end)
-        checking = false
-    end)
+    ExecuteInGameThread(observeOnce)
     return false
 end)
 
--- Ao vivo: estado dos objetos perto de você, 10 vezes por segundo, no game thread (anda também
--- com o jogo pausado, lendo um documento). Só leituras (live.lua).
+-- Ao vivo: estado dos objetos perto de você, 10 vezes por segundo, no game thread. Só leituras
+-- (live.lua).
+-- O caminho principal é o tick seguro da bússola: ui.lua chama shared.gameTick a cada ~33 ms
+-- de dentro do gancho no Tick da personagem, que já roda no game thread. Cada
+-- ExecuteInGameThread deste UE4SS (47477f8) deixa a função presa para sempre no registro do Lua:
+-- o func_ref de LuaMod.cpp nunca é solto, só o da thread. Isso dá ~170 bytes por chamada, e 10
+-- chamadas por segundo eram ~1,9 KB/s (medido em 2026-12-06). Com o jogo pausado (menus,
+-- lendo um documento) esse tick para; aí um ExecuteInGameThread por segundo continua lendo.
+local LIVE_EVERY, LIVE_FALLBACK_EVERY = 0.1, 1.0
 local okL = live.init({ tracker = tracker, log = log, markers = db.markers })
 log("ao vivo: %s", okL and "ok" or "classe SBZoneEnvActor não encontrada")
 if okL then
-    local liveBusy, liveErr = false, 0
-    LoopAsync(100, function()
-        if liveBusy or not worldReady then return false end
-        liveBusy = true
-        local scheduledWorld = worldAddress
-        ExecuteInGameThread(function()
-            local ok, err = pcall(function()
-                -- A troca pode ter começado depois que a chamada entrou na fila.
-                if worldAddress ~= scheduledWorld or not isCurrentWorldReady() then return end
-                local p = getPc()
-                if p and #tracker.contextSaves(p) == 0 then live.tick(p, current.worldAlias) end
-            end)
-            if not ok then
-                liveErr = liveErr + 1
-                if liveErr <= 5 then log("ao vivo: erro: %s", tostring(err)) end
-            end
-            liveBusy = false
+    local lastLive, liveErr, liveBusy = -math.huge, 0, false
+    local function runLive()
+        lastLive = os.clock()
+        local ok, err = pcall(function()
+            if not isCurrentWorldReady() then return end
+            local p = getPc()
+            if p and #tracker.contextSaves(p) == 0 then live.tick(p, current.worldAlias) end
         end)
+        if not ok then
+            liveErr = liveErr + 1
+            if liveErr <= 5 then log("ao vivo: erro: %s", tostring(err)) end
+        end
+    end
+    shared.gameTick = function(now)
+        if worldReady and now - lastLive >= LIVE_EVERY then runLive() end
+    end
+    local scheduledWorld
+    local function liveFallback()
+        -- A troca pode ter começado, ou o tick da bússola ter voltado, com a chamada na fila.
+        if worldAddress == scheduledWorld and os.clock() - lastLive >= LIVE_FALLBACK_EVERY then runLive() end
+        liveBusy = false
+    end
+    LoopAsync(250, function()
+        if liveBusy or not worldReady or os.clock() - lastLive < LIVE_FALLBACK_EVERY then return false end
+        liveBusy = true
+        scheduledWorld = worldAddress
+        ExecuteInGameThread(liveFallback) -- sempre a mesma função (veja observeOnce)
         return false
     end)
 end
@@ -413,43 +438,47 @@ RegisterKeyBind(Key.F6, function()
     log("bússola e pins: %s", shared.enabled and "ligados" or "desligados")
 end)
 
-RegisterKeyBind(Key.F7, function()
-    ExecuteInGameThread(function()
-        local line = os.date() .. " " .. describePlayer() .. "\n"
-        writeFile("positions.txt", line, "a")
-        log("posição: %s", line)
-    end)
-end)
+local function logPosition()
+    local line = os.date() .. " " .. describePlayer() .. "\n"
+    writeFile("positions.txt", line, "a")
+    log("posição: %s", line)
+end
+RegisterKeyBind(Key.F7, function() ExecuteInGameThread(logPosition) end) -- mesma função sempre
 
 -- Ferramentas de desenvolvimento ------------------------------------------------
 
 if readFile("dev.txt") then
     local env = setmetatable({ writeFile = writeFile, log = log, db = db, tracker = tracker, ui = ui, live = live, shared = shared, current = current, scriptDir = scriptDir, outDir = outDir, getPc = getPc }, { __index = _G })
-    local busy = false
+    local busy, pendingCode = false, nil
+    -- Sempre a mesma função (veja observeOnce); o código vem por pendingCode.
+    local function runCmd()
+        local code = pendingCode
+        pendingCode = nil
+        local buf = {}
+        env.out = function(...)
+            local parts = {}
+            for i = 1, select("#", ...) do parts[#parts + 1] = tostring((select(i, ...))) end
+            buf[#buf + 1] = table.concat(parts, "\t")
+        end
+        local t0 = os.clock()
+        local chunk, cerr = load(code, "cmd", "t", env)
+        if not chunk then buf[#buf + 1] = "ERRO de compilacao: " .. tostring(cerr)
+        else
+            local ok, err = pcall(chunk)
+            if not ok then buf[#buf + 1] = "ERRO: " .. tostring(err) end
+        end
+        buf[#buf + 1] = string.format("-- fim (%.2fs)", os.clock() - t0)
+        writeFile("cmd_result.txt", table.concat(buf, "\n") .. "\n")
+        busy = false
+    end
     LoopAsync(1000, function()
         if busy then return false end
         local code = readFile("cmd.lua")
         if not code then return false end
         os.remove(outDir .. "cmd.lua")
         busy = true
-        ExecuteInGameThread(function()
-            local buf = {}
-            env.out = function(...)
-                local parts = {}
-                for i = 1, select("#", ...) do parts[#parts + 1] = tostring((select(i, ...))) end
-                buf[#buf + 1] = table.concat(parts, "\t")
-            end
-            local t0 = os.clock()
-            local chunk, cerr = load(code, "cmd", "t", env)
-            if not chunk then buf[#buf + 1] = "ERRO de compilacao: " .. tostring(cerr)
-            else
-                local ok, err = pcall(chunk)
-                if not ok then buf[#buf + 1] = "ERRO: " .. tostring(err) end
-            end
-            buf[#buf + 1] = string.format("-- fim (%.2fs)", os.clock() - t0)
-            writeFile("cmd_result.txt", table.concat(buf, "\n") .. "\n")
-            busy = false
-        end)
+        pendingCode = code
+        ExecuteInGameThread(runCmd)
         return false
     end)
     writeFile("cmd_ready.txt", os.date() .. "\n")
