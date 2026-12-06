@@ -1,16 +1,19 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06. Active branch: `feat/all-collectibles`. The transition guard
-is deployed for diagnosis and still needs a resume signal that Stellar Blade reliably emits.
+Last updated: 2026-12-06. Active branch: `feat/all-collectibles`. The world-transition
+fix is committed and deployed to the game folder. It passed a simulated test in the game's
+Lua. **It has not been tested in game yet**: the game that was running still had the old
+code loaded.
 
 ## Read this first when resuming
 
-1. **Fix the world-transition resume before adding features.** Two Xion → Terras Áridas
-   (Wasteland) trips crashed with earlier OutfitPins builds. With OutfitPins disabled,
-   the same trip succeeded and we saved a reusable Terras Áridas checkpoint. With the
-   current guard enabled, **Continue from that checkpoint reached Terras Áridas and the
-   process stayed responsive, but the compass never returned**. The guard was still latched
-   after loading. See "World transition incident" for the exact evidence and next test.
+1. **Verify the world-transition fix in game before adding features.** Two Xion → Terras
+   Áridas (Wasteland) trips crashed with earlier builds. Later, Continue into Terras Áridas
+   left the old guard latched, and the compass never returned. Root cause of the latch:
+   this UE4SS build delivers each LoadMap callback only to the first mod that registered it.
+   `BPModLoaderMod` registers LoadMap post before OutfitPins, so our post never ran. The fix
+   ends a transition only on positive evidence that the new world is ticking. Run tests A
+   and B in "World transition fix" below, in that order.
 2. **Finish validating live pickups.** Documents, loose Fada, gear box `048`, supply box
    `046`, and a vending-machine can passed in Xion before the transition work. Recheck the
    HUD and the map after the lifecycle fix. The locked Cyrus chest `132` correctly kept its
@@ -97,31 +100,84 @@ boxes. These are baseline observations.
 | Xion → Terras Áridas | OutfitPins enabled with the original mod configuration | Crash. Local UE4SS symbols point to remote object property access (`UObjectBase::IsA`). |
 | Xion → Terras Áridas | First OutfitPins guard. ConsoleEnablerMod and CheatManagerEnablerMod disabled | Crash. Local symbols point to `UObject::IsUnreachable` during a Lua `IsValid()` check. |
 | Xion → Terras Áridas | OutfitPins and both auxiliary mods disabled | Entered Terras Áridas. Saved and verified the reusable checkpoint. |
-| Continue → Terras Áridas | Current LoadMap guard. OutfitPins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
+| Continue → Terras Áridas | Old LoadMap guard. OutfitPins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
+| Continue → Terras Áridas | Fix below. Same mod config | **Pending (test A).** |
+| Xion → Terras Áridas | Fix below. Same mod config, Xion 00:48 base | **Pending (test B).** |
 
 Both crash stacks ran inside a Lua callback dispatched from ProcessEvent. The exact Lua call
-is unconfirmed. The current guard suspends world-dependent mod work at LoadMap pre, clears
-cached actor and widget references, and checks the world address again before queued work.
-After the last run, a read-only dev command inspected `shared.worldReady` with
-`debug.getupvalue`. It found `mapLoading=true`, `worldReady=false`,
-`worldAddress=nil`, both current world fields nil, and `shared.enabled=true`. The pre
-callback latched the guard, and the configured post callback did not clear it on this path.
-The latch blocks the world observer, compass, map pin updates and live actor reads.
-The save watcher can still read the disk.
+is unconfirmed. Since the previous session, LoadMap pre suspends world-dependent work, clears
+cached actor and widget references, and queued work checks the world address again.
 
-Next session:
+### Diagnosis (2026-12-06, read-only, in the running game)
 
-1. Start in `OutfitPins/scripts/main.lua`. Verify the order and delivery of LoadMap pre,
-   LoadMap post and InitGameState using bounded logs and scalar Lua state. Read no remote hook
-   parameters. Use positive evidence of a new, stable world before accessing actor references
-   or widgets again. A timeout alone can expire while the world is still loading.
-2. Before a restart, tell the player, get approval and verify the active save is idle. Start
-   with the current Terras Áridas checkpoint. Choose Continue and verify the log identifies
-   the new world, the HUD Tick attaches, the compass appears and the map draws the pins.
-3. Reproduce the original Xion → Terras Áridas route on the test base. Also check the return
-   to Xion if available. Keep the auxiliary mod config fixed during the comparison. Verify
-   the game stays responsive and the compass, map pins and live tracking recover after travel.
-   Confirm a pickup and the three hover zoom levels once the mod resumes normally.
+- After Continue, `mapLoading=true`, `worldReady=false` and `worldAddress=nil` were still
+  set about 15 minutes later. So the LoadMap pre callback ran and our post callback never did.
+- Cause: in this UE4SS build each LoadMap callback reaches only the first mod that registered
+  it. This is upstream issue #1142, fixed by PR #1143 in Jan 2026, long after 47477f8.
+  `BPModLoaderMod` (`Mods/BPModLoaderMod/Scripts/main.lua:292`) is enabled, loads before
+  OutfitPins and registers `RegisterLoadMapPostHook`. No earlier mod registers a pre hook.
+- Lua hooks present in this build: LoadMap, InitGameState, BeginPlay and EndPlay pre/post.
+  There is no EngineTick, ActorTick or ViewportTick hook. `HookBeginPlay = 0`.
+- `GameplayStatics:GetRealTimeSeconds(viewport world)` read 913 s and then 916 s in Terras
+  Áridas, about 1 ms per call. The world path `E03_WasteLand_P` maps to `WasteLandA`.
+
+### World transition fix (`main.lua`, committed, deployed, not tested in game)
+
+- **Start:** LoadMap pre. InitGameState pre/post are fallbacks, and so is a world that changes
+  or disappears in the 1 s loop. Each start increments the transition number,
+  sets `mapLoading`, and clears the caches of `live`, `ui`, `mappins` and **`icons`**. The
+  icon cache called `IsValid()` on textures cached from the old world, which is the same
+  pattern as crash 2.
+- **End:** during the transition the 1 s loop only samples the persistent roots: cached
+  engine → `GameViewport` → `World`, plus `GetRealTimeSeconds` of that world. This clock
+  advances only in `UWorld::Tick`, which never runs inside LoadMap, and it starts at 0 for a
+  new world. The transition ends when the same world has advanced 2 s (`SETTLE_SECONDS`). A
+  LoadMap post alone does not end it. Then the normal path recognizes the world and waits the
+  usual 8 s before attaching the compass. Total: about 10–12 s after the world starts ticking.
+- `mappins.lua` now checks the map Tick hook in each world and registers it again only if
+  the UFunction address changed. `onTick` ignores a second call in the same frame. It is
+  unknown whether this build keys Blueprint hooks by pointer or by name.
+- Lifecycle log lines start with `ciclo: #N`. They show the callback or sample and the
+  seconds since the transition began, with at most 150 lines per session. The parameters
+  are never read.
+- `devcmds/test_lifecycle.lua` passed 38 checks in the game's Lua. It covers no early release
+  while the clock is stopped, release after 2 s of ticking, a post that comes alone, a new
+  world at the same address, a world that changes or disappears without a callback, no world
+  access during the transition, icon cache reset, and map hook re-registration with frame
+  deduplication.
+
+### In-game tests (ask before closing the game; confirm the save is idle first)
+
+**Test A: Continue in Terras Áridas.** The active save is in Terras Áridas. In the session
+that was running on 2026-12-06, the save watcher saw only the arrival autosave, with
+`+0 novos`. A restore of `StellarBladeSave00_TerrasAridas.sav` is optional for this test. Start the game and choose Continue. Expected log, in this order (the
+numbers can shift if the Lobby's own InitGameState is counted as #1):
+
+```
+[OutfitPins] mundo: /Game/Lobby/Lobby -> LobbyWorld (0 marcadores)
+[OutfitPins] ciclo: #1 LoadMap pre: troca de mapa começou; ...
+[OutfitPins] ciclo: #1 viewport ... / InitGameState pre / InitGameState post
+[OutfitPins] ciclo: #1 viewport aponta para outro mundo (relógio do mundo em 0.0 s; ...)
+[OutfitPins] ciclo: #1 mundo estável: ... LoadMap post não veio; retomando (+X s)
+[OutfitPins] mundo: /Game/Art/BG/WorldMap/E03_WasteLand_P/E03_WasteLand_P -> WasteLandA (N marcadores)
+[OutfitPins] bússola atualizada pelo tick de ... / bússola presa ao HUD: ...
+[OutfitPins] pins do mapa: ligados            (after opening the menu → Mapa)
+```
+
+The player checks that the compass appears and that the map shows pins and hover labels.
+Record the `ciclo:` order and times in this file.
+
+**Test B: Xion → Terras Áridas trip.** Close the game only with approval and an idle save.
+Restore `test-base/StellarBladeSave00_0048.sav` (DEV-WORKFLOW), set its date to now, then
+delete `out/collected.txt`. Start the game, choose Continue (Xion), confirm the compass, then
+travel to Terras Áridas the same way as in the crashed runs. Expected: no crash, a
+`ciclo: #N LoadMap pre` → `mundo estável` → `-> WasteLandA` sequence, the compass back, map
+pins with hover at the three zoom levels, and a live pickup that vanishes. If
+`pins do mapa: o Tick do mapa mudou de endereço` appears, the class was reloaded and the new
+hook took over. Check the return to Xion too, if the route allows it.
+
+If the game crashes, analyze the minidump (DEV-WORKFLOW) and compare the last `ciclo:` line
+with the stack.
 
 The active test save was left in Terras Áridas. Both repeatable test saves are held under
 `Mods/OutfitPins/out/test-base/` outside UE4SS's rotating `SaveBackup` folder.

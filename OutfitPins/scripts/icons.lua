@@ -114,6 +114,18 @@ function M.ready()
     return ok
 end
 
+-- Troca de mapa: uma textura guardada pode ser coletada junto com o mundo antigo (o HUD que a
+-- segurava some), e até IsValid() num objeto já liberado derruba o UE4SS. Esquece as achadas
+-- (achar de novo um caminho que existe custa ~0) e volta a conferir o sentinela no mundo novo.
+-- As que faltaram continuam marcadas, para não pagar de novo ~0,4 s por caminho.
+-- Só Lua: pode ser chamada de qualquer callback.
+function M.resetWorld()
+    for rel, v in pairs(cache) do
+        if v then cache[rel] = nil end
+    end
+    if ok then ok, tries, lastTry = nil, 0, -math.huge end
+end
+
 -- Textura da categoria, ou nil (aí vale o losango colorido).
 function M.texture(cat)
     if not ok then return nil end

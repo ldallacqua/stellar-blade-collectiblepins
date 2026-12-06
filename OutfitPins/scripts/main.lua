@@ -68,6 +68,7 @@ local function suspendWorld()
     live.reset()
     ui.resetWorld()
     mappins.resetWorld()
+    icons.resetWorld()
 end
 
 local function worldAliasFromName(fullName)
@@ -75,30 +76,115 @@ local function worldAliasFromName(fullName)
     return path, path and db.worlds[path] or nil
 end
 
--- A notificação de LoadMap chega antes de a engine destruir os objetos do mapa antigo.
--- Os callbacks só limpam o estado Lua. O mundo e o controle são lidos do viewport atual.
-if RegisterLoadMapPreHook and RegisterLoadMapPostHook then
-    RegisterLoadMapPreHook(function()
-        mapLoading = true
-        suspendWorld()
-    end)
-    RegisterLoadMapPostHook(function() mapLoading = false end)
+-- Troca de mapa ------------------------------------------------------------------
+-- Durante a troca, o mundo antigo é destruído e coletado, e até IsValid() numa referência
+-- guardada dele já derrubou o jogo. Então, do começo da troca até o mundo novo estar
+-- comprovadamente rodando, mapLoading fica ligado: nada de atores, widgets ou referências
+-- guardadas; só a leitura do save no disco continua.
+--
+-- Começo: LoadMap pre (ou InitGameState, se o pre não vier). Fim: NÃO dá para usar o
+-- LoadMap post. Este UE4SS (v3.0.1, 47477f8) entrega cada callback de LoadMap só ao primeiro
+-- mod que o registrou (issue #1142 do UE4SS, corrigida depois), e o BPModLoaderMod registra
+-- o post antes de nós: o nosso nunca roda, e a trava ficou presa em Terras Áridas.
+-- Prova do fim: o tempo real do mundo (GameplayStatics.GetRealTimeSeconds) só anda dentro de
+-- UWorld::Tick, que não roda durante o LoadMap; um mundo novo começa do zero. Quando o mesmo
+-- mundo é visto andando SETTLE_SECONDS do próprio relógio, o carregamento acabou e ele está
+-- estável. Um prazo sozinho não serve: ele pode acabar com o mundo ainda carregando.
+-- Os callbacks não leem os parâmetros (objetos remotos da troca), só mudam estado Lua e
+-- registram a ordem em que chegaram (linhas "ciclo:" no log).
+local SETTLE_SECONDS = 2
+local loadGen, initGen, postGen = 0, -1, -1 -- troca atual; a do último InitGameState post / LoadMap post
+local loadStartedAt, worldBeforeLoad = 0, nil
+local LIFE_LOG_MAX = 150
+local lifeLogs = 0
+local function lifeLog(fmt, ...)
+    if lifeLogs >= LIFE_LOG_MAX then return end
+    lifeLogs = lifeLogs + 1
+    log("ciclo: " .. fmt, ...)
+    if lifeLogs == LIFE_LOG_MAX then log("ciclo: limite de linhas desta sessão atingido") end
 end
-RegisterInitGameStatePostHook(suspendWorld)
+local function sinceLoad() return os.clock() - loadStartedAt end
+
+local function beginLoad(source)
+    loadGen = loadGen + 1
+    if not mapLoading then worldBeforeLoad = worldAddress end
+    loadStartedAt = os.clock()
+    mapLoading = true
+    suspendWorld()
+    lifeLog("#%d %s: troca de mapa começou; bússola, pins e leitura ao vivo suspensos", loadGen, source)
+end
+
+if RegisterLoadMapPreHook then
+    RegisterLoadMapPreHook(function() beginLoad("LoadMap pre") end)
+end
+if RegisterLoadMapPostHook then
+    RegisterLoadMapPostHook(function()
+        postGen = loadGen
+        lifeLog("#%d LoadMap post (+%.2f s)", loadGen, sinceLoad())
+    end)
+end
+RegisterInitGameStatePreHook(function()
+    if not mapLoading then beginLoad("InitGameState pre"); return end
+    lifeLog("#%d InitGameState pre (+%.2f s)", loadGen, sinceLoad())
+end)
+RegisterInitGameStatePostHook(function()
+    if not mapLoading then beginLoad("InitGameState post") end
+    initGen = loadGen
+    suspendWorld()
+    lifeLog("#%d InitGameState post (+%.2f s)", loadGen, sinceLoad())
+end)
 
 -- O Engine vive durante todo o processo. O viewport, o mundo e o controle podem trocar
 -- no carregamento; os objetos desses três não são guardados entre as chamadas.
 local GameplayStatics = StaticFindObject("/Script/Engine.Default__GameplayStatics")
 local engine, nextEngineSearch = nil, 0
-local function getViewport()
-    if mapLoading then return nil end
+local function findEngine()
     if not engine and os.time() >= nextEngineSearch then
         nextEngineSearch = os.time() + 60
         local found = FindFirstOf("Engine")
         if found and found:IsValid() then engine = found end
     end
-    local viewport = engine and engine.GameViewport
+    return engine
+end
+
+local function getViewport()
+    if mapLoading then return nil end
+    local e = findEngine()
+    local viewport = e and e.GameViewport
     if viewport and viewport:IsValid() then return viewport end
+end
+
+-- Durante a troca o laço do mundo só faz isto: Engine -> viewport -> mundo para onde o
+-- viewport aponta agora (o próprio motor zera esse ponteiro antes de coletar o mundo antigo)
+-- e o tempo real desse mundo. Nada guardado de antes. A busca geral pelo Engine (se ainda não
+-- foi achado) espera o InitGameState do mundo novo, depois da coleta do antigo.
+local settle = nil -- { gen, addr, base, real }: amostras do mesmo mundo nesta troca
+local function watchLoad()
+    local e = engine or (initGen == loadGen and findEngine()) or nil
+    local viewport = e and e.GameViewport
+    local w = viewport and viewport:IsValid() and viewport.World or nil
+    if not (w and w:IsValid()) then
+        if settle then lifeLog("#%d viewport sem mundo (+%.2f s)", loadGen, sinceLoad()) end
+        settle = nil
+        return
+    end
+    local addr = w:GetAddress()
+    local real = GameplayStatics:GetRealTimeSeconds(w)
+    local s = settle
+    -- Outro mundo, outra troca ou relógio que voltou (mundo novo no mesmo endereço): recomeça.
+    if not (s and s.gen == loadGen and s.addr == addr and real >= s.real) then
+        settle = { gen = loadGen, addr = addr, base = real, real = real }
+        lifeLog("#%d viewport aponta para %s mundo (relógio do mundo em %.1f s; +%.2f s)", loadGen,
+            addr == worldBeforeLoad and "o mesmo" or "outro", real, sinceLoad())
+        return
+    end
+    s.real = real
+    if real - s.base < SETTLE_SECONDS then return end
+    settle = nil
+    mapLoading = false
+    lifeLog("#%d mundo estável: andou %.1f s desde a primeira amostra; InitGameState post %s, LoadMap post %s; retomando (+%.2f s)",
+        loadGen, real - s.base, initGen == loadGen and "veio" or "não veio",
+        postGen == loadGen and "veio" or "não veio", sinceLoad())
 end
 
 local function getPc()
@@ -212,15 +298,29 @@ local function readSaves()
 end
 
 LoopAsync(1000, function()
-    if checking or mapLoading then return false end
+    if checking then return false end
     checking = true
     ExecuteInGameThread(function()
+        -- Conferido aqui, na thread do jogo: a troca pode ter começado com a chamada na fila.
+        if mapLoading then
+            worldReady = false
+            local ok, err = pcall(watchLoad)
+            if not ok then lifeLog("#%d erro ao conferir o mundo: %s", loadGen, tostring(err)) end
+            checking = false
+            return
+        end
         worldReady = false
         pcall(function()
             local viewport = getViewport()
             local w = viewport and viewport.World
-            if not (w and w:IsValid()) then suspendWorld(); return end
+            -- Mundo que some ou troca sem LoadMap pre nem InitGameState (um callback que não
+            -- chegou) também é troca: suspende e espera o mundo seguinte firmar.
+            if not (w and w:IsValid()) then
+                if worldAddress then beginLoad("mundo sumiu sem aviso") else suspendWorld() end
+                return
+            end
             local address = w:GetAddress()
+            if address ~= worldAddress and worldAddress then beginLoad("mundo trocou sem aviso"); return end
             if address ~= worldAddress then
                 suspendWorld()
                 local name = w:GetFullName()
@@ -228,6 +328,7 @@ LoopAsync(1000, function()
                 current.worldPath, current.worldAlias = worldAliasFromName(name)
                 local n = current.worldAlias and byWorld[current.worldAlias] and #byWorld[current.worldAlias] or 0
                 log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
+                if loadGen > 0 then lifeLog("#%d mundo reconhecido (+%.2f s)", loadGen, sinceLoad()) end
                 worldEnteredAt = os.time()
                 idleSince = nil
                 ctxBusy = false

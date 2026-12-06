@@ -407,7 +407,13 @@ local function update(map)
     if state.color and state.word then updateLegend(counts, n, blocked) end
 end
 
+-- Se o Tick do mapa acabar com dois ganchos (registrado de novo depois de uma troca de mapa,
+-- num UE4SS que guarda o gancho pelo nome), a segunda chamada do mesmo quadro não faz nada.
+local lastTickAt = -math.huge
 local function onTick(ctx)
+    local now = os.clock()
+    if now - lastTickAt < 0.002 then return end
+    lastTickAt = now
     local ok, err = pcall(function()
         if not state.worldReady or state.worldReady() then update(unwrap(ctx)) end
     end)
@@ -417,12 +423,13 @@ local function onTick(ctx)
     end
 end
 
--- Chamado a cada segundo pelo laço principal. O gancho no Tick do mapa é registrado na
--- primeira vez que o menu do jogo está aberto (aí a classe do mapa certamente já carregou;
--- procurar um caminho que ainda não existe custa ~0,4 s, então nunca tentamos às cegas).
+-- Chamado a cada segundo pelo laço principal. O gancho no Tick do mapa é conferido na
+-- primeira vez que o menu do jogo está aberto em cada mundo (aí a classe do mapa certamente já
+-- carregou; procurar um caminho que ainda não existe custa ~0,4 s, então nunca tentamos às
+-- cegas). A troca de mapa pode coletar e recarregar a classe do mapa em outro endereço, e o
+-- gancho antigo pode não valer para a função nova: aí ele é registrado de novo.
 function M.attach(p)
     if hooked then return end
-    if _G.OUTFITPINS_MAP_HOOKED then hooked = true; return end -- já registrado nesta sessão
     local top = {}
     wbl:GetAllWidgetsOfClass(p, top, uwClass, true)
     local menuOpen = false
@@ -434,13 +441,18 @@ function M.attach(p)
     hooked = true
     local fn = StaticFindObject(MAP_TICK)
     if not (fn and fn:IsValid()) then log("pins do mapa: Tick do mapa não encontrado") return end
+    local addr = fn:GetAddress()
+    local prev = _G.OUTFITPINS_MAP_HOOKED -- endereço da função com gancho (true: cópia antiga, sem endereço)
+    if prev == addr or prev == true then _G.OUTFITPINS_MAP_HOOKED = addr; return end
     -- O gancho chama a versão instalada mais recente (troca a quente pelo canal de dev).
     RegisterHook(MAP_TICK, function(ctx) local f = _G.OUTFITPINS_MAP_TICK; if f then f(ctx) end end)
-    _G.OUTFITPINS_MAP_HOOKED = true
-    log("pins do mapa: ligados")
+    _G.OUTFITPINS_MAP_HOOKED = addr
+    if prev then log("pins do mapa: o Tick do mapa mudou de endereço com a troca; gancho registrado de novo")
+    else log("pins do mapa: ligados") end
 end
 
 function M.resetWorld()
+    hooked = false
     c, lastFull, vols = nil, 0, {}
 end
 

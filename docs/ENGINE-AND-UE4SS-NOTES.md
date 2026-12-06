@@ -38,7 +38,14 @@ measuring.
   know its class is loaded**, e.g. the map tick only once `WB_GameMenu_Master_C` is on screen.
 - Hooks cannot practically be unregistered. To hot-reload code behind a hook, register a thin
   wrapper that calls `_G.SOME_FUNCTION`, then swap `_G.SOME_FUNCTION`. `mappins.lua` does this with
-  `_G.OUTFITPINS_MAP_TICK` and `_G.OUTFITPINS_MAP_HOOKED`.
+  `_G.OUTFITPINS_MAP_TICK` and `_G.OUTFITPINS_MAP_HOOKED`. The latter holds the address of the
+  hooked map Tick UFunction.
+- Unverified: whether this build keys a Blueprint hook by the UFunction pointer or by its name.
+  World travel can collect a widget or pawn class and load it again at another address. So
+  `ui.lua` and `mappins.lua` check the Tick function again in each world. They register it
+  again only if its address changed, and both ignore a second call in the same frame. A
+  `pins do mapa: o Tick do mapa mudou de endereço` line after travel means the class was
+  reloaded.
 - **Coroutines created by the mod cannot call UE4SS functions.** `print` from inside one failed
   with `The lua state '0x...' has no instance inside lua_instances unordered map` (2026-12-06).
   Do only pure Lua inside a coroutine, and call `print`, game objects, etc. outside it.
@@ -60,10 +67,30 @@ measuring.
   `IconUnHover`, `IconHoveredEvent`, `IconUnhoveredEvent`, `PlayMoveSound`.
 - During world travel, a cached object's `IsValid()` call can itself fault inside UE4SS
   if the object has already been released. The LoadMap pre hook clears Lua references
-  before travel. Its companion post callback did not release the guard when continuing
-  into Terras Áridas. See HANDOFF for the diagnostic. Keep the hook parameters unread
-  while investigating. Any resume path needs to establish that a new world has settled
-  before touching world-owned objects or widgets.
+  before travel, including the icon texture cache (`icons.resetWorld`).
+- **This UE4SS build delivers each LoadMap callback only to the first mod that registered
+  it** (upstream issue #1142, fixed in Jan 2026 by PR #1143, long after 47477f8).
+  `BPModLoaderMod` (enabled, loaded before OutfitPins) registers `RegisterLoadMapPostHook`,
+  so **our LoadMap post callback never runs**. Our LoadMap pre does run, because no earlier
+  mod registers a pre hook. That is why the old guard stayed latched in Terras Áridas
+  (`mapLoading=true` after Continue). Do not rely on LoadMap post. Enabling another mod with
+  a LoadMap pre hook before OutfitPins would also silence our pre; `main.lua` then falls back
+  to InitGameState pre/post and to noticing the world change in its 1 s loop.
+- Lua hooks available in this build (checked in game, 2026-12-06): LoadMap, InitGameState,
+  BeginPlay and EndPlay pre/post, `RegisterHook`, `NotifyOnNewObject`. **No** EngineTick,
+  AActorTick or GameViewportClientTick Lua hooks. `HookBeginPlay = 0` in the settings, so
+  BeginPlay hooks do not fire.
+- **Positive evidence that a new world finished loading:**
+  `GameplayStatics:GetRealTimeSeconds(world)` returns the world's `RealTimeSeconds`. It
+  advances only inside `UWorld::Tick` (also while paused) and starts at 0 for a new world.
+  `UWorld::Tick` never runs inside `LoadMap`. So the same world seen advancing N seconds of
+  its own clock has finished loading and has been ticking for N seconds. Read it from the
+  persistent roots only: cached `UGameEngine` → `GameViewport` → `World`. The engine resets
+  `GameViewport.World` through the world context before it collects the old world. Measured
+  in Terras Áridas: about 1 ms per read. `main.lua` waits for 2 s of world clock
+  (`SETTLE_SECONDS`), then for the usual 8 s before attaching the compass.
+- Read no hook parameters in lifecycle callbacks. Each `ciclo:` log line records a callback or
+  a world sample with the transition number and the seconds since it began.
 
 ## 3. Object identity: never use `==`
 

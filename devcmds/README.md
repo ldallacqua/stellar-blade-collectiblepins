@@ -26,6 +26,7 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `spy_mapsound.lua` | Hooks the map BP's `IconHover`/`IconUnHover`/... and logs pointer position, pan, zoom → `outspy_sound.txt` | Safe now. **An earlier version with native hooks on engine sound functions CRASHED the game** |
 | `probe_sounds.lua` | Lists loaded UI sound assets (`FindAllOf` SoundCue/SoundWave) → `outsounds_ui.txt` | ~1 s freeze; stable world only. Not run yet |
 | `test_savefile.lua` | Pure-Lua test of `savefile.lua` on a copy of the save in `out\test\copy.sav`: same lines as `savestate.js` → `out\test\savefile_state.txt`, then watcher + `tracker.applySave` counts per world. Never prints the save path | Safe |
+| `test_lifecycle.lua` | Pure-Lua test of the world-transition lifecycle: loads `out\test\main.lua`, `icons.lua` and `mappins.lua` in a sandbox where every UE4SS function is a fake and other globals (including `_G`) are blocked. It simulates LoadMap/InitGameState, the viewport world and its clock. 38 checks passed on 2026-12-06 | Safe (no game object, no hook) |
 | `test_tracker.lua` | Pure-Lua test of `tracker.lua` + `collect_db.lua` loaded from `out\test\`, with a state file. No hooks, no game objects | Safe |
 | `probe_text.lua` | Text and string-table experiments | Safe |
 | `probe_save.lua` | Reads the in-memory save step by step, logging each step to `out/probe.txt` first | Only in the save window (~9–20 s after entering a world) |
