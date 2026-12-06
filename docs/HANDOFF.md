@@ -38,8 +38,10 @@ boxes. These are baseline observations.
   restart. Checked with a screenshot at the opened box: the remaining nearest label is
   the document roughly 3 m away.
 - Opening and leaving the passcode panel on `096` went through `WaitPuzzle`, `On`, `Close`,
-  then `WaitPuzzle`. The player still saw its marker while the panel was open. The
-  requested `132` remains pending. Neither of these interactions is a confirmed opening.
+  then `WaitPuzzle`. The same locked interaction on `132` went through `Close`,
+  `On`, `Close`, then `WaitPuzzle`, with its actor valid throughout. The marker
+  stayed on the compass while the keypad was open. The code from Tommy's memory
+  stick in Cyrus's side quest is needed to test an actual opening.
 - Fada's marker actor stayed valid and `Off` throughout the pickup. The save subsequently
   confirmed the can. A normal loose can has a separate `BP_Item_Can_C` pickup actor
   (observed for Dionísio C); its known FName array `Arguemnts` supplies the three digits
@@ -49,8 +51,9 @@ boxes. These are baseline observations.
   the save confirms it. Nine checks with simulated actors passed in the game's Lua runtime.
   Verified after restarting with the 00:48 test base: Fada vanished from the compass immediately,
   and the mod logged Can_003 as picked live before the save watcher reported a new write.
-- Still to test: the actual opening of `132` (the side-quest box for Cyrus) and check
-  the equipment box with the new build. Then check map hover at zoom 1.5 and 2.5, followed
+- Still to test: the actual opening of `132` once the quest supplies the code, and
+  a fresh opening of equipment box `048` with the new build. Check map hover at
+  zoom 1.5 and 2.5 when the user is ready, followed
   by bosses/elites and Tumblers, and lastly the map hover sound.
 - The user decided to start a new playthrough. The repeatable 00:48 test base is
   now stored as `Mods/OutfitPins/out/test-base/StellarBladeSave00_0048.sav`, outside
