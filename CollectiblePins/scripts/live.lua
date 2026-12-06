@@ -32,17 +32,27 @@ local REINDEX_EVERY = 5         -- s: atores entram e saem com o streaming do mu
 -- sumiu) ficam, então meio segundo de atraso não perde nada; a janela curta das latas tem a
 -- própria checagem a cada tick.
 local ENV_EVERY = 0.5
-local INDEX_PER_PASS = 30          -- objetos lidos por passada (o mesmo orçamento por chamada de antes)
+-- Objetos lidos por passada. Cada passada paga a lista inteira (~1,5 ms com 308 atores) e cada
+-- objeto lido custa ~15 µs: com 30, o reindex completo de Terras Áridas levava 11 passadas (~33
+-- ms a cada minuto); com 80, 4 passadas de ~3 ms (medido em 2026-12-06, docs/PERFORMANCE.md).
+local INDEX_PER_PASS = 80
 -- O reindex só lê os endereços que não estavam na lista anterior: reler os 308 atores de Terras
 -- Áridas, 30 por passada, mantinha uma lista nova a cada passada o tempo todo, e cada lista deixa
 -- ~85 KB de lixo (uma coleta completa a cada ~12 s, com picos de ~10 ms na passada). Um endereço
 -- pode ser reaproveitado por outro ator entre duas listas, então a cada FULL_REINDEX_EVERY todos
 -- são lidos de novo.
 local FULL_REINDEX_EVERY = 60
-local WATCH_RADIUS = 40 * 100   -- 40 m, em unidades do jogo
+-- Pegar, ler ou abrir pede chegar a poucos metros do objeto. Com 40 m, ficar perto de um
+-- marcador que ainda não dá para pegar pedia a lista inteira de atores duas vezes por segundo.
+local WATCH_RADIUS = 20 * 100   -- 20 m, em unidades do jogo
 local GONE_RADIUS = 10 * 100    -- objeto que some com você a até 10 m: você pegou (latas somem)
 
-local CAN_SCAN_EVERY = 1
+-- Latas soltas: a lista de itens (com a classe de cada ator) é pedida de novo quando você andou
+-- CAN_RESCAN_MOVE desde a última busca, ou a cada CAN_RESCAN_EVERY. As latas não andam; só o
+-- streaming do mundo muda o que está carregado, e ele acompanha você.
+local CAN_SCAN_EVERY = 2
+local CAN_RESCAN_EVERY = 10
+local CAN_RESCAN_MOVE = 25 * 100
 local CAN_PICKUP_RADIUS = 5 * 100
 
 local GS, cls, itemCls
@@ -56,10 +66,17 @@ local world
 local stats = { changes = 0, indexed = 0, actors = 0, envLists = 0, passMs = 0, maxPassMs = 0, maxGcFreedKB = 0, maxAt = "", maxHeapKB = 0 }
 
 local canWorlds, canActors, nextCanScan = {}, {}, -math.huge -- canActors: { addr, alias, x, y, z }
+local lastCanScan, canScanX, canScanY = -math.huge, nil, nil
+local perf = { mark = function() end }
+-- Posição de um ator (main.lua passa uma que lê propriedades em vez de chamar a função do jogo).
+local location = function(a) local l = a:K2_GetActorLocation(); return l.X, l.Y, l.Z end
+local ppos = { X = 0, Y = 0, Z = 0 } -- posição da personagem nesta chamada (reaproveitada)
 
 function M.init(opts)
     tracker = opts.tracker
     log = opts.log or log
+    if opts.perf then perf = opts.perf end
+    if opts.location then location = opts.location end
     GS = StaticFindObject("/Script/Engine.Default__GameplayStatics")
     cls = StaticFindObject("/Script/SB.SBZoneEnvActor")
     for _, m in ipairs(opts.markers or {}) do
@@ -69,24 +86,30 @@ function M.init(opts)
     return GS ~= nil and GS:IsValid() and cls ~= nil and cls:IsValid()
 end
 
-local function str(v)
-    local ok, s = pcall(function() return v:ToString() end)
+local function toStr(v) return v:ToString() end
+local function str(v) -- função fixa no pcall: lida para cada ator indexado e cada vizinho
+    local ok, s = pcall(toStr, v)
     return ok and s or nil
 end
 
 -- Tabelas de saída das buscas, uma por classe, reaproveitadas (veja o topo). Entre uma busca e
 -- outra elas ainda seguram os embrulhos da busca anterior, mas ninguém lê nada delas.
 local envOut, itemOut = {}, {}
+-- Mapas endereço -> ator, um por classe, esvaziados a cada busca em vez de recriados.
+local envAlive, itemAlive = {}, {}
+
+local function getFirst(list) return list[1]:get() end
 
 -- Atores da classe vivos nesta chamada: endereço -> objeto. Os objetos só valem até o fim da
 -- chamada atual ao game thread; nunca guarde um deles.
-local function aliveActors(p, class, list)
-    local alive, n = {}, 0
+local function aliveActors(p, class, list, alive)
+    local n = 0
+    for k in pairs(alive) do alive[k] = nil end
     for i = #list, 1, -1 do list[i] = nil end
     GS:GetAllActorsOfClass(p, class, list)
     if #list == 0 then return alive, 0 end
     -- Os itens da lista de saída vêm embrulhados (RemoteUnrealParam): o ator sai com :get().
-    local wrapped = pcall(function() return list[1]:get() end)
+    local wrapped = pcall(getFirst, list)
     for i = 1, #list do
         local a = list[i]
         if wrapped then a = a:get() end
@@ -114,14 +137,15 @@ local function indexSome(alive)
                 if not base and tracker.envStateOf then base = tracker.envStateOf(m.id) end
                 -- O marcador pode vir de coordenadas locais de outro nível. A distância da
                 -- interação vem do ator no mundo (a caixa 048 ficava 320 m fora do alcance).
-                local pos = a:K2_GetActorLocation()
+                local px, py, pz = location(a)
                 -- Quando a máquina não está na coleta de posições, o ator carregado da lata
                 -- fica junto dela e dá uma posição no mundo.
-                if m.vending and not m.x and (pos.X ~= 0 or pos.Y ~= 0 or pos.Z ~= 0) then
-                    m.x, m.y, m.z = pos.X, pos.Y, pos.Z
+                if m.vending and not m.x and (px ~= 0 or py ~= 0 or pz ~= 0) then
+                    m.x, m.y, m.z = px, py, pz
+                    if tracker.touch then tracker.touch() end
                 end
                 index[alias] = {
-                    addr = addr, ms = ms, x = pos.X, y = pos.Y, z = pos.Z,
+                    addr = addr, ms = ms, x = px, y = py, z = pz,
                     last = base or str(a.StateTagName),
                 }
             end
@@ -157,19 +181,27 @@ end
 local function checkLooseCans(p, playerPos, now)
     if not (itemCls and canWorlds[world]) then return end
     local alive -- lista nova de itens, pedida no máximo uma vez nesta chamada
-    if now >= nextCanScan then
-        nextCanScan = now + CAN_SCAN_EVERY
+    local moved = not canScanX
+    if not moved then
+        local dx, dy = playerPos.X - canScanX, playerPos.Y - canScanY
+        moved = dx * dx + dy * dy >= CAN_RESCAN_MOVE * CAN_RESCAN_MOVE
+    end
+    if now >= nextCanScan and (moved or now - lastCanScan >= CAN_RESCAN_EVERY) then
+        local t0 = os.clock()
+        nextCanScan, lastCanScan = now + CAN_SCAN_EVERY, now
+        canScanX, canScanY = playerPos.X, playerPos.Y
         canActors = {}
-        alive = aliveActors(p, itemCls, itemOut)
+        alive = aliveActors(p, itemCls, itemOut, itemAlive)
         for addr, actor in pairs(alive) do
             if actor:GetClass():GetFName():ToString() == "BP_Item_Can_C" then
                 local alias = canItemAlias(actor)
                 if alias and not tracker.has(alias) then
-                    local pos = actor:K2_GetActorLocation()
-                    canActors[#canActors + 1] = { addr = addr, alias = alias, x = pos.X, y = pos.Y, z = pos.Z }
+                    local cx, cy, cz = location(actor)
+                    canActors[#canActors + 1] = { addr = addr, alias = alias, x = cx, y = cy, z = cz }
                 end
             end
         end
+        perf.mark("live:latas", os.clock() - t0)
     end
 
     -- O ator do marcador fica Off. A lata coletável se oculta com a interação ainda ativa
@@ -178,7 +210,7 @@ local function checkLooseCans(p, playerPos, now)
     for _, can in ipairs(canActors) do
         local dx, dy, dz = can.x - playerPos.X, can.y - playerPos.Y, can.z - playerPos.Z
         if dx * dx + dy * dy + dz * dz <= CAN_PICKUP_RADIUS * CAN_PICKUP_RADIUS and not tracker.has(can.alias) then
-            alive = alive or aliveActors(p, itemCls, itemOut)
+            alive = alive or aliveActors(p, itemCls, itemOut, itemAlive)
             local actor = alive[can.addr]
             -- O nome do item confere que o endereço ainda é a mesma lata.
             if actor and actor.bHidden and actor.ShowInteractionRemainTime > 0
@@ -240,10 +272,41 @@ function M.reset()
     index, pending, lastIndex, lastEnv = {}, nil, -math.huge, -math.huge
     known, lastFull = {}, -math.huge
     canActors, nextCanScan = {}, -math.huge
+    lastCanScan, canScanX, canScanY = -math.huge, nil, nil
+    for k in pairs(envAlive) do envAlive[k] = nil end
+    for k in pairs(itemAlive) do itemAlive[k] = nil end
+end
+
+-- Há algo a fazer agora? Só Lua, para main.lua nem pedir o controle ao jogo quando não há.
+-- A passada nos objetos vem a cada ENV_EVERY (e com ela a busca de latas, que tem os próprios
+-- prazos); entre elas, só uma lata conhecida a menos de CAN_PICKUP_RADIUS pede a passada rápida.
+-- pl: posição da personagem lida pela bússola ({ x, y, z, at }), ou nil.
+local FRESH = 0.25
+function M.due(now, pl)
+    if now - lastEnv >= ENV_EVERY then return true end
+    if #canActors == 0 then return false end
+    if not (pl and pl.x and now - pl.at <= FRESH) then return true end
+    local r2 = CAN_PICKUP_RADIUS * CAN_PICKUP_RADIUS
+    for i = 1, #canActors do
+        local c = canActors[i]
+        local dx, dy, dz = c.x - pl.x, c.y - pl.y, c.z - pl.z
+        if dx * dx + dy * dy + dz * dz <= r2 then return true end
+    end
+    return false
+end
+
+-- Solta os atores das buscas desta chamada. Guardados até a próxima busca (segundos), eles
+-- sobreviviam às coletas pequenas do coletor geracional e só saíam numa coleta completa, de
+-- ~6 MB de uma vez (engasgo de ~7 ms, medido em 2026-12-06).
+local function releaseLists()
+    for k in pairs(envAlive) do envAlive[k] = nil end
+    for k in pairs(itemAlive) do itemAlive[k] = nil end
+    for i = #envOut, 1, -1 do envOut[i] = nil end
+    for i = #itemOut, 1, -1 do itemOut[i] = nil end
 end
 
 -- main.lua só chama depois que o mapa carrega e o contexto fica livre.
-function M.tick(p, worldAlias)
+local function tick(p, worldAlias)
     local now = os.clock()
     if worldAlias ~= world then
         M.reset()
@@ -253,7 +316,8 @@ function M.tick(p, worldAlias)
     local pawn = p and p.Pawn
     if not (pawn and pawn:IsValid()) then return end
 
-    local l = pawn:K2_GetActorLocation()
+    local l = ppos
+    l.X, l.Y, l.Z = location(pawn)
     checkLooseCans(p, l, now)
     if now - lastEnv < ENV_EVERY then return end
     lastEnv = now
@@ -261,9 +325,9 @@ function M.tick(p, worldAlias)
     local reindexDue = not pending and now - lastIndex >= REINDEX_EVERY
     if not (pending or reindexDue or anyNear(l)) then return end
 
-    local t0, kb0 = os.clock(), collectgarbage("count")
+    local t0, kb0 = os.clock(), collectgarbage("count") or 0
     if kb0 > stats.maxHeapKB then stats.maxHeapKB = kb0 end
-    local alive, n = aliveActors(p, cls, envOut)
+    local alive, n = aliveActors(p, cls, envOut, envAlive)
     stats.actors, stats.envLists = n, stats.envLists + 1
     if not pending and now - lastIndex >= REINDEX_EVERY then
         lastIndex = now
@@ -286,11 +350,18 @@ function M.tick(p, worldAlias)
     end
     if pending then indexSome(alive) end
     watchNear(alive, l)
+    perf.mark("live:objetos", os.clock() - t0)
     stats.passMs = (os.clock() - t0) * 1000
     if stats.passMs > stats.maxPassMs then
         -- Memória do Lua que caiu durante a passada: o coletor de lixo rodou dentro dela.
-        stats.maxPassMs, stats.maxGcFreedKB, stats.maxAt = stats.passMs, kb0 - collectgarbage("count"), os.date("%H:%M:%S")
+        stats.maxPassMs, stats.maxGcFreedKB, stats.maxAt = stats.passMs, kb0 - (collectgarbage("count") or kb0), os.date("%H:%M:%S")
     end
+end
+
+function M.tick(p, worldAlias)
+    local ok, err = pcall(tick, p, worldAlias)
+    releaseLists()
+    if not ok then error(err, 0) end
 end
 
 function M.stats() return stats end

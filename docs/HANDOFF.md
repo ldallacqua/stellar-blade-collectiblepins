@@ -1,5 +1,40 @@
 # HANDOFF: exactly where work stopped
 
+## Performance pass (2026-12-06, branch perf/measure-and-optimize)
+
+Done and measured in game. The method, tools, every run and what made the difference are in
+docs/PERFORMANCE.md. Standing still in Terras Áridas, frame cap 144 fps:
+
+| | Before (B1) | Now (C8) |
+|---|---|---|
+| Compass per update | 1.75 ms, ~29 times/s | ~0.25 ms |
+| Mod on the game thread | 57–61 ms/s (6%) | 7.5–9 ms/s (0.75–0.9%) |
+| Lua garbage | ~840 KB/s | 210–240 KB/s |
+| Frames with mod work vs without | — | 6.95 vs 6.94 ms on average |
+| Map zoom | ~120 fps, 12–14 ms frames (C3) | 144 fps, max 5 ms |
+| Entry hitches the mod causes | ~221 ms + ~460 ms compass build + ~80 ms first map build | 198 ms once per session (the can icon), 34 ms compass build, 49 ms first map build (game paused) |
+
+- The icons and fonts are looked up in the loading screen, where it does not show (219 ms).
+- The 2 h 50 min soak (C5) showed a flat heap (5–14 MB) and the same fps and p99 as at the start.
+- The game crashed at the end of that soak, idle in the background ("GameThread timed out
+  waiting for RenderThread"). The dump points to a GPU-side hang, not the mod (HISTORY #32).
+
+Known remaining costs (PERFORMANCE.md):
+- One ~14 ms frame a few seconds after each save write, from the collection that frees the 5 MB
+  save string.
+- The ~350–475 ms hitch on the first menu open, which is the game's own.
+- FrameProbe's own heap grows. In C8, one full collection after ten minutes took it from 21 MB to
+  7 MB: its collector barely runs, and ~12 KB/s is kept for a reason not yet found. It is a dev
+  tool that does not ship; keep its runs short.
+
+**What to test in game** (with `outperf.txt` deleted, as normal play):
+1. Continue into a world. The only thing the mod adds is one short hitch about 6 s after the
+   load, on the first entry of the session. A later entry (fast travel) should add nothing.
+2. Walk, run and fight. The compass should feel exactly like the game without the mod.
+3. Open the Map tab. The pins appear in about a tenth of a second. Zoom in and out: no fps drop.
+4. To measure: create `outperf.txt` (any tag on the first line) and read the `desempenho`
+   lines in `UE4SS.log` (docs/PERFORMANCE.md).
+
 Last updated: 2026-12-06 (afternoon, autonomous while the user was away). Active branch:
 `feat/all-collectibles`, pushed. The map and the compass now also show what enemies drop
 (Tumblers, treasure drones, bosses and elites with weapon cores), the 15 drone modules lying on the

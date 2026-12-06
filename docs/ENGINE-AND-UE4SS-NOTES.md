@@ -37,6 +37,16 @@ measuring.
    pre-created function every time, never a new closure. Periodic reads (the live pass) run from
    the compass Tick hook through `shared.gameTick`. While that tick is stopped (game paused in a
    menu or reading a document), `main.lua` falls back to one `ExecuteInGameThread` per second.
+6. **Make each mod's first `ExecuteInGameThread` call from the game thread**, in an InitGameState
+   hook, and call it from nowhere before that. The first call registers a ProcessEvent callback
+   without a lock. Made from a LoopAsync thread, it can reallocate the callback list while the
+   game thread walks it: two mods doing their first call at the same moment crashed the game at
+   start (HISTORY #26). `main.lua` and FrameProbe both do this (`primeGameThread`).
+7. **LoopAsync threads run Lua in parallel with the game thread, in the same Lua state.** Seen in
+   the perf runs: a 15 ms step of the save parse on a LoopAsync thread made no long frame.
+   `collectgarbage("count")` sometimes returns nil, which Lua does only while a finalizer runs, so
+   the collector was running on another thread. Code that reads a shared value from both sides must
+   handle nil (`perf.lua`, `live.lua`).
 
 ## 2. Hooks
 
@@ -115,7 +125,9 @@ rate limit.
 |---|---|---|
 | `FindAllOf(cls)` / `FindFirstOf(cls)` | ~400–550 ms | Walks every UObject. Use rarely: one save read per load, and a PC fallback at most every 60 s. |
 | `StaticFindObject(path)`, **path missing** | ~380 ms | Never probe blindly. Cache failures (`triedPath` in `ui.lua`). |
-| `StaticFindObject(path)`, found | ~0 | |
+| `StaticFindObject(path)`, found, **first lookup of that path in the session** | ~18 ms for an object that already exists in the loading screen; ~200–240 ms for one loaded with the world | Even for an object that has been loaded for a long time. A miss costs 120–230 ms in the loading screen, more later. Do first lookups in the loading screen (`main.lua` `prewarmLoading`); see docs/PERFORMANCE.md. |
+| `StaticFindObject(path)`, found, later lookups | ~0 | |
+| `LoadAsset(path)` of an already loaded asset | ~21 ms | Does not make the next `StaticFindObject` of that path cheap. Never during a load (§6). |
 | `StaticFindObject(actor path)` (a level actor, found) | ~344 ms | Not cheap for actors: use `GetAllActorsOfClass` and compare names. |
 | `WidgetBlueprintLibrary:GetAllWidgetsOfClass(pc, out, cls, true)` | ~0.1 ms | Top-level widgets only. Out items are `RemoteUnrealParam`. |
 | `GameplayStatics:GetAllActorsOfClass(pc, cls, out)` | ~0.3 ms + ~4 µs per actor taken out of the list | Used for `SBWorldMapVolume` and `SBZoneEnvActor` (180 actors in Xion; 308 in Terras Áridas, ~1.7 ms). **Reuse one out table per call site** (§11). |
@@ -123,6 +135,22 @@ rate limit.
 | `actor:GetActorBounds(false, o, e, false)` | ~0 | Pass Lua tables as out params. |
 | `panel:RemoveChildAt(i)` from the end | ~0.1 ms each | 29k removals took about 2 s in batches. |
 | `DataTableFunctionLibrary:GetDataTableColumnAsString` (all columns) | 0.2–2 s per table | AchievementTable, 2751 rows, took 1.9 s. |
+
+Per-call costs from `devcmds/probe_costs.lua` and `probe_rootloc.lua` (Terras Áridas,
+2026-12-06). **A UFunction call costs more on a bigger class** (the function is looked up by name),
+while a property read is cheap anywhere:
+
+| Call | Cost | Use instead |
+|---|---|---|
+| `pawn:K2_GetActorLocation()` (player character) | 514 µs | `pawn.RootComponent.RelativeLocation` when the root has no valid `AttachParent`: same value, ~18 µs with the check |
+| `envActor:K2_GetActorLocation()` | 110 µs | Same as above |
+| `pc:GetControlRotation()` | 160 µs | `cm.CameraCachePrivate.POV.Rotation` |
+| `cm:GetCameraRotation()` / `cm:GetCameraLocation()` | 71 µs each | `cm.CameraCachePrivate.POV` once, then `.Location` and `.Rotation`: 18 µs for both, same values |
+| `GS:GetPlayerController(viewport, 0)`, `GS:GetPlayerCameraManager(pc, 0)` | 31 µs | Fine at a few Hz |
+| `KismetTextLibrary:Conv_StringToText(s)` | 22 µs | Set texts only when they change |
+| An object property read (`p.Pawn`) | 4–5 µs, ~240 B of garbage | |
+| `GetAllActorsOfClass(SBZoneEnvActor)`, 308 actors | 280 µs, 79 KB of garbage | Plus `:get()` and `GetAddress()` on each: 1.72 ms, 153 KB in total |
+| `collectgarbage("collect")`, 9.7 → 2.2 MB | 3 ms | |
 
 ## 5. Reading properties safely
 
@@ -270,6 +298,18 @@ local slot = canvas:AddChildToCanvas(w)       -- CanvasPanelSlot: SetAnchors/Set
 - Call a setter only when the value changed. Cache `shown`, `text`, position and scale per widget.
 - Never leave a background watcher polling the game or the log aggressively. The user felt
   stutter from a watcher script once.
+- Prefer property reads to UFunction calls on the hot path (§4).
+- Recompute only when the inputs changed. `tracker.version()` changes with every tracker change;
+  the compass selection and the map pin list are keyed by it.
+- Every Lua allocation brings the next collection closer, and the collection runs on whichever
+  thread allocates next, often the game thread:
+  - pass static functions to `pcall`, never a new closure;
+  - reuse tables, and empty them before handing them back to the game;
+  - do not keep tables of game wrappers between passes, or they reach the old generation (§11).
+- Spread one-time work over frames:
+  - the first map pin build: 12 new pins per frame;
+  - rescaling during the zoom animation: 40 pins per frame.
+- Measure with `perf.lua` and FrameProbe (docs/PERFORMANCE.md) before and after.
 
 ## 11. Memory: what this UE4SS keeps forever
 
@@ -296,6 +336,18 @@ What remains is GC work, not a leak: the default incremental GC finishes a whole
 pass that allocates (a 308-actor list is ~160 KB of garbage), so the longest pass is ~9–12 ms once per
 cycle. Lowering the step multiplier to 25 or 5 did not spread it (measured). The lever that works is
 allocating less: `live.lua` asks for the list only when it needs one.
+
+**Generational collector (since 2026-12-06).** `main.lua` runs Lua's generational collector
+(`out/gc.txt` = `incremental` switches back, for comparison):
+- With the incremental collector the mod saw 6–7 MB cycles finishing inside one frame (~14 ms).
+- Generational mode set when the mod loads made bad early majors (8.5 and 6.2 MB), because the
+  setup data was still young. `restartGc` re-enters generational mode after the first compass
+  build, and collections stay at 1–4 MB.
+- Anything held across several minor collections is promoted to the old generation and freed only
+  by a major collection:
+  - the live reader's lists, now released after each pass (HISTORY #28);
+  - the ~5 MB save string while it is parsed over several steps (docs/PERFORMANCE.md, "Known
+    remaining costs").
 
 Never retain wrappers of game objects across ticks either: streaming and GC can free the object, and
 even `IsValid()` on a freed one crashes UE4SS (HISTORY #23). Keep the address, and get the object
