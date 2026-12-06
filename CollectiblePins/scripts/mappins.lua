@@ -251,7 +251,8 @@ local function buildLegend()
     lg.title = text(22, CYAN, FONT_MAIN, 0)
     pcall(function() lg.title.w.Font.LetterSpacing = 80 end)
     lg.title.slot:SetPosition({ X = LEGEND_L, Y = LEGEND_Y })
-    lg.title.w:SetText(state.ktl:Conv_StringToText("FALTAM AQUI"))
+    lg.title.text = state.text("legend")
+    lg.title.w:SetText(state.ktl:Conv_StringToText(lg.title.text))
     lg.total = text(30, INK, FONT_MAIN, 1)
     lg.total.slot:SetPosition({ X = LEGEND_R, Y = LEGEND_Y })
     lg.blocked = text(18, DIM, FONT_SUB, 0)
@@ -309,9 +310,10 @@ local function updateLegend(counts, total, blocked)
         for _, r in ipairs(lg.rows) do hideRow(r) end
         return
     end
+    setText(lg.title, state.text("legend")) -- o idioma pode ter mudado desde a montagem
     setText(lg.total, tostring(total))
     layoutLegend(lg, blocked > 0)
-    if blocked > 0 then setText(lg.blocked, string.format("+%d indisponíveis", blocked)) end
+    if blocked > 0 then setText(lg.blocked, string.format(state.text("unavailable"), blocked)) end
     vis(lg.blocked, blocked > 0)
     local i = 0
     for _, cat in ipairs(CAT_ORDER) do

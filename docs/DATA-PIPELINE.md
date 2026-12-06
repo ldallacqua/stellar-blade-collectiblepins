@@ -59,15 +59,21 @@ devcmds/names2.lua (+ names for new keys) ──► out/names.tsv / names_collec
     not saved;
   - then the culture is restored.
 - The game language is Portuguese (Brazil).
-- `devcmds/names_collect.lua` reads the names for everything else the collect builder needs:
-  1. Copy `data/name_keys.tsv` to `MOD\out\`. The builder writes it as `<StringTable>\t<key>`.
+- `devcmds/names_collect.lua` reads the names for everything else the collect builder needs, in
+  the game's language and in English (the same culture switch as `names2.lua`):
+  1. Copy `data/name_keys.tsv` to `MOD\out\`. The builder writes every key the database names
+     there, as `<StringTable>\t<key>`.
   2. Stand in a world and run the command through the dev channel. It writes
-     `out/names_collect.tsv` as `key\ttext` and merges with the results of a previous run.
+     `out/names_collect.tsv` as `key\ttext\tEnglish text`. Keys of a table that is not in memory
+     keep what a previous run found.
   3. Run `tools/sync-raw.ps1`, then `node tools/build-collect-db.js`. The builder must print
-     `name keys still needed: 0`.
+     `name keys still needed: 0` and `names without English text ...: 0`.
+  - The builder writes the English text as `name_en`, `title_en` and `enemy_en` next to `name`,
+    `title` and `enemy`, only when it differs. `labels.lua` picks one by the game's language.
   - The command skips a string table that is not in memory instead of loading it.
   - On 2026-12-06, in Xion, `StringTable_Records` and `ItemStringTable` were both already in
-    memory. All 379 keys took 0.06 s.
+    memory. All 379 keys took 0.06 s. Later that day, in the Wasteland, 496 keys in both
+    languages took 0.11 s, and the culture was back to `pt-BR` afterwards.
   - If the command reports a table as not loaded, open the in-game "Banco de Dados" menu once
     and run it again.
   - Enemy names come from `/Game/Local/Localize/CharacterStringTable` (keys such as

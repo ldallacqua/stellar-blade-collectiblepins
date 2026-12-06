@@ -1,0 +1,30 @@
+# Checks every push and pull request: Lua syntax of the shipped scripts, then the release archive
+# builds (uploaded as a workflow artifact, not a release).
+name: CI
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Lua syntax (Lua 5.4, as in UE4SS)
+        run: |
+          sudo apt-get install -y -qq lua5.4 >/dev/null
+          for f in CollectiblePins/scripts/*.lua; do luac5.4 -p "$f"; done
+          echo "syntax ok: $(ls CollectiblePins/scripts/*.lua | wc -l) files"
+      - name: Build the archive
+        run: node tools/package.js
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CollectiblePins-${{ github.sha }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt

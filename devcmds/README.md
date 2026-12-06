@@ -12,7 +12,8 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `dump_tables.lua` | Dumps the main tables | Has a `LoadAsset` fallback: use only in a world, idle, or remove the fallback |
 | `dump_more.lua` | More tables (quests, gifts, achievement…) | **Has LoadAsset**; never run while loading. Probably the probe that crashed once. |
 | `names.lua`, `names2.lua` | Item names from ItemStringTable, current language + English | Safe |
-| `names_collect.lua` | Names for `data/name_keys.tsv` (records + items) → `out/names_collect.tsv`. Needs `out/name_keys.tsv`. Skips string tables that are not in memory | Safe (in a world) |
+| `names_collect.lua` | Names for `data/name_keys.tsv` (records, items, enemies) in the game's language and in English → `out/names_collect.tsv` (key, text, English). Needs `out/name_keys.tsv`. Skips string tables that are not in memory | Safe (in a world); the culture switch is not saved |
+| `culture.lua` | Switches the game's language in memory (not saved) and the mod's texts with it, for English screenshots on a PT-BR install; edit `WANT` (`en` / `pt-BR`) | Safe; menus opened afterwards use the new language |
 | `probe_savemgr.lua` | Lists `GameInstance.SaveObjectManager.SaveObjectList`. It was empty when idle (2026-12-06) | Safe; aborts during load/save |
 | `probe_enum.lua` | Numeric values of `ESBObjectState` (None 0, Enable 1, Disable 2) | Safe |
 | `test_labels.lua` | Pure-Lua test of `labels.lua`: a name for every marker, no tag or passcode leaks → `out\test\labels.tsv` | Safe |

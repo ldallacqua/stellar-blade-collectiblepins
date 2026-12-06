@@ -1,5 +1,6 @@
 # Captures a window by process name with PrintWindow (works for background borderless DirectX windows).
-param([string]$ProcName = "SB-Win64-Shipping", [string]$Out)
+# Saves at half size; -Full keeps the window's resolution (release screenshots).
+param([string]$ProcName = "SB-Win64-Shipping", [string]$Out, [switch]$Full)
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
 using System;
@@ -22,6 +23,6 @@ $g = [System.Drawing.Graphics]::FromImage($bmp)
 $hdc = $g.GetHdc()
 $ok = [CapWin]::PrintWindow($h, $hdc, 3)
 $g.ReleaseHdc($hdc); $g.Dispose()
-$small = New-Object System.Drawing.Bitmap $bmp, ([int]($w / 2)), ([int]($hh / 2))
-$small.Save($Out, [System.Drawing.Imaging.ImageFormat]::Png); $small.Dispose(); $bmp.Dispose()
+if ($Full) { $small = $bmp } else { $small = New-Object System.Drawing.Bitmap $bmp, ([int]($w / 2)), ([int]($hh / 2)) }
+$small.Save($Out, [System.Drawing.Imaging.ImageFormat]::Png); $small.Dispose(); if (-not $Full) { $bmp.Dispose() }
 "$ok ${w}x$hh -> $Out"

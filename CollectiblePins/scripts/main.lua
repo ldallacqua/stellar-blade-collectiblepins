@@ -7,6 +7,7 @@
 -- resultado vai para out/cmd_result.txt.
 
 local TAG = "[CollectiblePins]"
+local VERSION = "1.0.0" -- versão da release (tools/package.js confere com a tag)
 local scriptDir = debug.getinfo(1, "S").source:match("^@?(.*[\\/])") or ".\\"
 local outDir = scriptDir .. "..\\out\\"
 
@@ -164,6 +165,36 @@ end
 -- A textura das latas (icons.lua, LATE) só existe depois que o mundo carrega: ela fica para o
 -- aquecimento da entrada. Tentar de novo durante o carregamento só somava buscas que falham
 -- (~120-230 ms cada; rodada C7).
+-- Idioma dos textos do mod: o do jogo. PT-BR fica em português, qualquer outro em inglês
+-- (labels.lua). Lido a cada carregamento de mapa (InitGameState post, no game thread: uma
+-- chamada de função do jogo, ~0,1 ms), então trocar o idioma nas opções vale a partir do próximo
+-- carregamento. out/lang.txt com "pt" ou "en" força um idioma.
+local kil = StaticFindObject("/Script/Engine.Default__KismetInternationalizationLibrary")
+local function toStr(v)
+    if type(v) == "string" then return v end
+    local ok, r = pcall(function() return v:ToString() end)
+    if ok and type(r) == "string" then return r end
+    return nil
+end
+local function setLang(l)
+    if labels.setLang(l) then tracker.touch(); return true end
+    return false
+end
+local langLogged = false
+local function detectLang()
+    local forced = (readFile("lang.txt") or ""):match("^%s*(%a%a)")
+    local culture = forced and forced:lower()
+    if not culture and kil and kil:IsValid() then
+        local ok, c = pcall(function() return kil:GetCurrentCulture() end)
+        culture = ok and toStr(c) or nil
+    end
+    local changed = setLang(labels.langOf(culture))
+    if changed or not langLogged then
+        langLogged = true
+        log("idioma: %s%s -> %s", tostring(culture), forced and " (out/lang.txt)" or "", labels.lang())
+    end
+end
+
 local loadWarmed, loadWarmTries = false, 0
 local function warmIcons(cats, early)
     local ok, n, found, notes = pcall(icons.prefetch, cats, early)
@@ -203,6 +234,7 @@ RegisterInitGameStatePostHook(function()
     initGen = loadGen
     suspendWorld()
     lifeLog("#%d InitGameState post (+%.2f s)", loadGen, sinceLoad())
+    pcall(detectLang)
     prewarmLoading()
 end)
 
@@ -317,6 +349,8 @@ shared = {
     category = labels.category,
     word = labels.word,
     color = labels.color,
+    text = labels.text, -- textos fixos da bússola e do mapa, no idioma do jogo
+    setLang = setLang,  -- "pt" ou "en" (canal de desenvolvimento: testes e screenshots)
     icons = icons, -- ícones do jogo por categoria (só dentro de um Tick)
     isDone = function(m) return tracker.isDone(m) end,
     isBlocked = function(m) return tracker.isOff(m) end,
@@ -630,4 +664,4 @@ if readFile("dev.txt") then
     log("modo de desenvolvimento ligado")
 end
 
-log("carregado: %d marcadores em %d mundos (%s)", #db.markers, (function() local c = 0 for _ in pairs(byWorld) do c = c + 1 end return c end)(), dbName)
+log("v%s carregado: %d marcadores em %d mundos (%s)", VERSION, #db.markers, (function() local c = 0 for _ in pairs(byWorld) do c = c + 1 end return c end)(), dbName)

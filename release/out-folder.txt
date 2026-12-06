@@ -1,0 +1,4 @@
+CollectiblePins keeps its own files here:
+- collected.txt: what the mod has seen you collect, so markers stay hidden between sessions.
+- positions.txt: one line per F7 press (your position), useful when reporting a wrong marker.
+Keep this folder when you update the mod.
