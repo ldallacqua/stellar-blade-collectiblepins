@@ -48,6 +48,30 @@ local savefile = dofile(scriptDir .. "savefile.lua")
 local ui = dofile(scriptDir .. "ui.lua")
 local mappins = dofile(scriptDir .. "mappins.lua")
 local live = dofile(scriptDir .. "live.lua")
+local perf = dofile(scriptDir .. "perf.lua") -- desligado sem out/perf.txt
+
+-- Coletor de lixo do Lua deste mod. O modo geracional (Lua 5.4) recolhe o lixo de vida curta
+-- (o de cada tick) em coletas pequenas, sem varrer tudo de novo a cada ciclo. Para comparar
+-- (docs/PERFORMANCE.md), out/gc.txt com "incremental" ou "generational" escolhe o modo.
+local GC_MODE = "generational"
+do
+    local want = (readFile("gc.txt") or ""):match("^%s*(%a+)")
+    if want == "incremental" or want == "generational" then GC_MODE = want end
+    collectgarbage(GC_MODE)
+    log("coletor de lixo: %s", GC_MODE)
+end
+-- Ligado no carregamento do mod, o modo geracional mede a memória ainda na tela inicial; depois
+-- vêm o mundo, o save e os índices, e as primeiras coletas completas saem "ruins" (liberam pouco).
+-- Aí o Lua fica em ciclos completos até uma coleta "boa": na rodada C3 foram duas, de 8,5 e
+-- 6,2 MB, com engasgos de ~15 ms. Reentrar no modo logo depois de a bússola montar (dentro do
+-- engasgo da montagem, ~5 ms) recomeça as contas com a memória do mundo já carregado.
+local function restartGc()
+    if GC_MODE ~= "generational" then return end
+    local t0 = os.clock()
+    collectgarbage("incremental")
+    collectgarbage("generational")
+    perf.mark("gc:recomeço", os.clock() - t0)
+end
 
 -- Mundo atual -----------------------------------------------------------------
 
@@ -59,6 +83,7 @@ end
 
 local shared
 local current = { worldPath = nil, worldAlias = nil }
+perf.init({ log = log, outDir = outDir, worldName = function() return tostring(current.worldAlias) end })
 local worldAddress, worldReady, mapLoading = nil, false, false
 local LIVE_START_AFTER = 8
 local function suspendWorld()
@@ -114,6 +139,23 @@ local function beginLoad(source)
     lifeLog("#%d %s: troca de mapa começou; bússola, pins e leitura ao vivo suspensos", loadGen, source)
 end
 
+-- A primeira chamada a ExecuteInGameThread de cada mod registra um callback novo na lista de
+-- callbacks do ProcessEvent (LuaMod.cpp do UE4SS v3.0.1: RegisterProcessEventPreCallback, sem
+-- trava nenhuma). Vinda da thread do LoopAsync, ela pode realocar essa lista enquanto o game
+-- thread a percorre, e o jogo cai dentro de HookedProcessEvent lendo um callback já liberado
+-- (crash de 2026-12-06 na abertura, com dois mods fazendo a primeira chamada ao mesmo tempo;
+-- HISTORY #26). Por isso a primeira chamada sai daqui, do game thread, de um callback de
+-- InitGameState (um detour nativo, fora do laço do ProcessEvent), e nada usa ExecuteInGameThread
+-- antes disso. Na tela inicial o mod não tem o que fazer; ele começa no primeiro mapa carregado.
+local gameThreadReady = false
+local function noop() end
+local function primeGameThread()
+    if gameThreadReady then return end
+    ExecuteInGameThread(noop)
+    gameThreadReady = true
+    log("game thread pronto (primeira chamada feita do InitGameState)")
+end
+
 if RegisterLoadMapPreHook then
     RegisterLoadMapPreHook(function() beginLoad("LoadMap pre") end)
 end
@@ -124,10 +166,12 @@ if RegisterLoadMapPostHook then
     end)
 end
 RegisterInitGameStatePreHook(function()
+    primeGameThread()
     if not mapLoading then beginLoad("InitGameState pre"); return end
     lifeLog("#%d InitGameState pre (+%.2f s)", loadGen, sinceLoad())
 end)
 RegisterInitGameStatePostHook(function()
+    primeGameThread()
     if not mapLoading then beginLoad("InitGameState post") end
     initGen = loadGen
     suspendWorld()
@@ -201,6 +245,39 @@ local function isCurrentWorldReady()
     return w and w:IsValid() and w:GetAddress() == worldAddress
 end
 
+-- Posição de um ator sem K2_GetActorLocation. Chamar uma função do jogo pelo nome custa mais
+-- quanto mais funções a classe tem: 500 µs na personagem e 110 µs num objeto do mundo, contra
+-- 18 µs para ler as propriedades abaixo (devcmds/probe_costs.lua e probe_rootloc.lua,
+-- 2026-12-06). A posição relativa do componente raiz é a do mundo quando ele não está preso a
+-- outro componente (diferença 0,0 na personagem e nos 253 objetos soltos de Terras Áridas);
+-- preso (AttachParent válido: 55 dos 308 objetos, atores filhos), vale a função do jogo.
+local function rootLocation(a)
+    local root = a.RootComponent
+    if not (root and root:IsValid()) then return nil end
+    local parent = root.AttachParent
+    if parent and parent:IsValid() then return nil end
+    local l = root.RelativeLocation
+    return l.X, l.Y, l.Z
+end
+local function actorLocation(a)
+    local ok, x, y, z = pcall(rootLocation, a)
+    if ok and x then return x, y, z end
+    local l = a:K2_GetActorLocation()
+    return l.X, l.Y, l.Z
+end
+
+-- isCurrentWorldReady() e getPc() numa passada só pelo viewport (a bússola chama ~30 vezes por
+-- segundo, e cada leitura de objeto do jogo custa microssegundos e vira lixo no Lua).
+local function readyPc()
+    if not worldReady or mapLoading then return nil end
+    local viewport = getViewport()
+    if not viewport then return nil end
+    local w = viewport.World
+    if not (w and w:IsValid() and w:GetAddress() == worldAddress) then return nil end
+    local p = GameplayStatics:GetPlayerController(viewport, 0)
+    if p and p:IsValid() then return p end
+end
+
 -- Estado compartilhado com a bússola e os pins -------------------------------------
 -- Nomes e cores por categoria ficam em labels.lua.
 
@@ -215,16 +292,24 @@ shared = {
     icons = icons, -- ícones do jogo por categoria (só dentro de um Tick)
     isDone = function(m) return tracker.isDone(m) end,
     isBlocked = function(m) return tracker.isOff(m) end,
+    version = tracker.version,
     currentMarkers = function() return current.worldAlias and byWorld[current.worldAlias] or nil end,
     worldReady = isCurrentWorldReady,
+    -- Só as travas do Lua (sem chamar o jogo): para quem roda a cada frame e confere o mundo
+    -- de verdade com worldReady() algumas vezes por segundo.
+    flagsReady = function() return worldReady and not mapLoading end,
+    readyPc = readyPc,
+    location = actorLocation,
+    onBuilt = restartGc,
     worldPath = function() return current.worldPath end,
     getPc = getPc,
     ktl = StaticFindObject("/Script/Engine.Default__KismetTextLibrary"),
+    perf = perf,
 }
 
 -- Inicialização ---------------------------------------------------------------
 
-tracker.install({ log = log, outDir = outDir, markers = db.markers, getPc = getPc })
+tracker.install({ log = log, outDir = outDir, markers = db.markers, getPc = getPc, perf = perf })
 
 -- Fonte principal do que já foi pego: o arquivo do save no disco (savefile.lua). Uma etapa a
 -- cada meio segundo, fora do jogo: olhada a cada 5 s, leitura e análise só quando o arquivo
@@ -240,7 +325,7 @@ local saveWatch = savefile.watcher({
 })
 local saveWatchErr = false
 LoopAsync(math.floor(SAVE_TICK * 1000), function()
-    local ok, err = pcall(saveWatch.tick)
+    local ok, err = perf.run("async:save", saveWatch.tick)
     if not ok and not saveWatchErr then saveWatchErr = true; log("save no disco: %s", tostring(err)) end
     return false
 end)
@@ -304,6 +389,21 @@ end
 -- registro por chamada (~16 bytes). Nunca chame ExecuteInGameThread de dentro do game thread
 -- (de uma função já agendada ou de um gancho): o UE4SS cresce a fila de ações enquanto a
 -- percorre e lê memória liberada (crash de 2026-12-06 com 3000 chamadas num comando de dev).
+-- A primeira busca de cada caminho na sessão custa 20-200 ms, e a segunda ~0
+-- (devcmds/probe_find_cost.lua). As das fontes e dos ícones das categorias deste mundo saem
+-- aqui, logo que o mundo é reconhecido, junto dos engasgos do próprio carregamento: a bússola
+-- (8 s depois, já com você jogando) e o mapa só pegam o resultado.
+local function prewarm(list)
+    local t0 = os.clock()
+    local cats = {}
+    for _, m in ipairs(list) do cats[labels.category(m)] = true end
+    pcall(ui.prefetchFonts)
+    local okI, n = pcall(icons.prefetch, cats)
+    local dt = os.clock() - t0
+    perf.mark("entrada:aquecer", dt)
+    log("entrada: fontes e %s ícones procurados em %.0f ms", okI and tostring(n) or "0", dt * 1000)
+end
+
 local function observeOnce()
     -- Conferido aqui, na thread do jogo: a troca pode ter começado com a chamada na fila.
     if mapLoading then
@@ -333,6 +433,7 @@ local function observeOnce()
             local n = current.worldAlias and byWorld[current.worldAlias] and #byWorld[current.worldAlias] or 0
             log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
             if loadGen > 0 then lifeLog("#%d mundo reconhecido (+%.2f s)", loadGen, sinceLoad()) end
+            if current.worldAlias and byWorld[current.worldAlias] then prewarm(byWorld[current.worldAlias]) end
             worldEnteredAt = os.time()
             idleSince = nil
             ctxBusy = false
@@ -344,7 +445,12 @@ local function observeOnce()
         local pawn = p and p.Pawn
         if not (pawn and pawn:IsValid()) then idleSince = nil; return end
         -- Só olha os ponteiros de contexto (barato); nunca lê o save enquanto estão ativos.
-        local busy = #tracker.contextSaves() > 0
+        -- O gancho no Tick da personagem é preso já agora, logo que o mundo é reconhecido, e não
+        -- quando a bússola liga (8 s depois): a primeira busca de um caminho custa 20-200 ms
+        -- (devcmds/probe_find_cost.lua), e aqui ela cai junto dos engasgos do próprio
+        -- carregamento, não no meio do jogo. A bússola só monta com worldReady.
+        if not ui.hasTick() then pcall(ui.attach, p) end
+        local busy = tracker.saveBusy(p)
         if busy ~= ctxBusy then
             ctxBusy = busy
             if busy then
@@ -383,15 +489,20 @@ local function observeOnce()
     checking = false
 end
 
+-- Sempre a mesma função (veja acima), medida por perf.lua quando ligado.
+local function observeTimed()
+    local ok, err = perf.run("observe", observeOnce)
+    if not ok then checking = false; log("observar: erro: %s", tostring(err)) end
+end
 LoopAsync(1000, function()
-    if checking then return false end
+    if checking or not gameThreadReady then return false end
     checking = true
-    ExecuteInGameThread(observeOnce)
+    ExecuteInGameThread(observeTimed)
     return false
 end)
 
--- Ao vivo: estado dos objetos perto de você, 10 vezes por segundo, no game thread. Só leituras
--- (live.lua).
+-- Ao vivo: estado dos objetos perto de você, no game thread, duas vezes por segundo (dez perto de uma
+-- lata solta; veja live.due). Só leituras (live.lua).
 -- O caminho principal é o tick seguro da bússola: ui.lua chama shared.gameTick a cada ~33 ms
 -- de dentro do gancho no Tick da personagem, que já roda no game thread. Cada
 -- ExecuteInGameThread deste UE4SS (47477f8) deixa a função presa para sempre no registro do Lua:
@@ -399,33 +510,38 @@ end)
 -- chamadas por segundo eram ~1,9 KB/s (medido em 2026-12-06). Com o jogo pausado (menus,
 -- lendo um documento) esse tick para; aí um ExecuteInGameThread por segundo continua lendo.
 local LIVE_EVERY, LIVE_FALLBACK_EVERY = 0.1, 1.0
-local okL = live.init({ tracker = tracker, log = log, markers = db.markers })
+local okL = live.init({ tracker = tracker, log = log, markers = db.markers, perf = perf, location = actorLocation })
 log("ao vivo: %s", okL and "ok" or "classe SBZoneEnvActor não encontrada")
 if okL then
     local lastLive, liveErr, liveBusy = -math.huge, 0, false
+    local function livePass() -- criada uma vez: uma closure nova por passada era lixo à toa
+        local p = readyPc()
+        if p and not tracker.saveBusy(p) then live.tick(p, current.worldAlias) end
+    end
     local function runLive()
         lastLive = os.clock()
-        local ok, err = pcall(function()
-            if not isCurrentWorldReady() then return end
-            local p = getPc()
-            if p and #tracker.contextSaves(p) == 0 then live.tick(p, current.worldAlias) end
-        end)
+        local ok, err = perf.run("live", livePass)
         if not ok then
             liveErr = liveErr + 1
             if liveErr <= 5 then log("ao vivo: erro: %s", tostring(err)) end
         end
     end
+    -- live.due (só Lua) diz se há algo a fazer: a passada nos objetos a cada meio segundo, a
+    -- busca de latas, ou uma lata a menos de 5 m (aí 10 vezes por segundo). Sem nada a fazer,
+    -- nem pede o controle ao jogo. A posição vem da bússola, lida neste mesmo tick.
+    local lastTickPath = -math.huge
     shared.gameTick = function(now)
-        if worldReady and now - lastLive >= LIVE_EVERY then runLive() end
+        lastTickPath = now
+        if worldReady and now - lastLive >= LIVE_EVERY and live.due(now, shared.player) then runLive() end
     end
     local scheduledWorld
     local function liveFallback()
         -- A troca pode ter começado, ou o tick da bússola ter voltado, com a chamada na fila.
-        if worldAddress == scheduledWorld and os.clock() - lastLive >= LIVE_FALLBACK_EVERY then runLive() end
+        if worldAddress == scheduledWorld and os.clock() - math.max(lastLive, lastTickPath) >= LIVE_FALLBACK_EVERY then runLive() end
         liveBusy = false
     end
     LoopAsync(250, function()
-        if liveBusy or not worldReady or os.clock() - lastLive < LIVE_FALLBACK_EVERY then return false end
+        if liveBusy or not worldReady or not gameThreadReady or os.clock() - math.max(lastLive, lastTickPath) < LIVE_FALLBACK_EVERY then return false end
         liveBusy = true
         scheduledWorld = worldAddress
         ExecuteInGameThread(liveFallback) -- sempre a mesma função (veja observeOnce)
@@ -443,7 +559,7 @@ local function logPosition()
     writeFile("positions.txt", line, "a")
     log("posição: %s", line)
 end
-RegisterKeyBind(Key.F7, function() ExecuteInGameThread(logPosition) end) -- mesma função sempre
+RegisterKeyBind(Key.F7, function() if gameThreadReady then ExecuteInGameThread(logPosition) end end) -- mesma função sempre
 
 -- Ferramentas de desenvolvimento ------------------------------------------------
 
@@ -464,7 +580,7 @@ if readFile("dev.txt") then
         local chunk, cerr = load(code, "cmd", "t", env)
         if not chunk then buf[#buf + 1] = "ERRO de compilacao: " .. tostring(cerr)
         else
-            local ok, err = pcall(chunk)
+            local ok, err = perf.run("devcmd", chunk)
             if not ok then buf[#buf + 1] = "ERRO: " .. tostring(err) end
         end
         buf[#buf + 1] = string.format("-- fim (%.2fs)", os.clock() - t0)
@@ -472,7 +588,7 @@ if readFile("dev.txt") then
         busy = false
     end
     LoopAsync(1000, function()
-        if busy then return false end
+        if busy or not gameThreadReady then return false end
         local code = readFile("cmd.lua")
         if not code then return false end
         os.remove(outDir .. "cmd.lua")

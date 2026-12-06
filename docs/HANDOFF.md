@@ -1,5 +1,30 @@
 # HANDOFF: exactly where work stopped
 
+## Performance pass (2026-12-06, branch perf/measure-and-optimize; in progress)
+
+Measured with `tools/debug/perf-ab.ps1` (FrameProbe, a separate mod in `devtools/`, measures frames
+with the mod off too) and the mod's own `perf.lua` (`out/perf.txt` turns it on; reports every 10 s in
+UE4SS.log as "desempenho" and in `out/perf.tsv`). Standing still in Terras Áridas, 144 fps cap:
+
+| Run | Compass per update | Mod on game thread | Allocation | Entry hitches caused by the mod |
+|---|---|---|---|---|
+| B1 (before) | 1.75 ms ×29/s | 57–61 ms/s (6%) | ~840 KB/s | ~460 ms compass build + ~80 ms first map build |
+| C5 (now) | ~0.25 ms | 6.9–8.1 ms/s (0.7–0.8%) | 180–260 KB/s | ~370 ms at world recognition (icon/font lookups, during the game's own entry stutter), 34 ms compass build, 68 ms first map build |
+
+Frames with mod work now average the same as frames without (6.96 vs 6.94 ms). Map zoom: 144 fps, max
+5 ms (was ~120 fps with 12–14 ms frames). The ~350–475 ms hitch on the first menu open is the game's
+own (seen with the mod off, run A1).
+
+Main changes: property reads instead of UFunction calls (camera POV cache, RootComponent location),
+allocation-free compass/hover paths, version-keyed caches, round-robin pin rescaling during zoom,
+generational GC restarted after the first build, lists released after each live pass, icon/font
+prewarm at world recognition, allocation-free save-busy check.
+
+Still to do: move the icon/font prewarm into the loading screen (InitGameState post), spread the
+first map pin build over several frames, look at the ~7.6 MB GC major after a save-file parse (one
+14 ms frame), write docs/PERFORMANCE.md and the engine notes, fix devcmds/probe_find_cost.lua
+(FindObject overload error), restore the test setup (FrameProbe : 0, remove out/perf.txt).
+
 Last updated: 2026-12-06 (afternoon, autonomous while the user was away). Active branch:
 `feat/all-collectibles`, pushed. The map and the compass now also show what enemies drop
 (Tumblers, treasure drones, bosses and elites with weapon cores), the 15 drone modules lying on the
