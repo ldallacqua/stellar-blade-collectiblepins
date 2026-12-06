@@ -67,6 +67,11 @@ local function indexSome()
                 -- O marcador pode vir de coordenadas locais de outro nível. A distância da
                 -- interação vem do ator no mundo (a caixa 048 ficava 320 m fora do alcance).
                 local pos = a:K2_GetActorLocation()
+                -- Quando a máquina não está na coleta de posições, o ator carregado da lata
+                -- fica junto dela e dá uma posição no mundo.
+                if m.vending and not m.x and (pos.X ~= 0 or pos.Y ~= 0 or pos.Z ~= 0) then
+                    m.x, m.y, m.z = pos.X, pos.Y, pos.Z
+                end
                 index[alias] = {
                     actor = a, ms = ms, x = pos.X, y = pos.Y, z = pos.Z,
                     last = base or str(a.StateTagName),

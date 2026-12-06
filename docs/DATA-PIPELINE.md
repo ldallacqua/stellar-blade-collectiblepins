@@ -84,6 +84,9 @@ Builder rules in short:
   - Category = MemoryStick → `memory`, Document → `document`, PassCode → `passcode`.
   - Done = all of the marker's record achievements.
 - Cans: `CanTable` → Acquire/Detect object. Done = item owned.
+  - For paired vending cans, position comes from the enabled machine (`DetectEnvSpawnAlias`).
+    The dispensed actor (`AcquireEnvSpawnAlias`) supplies the pickup state and can start
+    disabled while the machine is already usable.
   - NieR cans: done = state `GetCan` or dropped.
   - They start `On`. Until 2026-12-06 the builder also counted `On` as done, which would have
     hidden every NieR can.

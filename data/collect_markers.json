@@ -2683,9 +2683,9 @@
   "id": "DED20_EnvS_248",
   "world": "DrownedEidosDistrict",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": 35020,
+  "y": -11677,
+  "z": 16558,
   "init": "Off",
   "cats": [
    "can"
@@ -2703,6 +2703,7 @@
   "names": [
    "DED20_EnvS_248"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -7308,9 +7309,9 @@
   "id": "SE_07_EnvS_090",
   "world": "SpaceElevator",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 0,
+  "x": 258451,
+  "y": -212241,
+  "z": 73000,
   "init": "Off",
   "cats": [
    "can"
@@ -7328,6 +7329,7 @@
   "names": [
    "SE_07_EnvS_090"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -9464,9 +9466,9 @@
   "id": "WLA_10_EnvS_201",
   "world": "WasteLandA",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 0,
+  "x": 815,
+  "y": 13099,
+  "z": 407,
   "init": "Off",
   "cats": [
    "can"
@@ -9484,6 +9486,7 @@
   "names": [
    "WLA_10_EnvS_201"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -9794,9 +9797,9 @@
   "id": "WLA_40_EnvS_172",
   "world": "WasteLandA",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": 33171,
+  "y": 21202,
+  "z": -5574,
   "init": "Off",
   "cats": [
    "can"
@@ -9814,6 +9817,7 @@
   "names": [
    "WLA_40_EnvS_172"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -12984,9 +12988,9 @@
   "id": "WLB_10_EnvS_151",
   "world": "WasteLandB",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 5,
+  "x": 29978,
+  "y": 6837,
+  "z": -20672,
   "init": "Off",
   "cats": [
    "can"
@@ -13004,6 +13008,7 @@
   "names": [
    "WLB_10_EnvS_151"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -13415,9 +13420,9 @@
   "id": "WLB_50_EnvS_219",
   "world": "WasteLandB",
   "env": "Env_Can_Item",
-  "x": 62,
-  "y": 13,
-  "z": 6,
+  "x": 43662,
+  "y": 41278,
+  "z": -19876,
   "init": "Off",
   "cats": [
    "can"
@@ -13435,6 +13440,7 @@
   "names": [
    "WLB_50_EnvS_219"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -16206,9 +16212,9 @@
   "id": "Xion_10_EnvS_182",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 81,
-  "y": 5,
-  "z": 8,
+  "x": -475,
+  "y": 4935,
+  "z": 220,
   "init": "Off",
   "cats": [
    "can"
@@ -16226,15 +16232,16 @@
   "names": [
    "Xion_10_EnvS_182"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
   "id": "Xion_10_EnvS_183",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": 9216,
+  "y": 3469,
+  "z": 1501,
   "init": "Off",
   "cats": [
    "can"
@@ -16252,15 +16259,16 @@
   "names": [
    "Xion_10_EnvS_183"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
   "id": "Xion_10_EnvS_184",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": -3366,
+  "y": -2662,
+  "z": 454,
   "init": "Off",
   "cats": [
    "can"
@@ -16278,15 +16286,16 @@
   "names": [
    "Xion_10_EnvS_184"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
   "id": "Xion_10_EnvS_185",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": -14,
+  "x": -9785,
+  "y": -2447,
+  "z": 622,
   "init": "Off",
   "cats": [
    "can"
@@ -16304,6 +16313,7 @@
   "names": [
    "Xion_10_EnvS_185"
   ],
+  "vending": true,
   "cat": "can"
  },
  {

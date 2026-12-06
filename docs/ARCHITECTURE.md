@@ -121,6 +121,8 @@ rules in Node for offline checks; keep the two in sync.
 - `isBlocked(m)` (alias `isOff`) is true if either holds:
   - the marker is disabled;
   - its state is `Off` and (`m.init ~= "Off"` or `m.reward`).
+  Paired vending cans use machine coordinates and remain available while the dispensed
+  actor is disabled. The acquisition alias still drives completion.
 - `init(opts)`: index and load, with no hooks. The dev test uses it with `opts.file`.
   `install(opts)` = `init` + hooks + the persist loop.
 - `contextSaves()`: the cheap check of the PC's load/save context pointers.

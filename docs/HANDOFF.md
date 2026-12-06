@@ -58,6 +58,14 @@ boxes. These are baseline observations.
   parent and coordinate space. The new hit test compares those local positions directly.
   Hot-loaded and confirmed by the player at all three zoom levels. Next are bosses/elites
   and Tumblers, and lastly the map hover sound.
+- Vending cans: the player picked up Macchiato in Xion while its marker was hidden. The
+  old marker used the dispensed actor's disabled state and its local position. The ten
+  paired vending cans now display at `DetectEnvSpawnAlias`'s machine position, while their
+  `AcquireEnvSpawnAlias` remains the completion identity. Checked all positions in the
+  generated DB and the four Xion cans against the test-base save. In the running session,
+  Macchiato stayed done and the three remaining vending cans became available.
+  The player confirmed the vending pins and collected Beemote Vermelho from another
+  machine. The log recorded the acquisition actor going Off to On at 1 m before the save.
 - The user decided to start a new playthrough. The repeatable 00:48 test base is
   now stored as `Mods/OutfitPins/out/test-base/StellarBladeSave00_0048.sav`, outside
   the game's rolling backup folder. Two surviving copies of the base matched byte

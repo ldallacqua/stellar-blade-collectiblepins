@@ -28,6 +28,7 @@ function why(m) {
   return null;
 }
 function blocked(m) {
+  if (m.vending) return null;
   if (disabled.has(m.id)) return 'disabled';
   if (state.get(m.id) === 'Off' && (m.init !== 'Off' || m.reward)) return 'off';
   return null;

@@ -172,10 +172,19 @@ for (const m of markers.values()) m.records.sort((a, b) => KIND_RANK[a.kind] - K
 let nCans = 0;
 const canItems = new Set();
 for (const c of cans) {
-  const s = spawnBy.get(c.AcquireEnvSpawnAlias) || spawnBy.get(c.DetectEnvSpawnAlias);
+  const detect = spawnBy.get(c.DetectEnvSpawnAlias);
+  const s = spawnBy.get(c.AcquireEnvSpawnAlias) || detect;
   if (!s || isTest(s._row)) continue;
   const m = markerFor(s);
   m.cats.add('can');
+  if (detect?.EnvAlias === 'Env_VendingMachine_Fake_Can' && detect.InitActivate === 'ESBObject_Enable' && s !== detect) {
+    // The hidden can is disabled until the machine dispenses it. The machine is the map location.
+    const p = spawnPos(detect);
+    m.vending = true;
+    m.x = p ? Math.round(p.x) : null;
+    m.y = p ? Math.round(p.y) : null;
+    m.z = p ? Math.round(p.z) : null;
+  }
   if (/Nier/.test(c._row)) {
     // NieR cans all give the same currency item, so only the object's state says it was picked.
     // Env_Can_Nier starts On (InitStateTag) and drops its reward on GetCan: On is NOT "picked".
@@ -293,6 +302,7 @@ const lua = [
   '-- init: estado inicial do objeto; names: outros nomes do mesmo objeto (save e ganchos);',
   '-- items: itens que decidem o nome e, se unique, contam como pego quando você já tem todos.',
   '-- pickup: item solto no chão; nier: lata NieR (só o estado diz se foi pega);',
+  '-- vending: mostra a máquina enquanto a lata ainda não foi coletada;',
   '-- reward: recompensa de uma ação em outro lugar (drone, NPC): desligada = indisponível.',
   'return {',
   '  worlds = {',
@@ -305,6 +315,7 @@ const lua = [
     + (m.names.size > 1 ? `, names = { ${[...m.names].filter((n) => n !== m.id).map(L).join(', ')} }` : '')
     + (m.pickup ? `, pickup = ${L(m.pickup)}` : '')
     + (m.nier ? ', nier = true' : '')
+    + (m.vending ? ', vending = true' : '')
     + (m.reward && !m.records.length ? ', reward = true' : '')
     + `, items = { ${luaItems(m)} } },`),
   '  },',

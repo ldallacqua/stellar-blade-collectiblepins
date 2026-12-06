@@ -3,6 +3,7 @@
 -- init: estado inicial do objeto; names: outros nomes do mesmo objeto (save e ganchos);
 -- items: itens que decidem o nome e, se unique, contam como pego quando você já tem todos.
 -- pickup: item solto no chão; nier: lata NieR (só o estado diz se foi pega);
+-- vending: mostra a máquina enquanto a lata ainda não foi coletada;
 -- reward: recompensa de uma ação em outro lugar (drone, NPC): desligada = indisponível.
 return {
   worlds = {
@@ -173,7 +174,7 @@ return {
     { id = "DED30_EnvS_018", world = "DrownedEidosDistrict", cat = "box", x = -3275, y = -17775, z = 16525, init = "Close", states = { "Open" }, items = {  } },
     { id = "DED20_EnvS_213", world = "DrownedEidosDistrict", cat = "can", x = 36071, y = -17138, z = 18009, init = "Off", items = { { alias = "Can_025", unique = true, equip = "", name = "Elixir Cenoura" } } },
     { id = "DED20_EnvS_214", world = "DrownedEidosDistrict", cat = "can", x = 6380, y = -9300, z = 20486, init = "Off", items = { { alias = "Can_033", unique = true, equip = "", name = "Explosão Potencial" } } },
-    { id = "DED20_EnvS_248", world = "DrownedEidosDistrict", cat = "can", x = 63, y = 0, z = 4, init = "Off", items = { { alias = "Can_001", unique = true, equip = "", name = "Cryo Original" } } },
+    { id = "DED20_EnvS_248", world = "DrownedEidosDistrict", cat = "can", x = 35020, y = -11677, z = 16558, init = "Off", vending = true, items = { { alias = "Can_001", unique = true, equip = "", name = "Cryo Original" } } },
     { id = "DED10_EnvS_022", world = "DrownedEidosDistrict", cat = "chest", x = 31293, y = -47220, z = 13873, init = "lock", states = { "Open" }, items = {  } },
     { id = "DED10_EnvS_141", world = "DrownedEidosDistrict", cat = "chest", x = 42628, y = -55334, z = 13781, init = "Close", states = { "Open" }, items = {  } },
     { id = "DED10_EnvS_179", world = "DrownedEidosDistrict", cat = "chest", x = 47871, y = -49562, z = 13827, init = "Close", states = { "Open" }, items = {  } },
@@ -353,7 +354,7 @@ return {
     { id = "SE_04_EnvS_013", world = "SpaceElevator", cat = "can", x = 203750, y = -218101, z = 191, init = "Off", items = { { alias = "Can_007", unique = true, equip = "", name = "Milky Pop" } } },
     { id = "SE_05_EnvS_100", world = "SpaceElevator", cat = "can", x = 221158, y = -208975, z = 110, init = "Off", items = { { alias = "Can_031", unique = true, equip = "", name = "Relâmpago Líquido" } } },
     { id = "SE_06_EnvS_075", world = "SpaceElevator", cat = "can", x = 251326, y = -214929, z = 126, init = "Off", items = { { alias = "Can_023", unique = true, equip = "", name = "Néctar de Maçã" } } },
-    { id = "SE_07_EnvS_090", world = "SpaceElevator", cat = "can", x = 63, y = 0, z = 0, init = "Off", items = { { alias = "Can_037", unique = true, equip = "", name = "Fonte Lunar" } } },
+    { id = "SE_07_EnvS_090", world = "SpaceElevator", cat = "can", x = 258451, y = -212241, z = 73000, init = "Off", vending = true, items = { { alias = "Can_037", unique = true, equip = "", name = "Fonte Lunar" } } },
     { id = "SE_02_EnvS_026", world = "SpaceElevator", cat = "chest", x = 8823, y = 2125, z = -113, init = "Close", states = { "Open" }, items = {  } },
     { id = "SE_05_EnvS_027", world = "SpaceElevator", cat = "chest", x = 224478, y = -206895, z = 889, init = "lock", states = { "Open" }, items = {  } },
     { id = "SE_05_EnvS_086", world = "SpaceElevator", cat = "chest", x = 225208, y = -205236, z = 1249, init = "Close", states = { "Open" }, items = {  } },
@@ -437,7 +438,7 @@ return {
     { id = "WLA_10_EnvS_149", world = "WasteLandA", cat = "can", x = -29097, y = 3550, z = -1658, init = "Off", items = { { alias = "Can_021", unique = true, equip = "", name = "Néctar de Laranja" } } },
     { id = "WLA_10_EnvS_150", world = "WasteLandA", cat = "can", x = -31266, y = -21208, z = -1468, init = "Off", items = { { alias = "Can_028", unique = true, equip = "", name = "Beemote Verde" } } },
     { id = "WLA_10_EnvS_167", world = "WasteLandA", cat = "can", x = -10081, y = -36615, z = 2265, init = "Off", items = { { alias = "Can_034", unique = true, equip = "", name = "Tormenta Potencial" } } },
-    { id = "WLA_10_EnvS_201", world = "WasteLandA", cat = "can", x = 63, y = 0, z = 0, init = "Off", items = { { alias = "Can_020", unique = true, equip = "", name = "Grão-Chá de Milho" } } },
+    { id = "WLA_10_EnvS_201", world = "WasteLandA", cat = "can", x = 815, y = 13099, z = 407, init = "Off", vending = true, items = { { alias = "Can_020", unique = true, equip = "", name = "Grão-Chá de Milho" } } },
     { id = "WLA_10_EnvS_213", world = "WasteLandA", cat = "can", x = -36155, y = -32172, z = 59, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLA_10_EnvS_214", world = "WasteLandA", cat = "can", x = 10776, y = -34903, z = 1688, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLA_10_EnvS_215", world = "WasteLandA", cat = "can", x = -16446, y = -37616, z = 1605, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
@@ -449,7 +450,7 @@ return {
     { id = "WLA_40_EnvS_088", world = "WasteLandA", cat = "can", x = 22149, y = 21666, z = 435, init = "Off", items = { { alias = "Can_026", unique = true, equip = "", name = "Elixir Verde" } } },
     { id = "WLA_40_EnvS_094", world = "WasteLandA", cat = "can", x = 35135, y = -3350, z = 2315, init = "Off", items = { { alias = "Can_046", unique = true, equip = "", name = "Cerveja Lager Corsair" } } },
     { id = "WLA_40_EnvS_136", world = "WasteLandA", cat = "can", x = 8636, y = 37934, z = -7234, init = "Off", items = { { alias = "Can_042", unique = true, equip = "", name = "Cryo Cristalina" } } },
-    { id = "WLA_40_EnvS_172", world = "WasteLandA", cat = "can", x = 63, y = 0, z = 4, init = "Off", items = { { alias = "Can_044", unique = true, equip = "", name = "Bayern Hefe Weissbier" } } },
+    { id = "WLA_40_EnvS_172", world = "WasteLandA", cat = "can", x = 33171, y = 21202, z = -5574, init = "Off", vending = true, items = { { alias = "Can_044", unique = true, equip = "", name = "Bayern Hefe Weissbier" } } },
     { id = "WLA_40_EnvS_185", world = "WasteLandA", cat = "can", x = 19191, y = 30070, z = 937, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLA_40_EnvS_186", world = "WasteLandA", cat = "can", x = 23910, y = 11207, z = 595, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLA_50_EnvS_055", world = "WasteLandA", cat = "can", x = 45529, y = 17289, z = -6947, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
@@ -574,7 +575,7 @@ return {
     { id = "WLB_10_EnvS_087", world = "WasteLandB", cat = "can", x = 43164, y = -39318, z = -18658, init = "Off", items = { { alias = "Can_008", unique = true, equip = "", name = "Milky Pop Zero" } } },
     { id = "WLB_10_EnvS_091", world = "WasteLandB", cat = "can", x = 30310, y = 25413, z = -20130, init = "Off", items = { { alias = "Can_038", unique = true, equip = "", name = "Fonte Estelar" } } },
     { id = "WLB_10_EnvS_095", world = "WasteLandB", cat = "can", x = 16802, y = -32915, z = -19142, init = "Off", items = { { alias = "Can_024", unique = true, equip = "", name = "Néctar de Oxicoco" } } },
-    { id = "WLB_10_EnvS_151", world = "WasteLandB", cat = "can", x = 63, y = 0, z = 5, init = "Off", items = { { alias = "Can_022", unique = true, equip = "", name = "Néctar de Uva" } } },
+    { id = "WLB_10_EnvS_151", world = "WasteLandB", cat = "can", x = 29978, y = 6837, z = -20672, init = "Off", vending = true, items = { { alias = "Can_022", unique = true, equip = "", name = "Néctar de Uva" } } },
     { id = "WLB_10_EnvS_153", world = "WasteLandB", cat = "can", x = 61715, y = 29293, z = -18485, init = "Off", items = { { alias = "Can_015", unique = true, equip = "", name = "O Earl Grey de Haven" } } },
     { id = "WLB_10_EnvS_161", world = "WasteLandB", cat = "can", x = -13396, y = -10313, z = -21169, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLB_10_EnvS_162", world = "WasteLandB", cat = "can", x = 41187, y = -3482, z = -20308, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
@@ -590,7 +591,7 @@ return {
     { id = "WLB_50_EnvS_075", world = "WasteLandB", cat = "can", x = 54841, y = 46595, z = -19966, init = "Off", items = { { alias = "Can_016", unique = true, equip = "", name = "O Chá com Leite de Haven" } } },
     { id = "WLB_50_EnvS_076", world = "WasteLandB", cat = "can", x = 49766, y = 54733, z = -19141, init = "Off", items = { { alias = "Can_029", unique = true, equip = "", name = "Beemote Preto" } } },
     { id = "WLB_50_EnvS_077", world = "WasteLandB", cat = "can", x = 34553, y = 52038, z = -18987, init = "Off", items = { { alias = "Can_032", unique = true, equip = "", name = "Radiação Líquida" } } },
-    { id = "WLB_50_EnvS_219", world = "WasteLandB", cat = "can", x = 62, y = 13, z = 6, init = "Off", items = { { alias = "Can_049", unique = true, equip = "", name = "Highball de Johnson de Gengibre" } } },
+    { id = "WLB_50_EnvS_219", world = "WasteLandB", cat = "can", x = 43662, y = 41278, z = -19876, init = "Off", vending = true, items = { { alias = "Can_049", unique = true, equip = "", name = "Highball de Johnson de Gengibre" } } },
     { id = "WLB_50_EnvS_242", world = "WasteLandB", cat = "can", x = 41180, y = 25537, z = -17073, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLB_50_EnvS_243", world = "WasteLandB", cat = "can", x = 46681, y = 48677, z = -21680, init = "On", states = { "GetCan" }, nier = true, items = { { alias = "Money_Nier", unique = false, equip = "", name = "Lágrima Estelar" } } },
     { id = "WLB_10_EnvS_018", world = "WasteLandB", cat = "chest", x = -55, y = 8428, z = -18985, init = "Close", states = { "Open" }, items = {  } },
@@ -697,10 +698,10 @@ return {
     { id = "Xion_10_EnvS_106", world = "Xion", cat = "can", x = -3057, y = 7998, z = 622, init = "Off", items = { { alias = "Can_036", unique = true, equip = "", name = "Dionísio C" } } },
     { id = "Xion_10_EnvS_180", world = "Xion", cat = "can", x = -12536, y = 13131, z = -2150, init = "On", items = { { alias = "Can_019", unique = true, equip = "", name = "Grão-Chá Oolong" } } },
     { id = "Xion_10_EnvS_181", world = "Xion", cat = "can", x = -6791, y = 7508, z = -98, init = "On", items = { { alias = "Can_045", unique = true, equip = "", name = "Bayern Weissbier Dunkel" } } },
-    { id = "Xion_10_EnvS_182", world = "Xion", cat = "can", x = 81, y = 5, z = 8, init = "Off", items = { { alias = "Can_009", unique = true, equip = "", name = "O Americano Machinetta" } } },
-    { id = "Xion_10_EnvS_183", world = "Xion", cat = "can", x = 63, y = 0, z = 4, init = "Off", items = { { alias = "Can_011", unique = true, equip = "", name = "O Macchiato de Caramelo Machinetta" } } },
-    { id = "Xion_10_EnvS_184", world = "Xion", cat = "can", x = 63, y = 0, z = 4, init = "Off", items = { { alias = "Can_027", unique = true, equip = "", name = "Beemote Vermelho" } } },
-    { id = "Xion_10_EnvS_185", world = "Xion", cat = "can", x = 63, y = 0, z = -14, init = "Off", items = { { alias = "Can_039", unique = true, equip = "", name = "Brilho da Montanha Mont Blanc" } } },
+    { id = "Xion_10_EnvS_182", world = "Xion", cat = "can", x = -475, y = 4935, z = 220, init = "Off", vending = true, items = { { alias = "Can_009", unique = true, equip = "", name = "O Americano Machinetta" } } },
+    { id = "Xion_10_EnvS_183", world = "Xion", cat = "can", x = 9216, y = 3469, z = 1501, init = "Off", vending = true, items = { { alias = "Can_011", unique = true, equip = "", name = "O Macchiato de Caramelo Machinetta" } } },
+    { id = "Xion_10_EnvS_184", world = "Xion", cat = "can", x = -3366, y = -2662, z = 454, init = "Off", vending = true, items = { { alias = "Can_027", unique = true, equip = "", name = "Beemote Vermelho" } } },
+    { id = "Xion_10_EnvS_185", world = "Xion", cat = "can", x = -9785, y = -2447, z = 622, init = "Off", vending = true, items = { { alias = "Can_039", unique = true, equip = "", name = "Brilho da Montanha Mont Blanc" } } },
     { id = "Xion_10_EnvS_047", world = "Xion", cat = "chest", x = -7741, y = -4044, z = 1040, init = "Close", states = { "Open" }, items = {  } },
     { id = "Xion_10_EnvS_096", world = "Xion", cat = "chest", x = 11166, y = 1663, z = 1514, init = "WaitPuzzle", states = { "Open" }, items = {  } },
     { id = "Xion_10_EnvS_132", world = "Xion", cat = "chest", x = -9247, y = -1904, z = -20, init = "Close", states = { "Open" }, items = {  } },

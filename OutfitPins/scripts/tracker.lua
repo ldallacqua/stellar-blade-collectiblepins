@@ -96,7 +96,7 @@ local function loadPersisted()
                 local e, x, y, z = v:match("^(%S+) (%S+) (%S+) (%S+)$")
                 local m = e and markersById[e]
                 x, y, z = tonumber(x), tonumber(y), tonumber(z)
-                if m and x and y and z then m.x, m.y, m.z, m.fromSave = x, y, z, true end
+                if m and not m.vending and x and y and z then m.x, m.y, m.z, m.fromSave = x, y, z, true end
             else
                 -- O formato anterior associava a posição do save com o objeto seguinte.
                 dirty = true
@@ -235,6 +235,8 @@ function M.isDone(m)
 end
 
 function M.isBlocked(m)
+    -- A lata da máquina fica desativada até sair. A interação já está disponível na máquina.
+    if m.vending then return false end
     if disabled[m.id] then return true end
     return envState[m.id] == "Off" and (m.init ~= "Off" or m.reward == true)
 end
@@ -309,7 +311,7 @@ local function scanOne(sg)
                                 disabled[m.id] = isOff or nil; dirty = true
                             end
                             if isOff then c.off = c.off + 1 end
-                            if l and (l.X ~= 0 or l.Y ~= 0 or l.Z ~= 0) then
+                            if l and not m.vending and (l.X ~= 0 or l.Y ~= 0 or l.Z ~= 0) then
                                 m.x, m.y, m.z, m.fromSave = l.X, l.Y, l.Z, true
                                 dirty = true
                             end
@@ -372,7 +374,7 @@ function M.applySave(facts)
                 end
                 if isOff then c.off = c.off + 1 end
                 local l = e.loc
-                if l and (m.x ~= l[1] or m.y ~= l[2] or m.z ~= l[3] or not m.fromSave) then
+                if l and not m.vending and (m.x ~= l[1] or m.y ~= l[2] or m.z ~= l[3] or not m.fromSave) then
                     m.x, m.y, m.z, m.fromSave = l[1], l[2], l[3], true
                     dirty = true
                 end
