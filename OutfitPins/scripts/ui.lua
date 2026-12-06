@@ -1,6 +1,7 @@
 -- OutfitPins ui: bússola de colecionáveis feita com widgets UMG dentro do HUD do próprio jogo
--- (WB_MainHUD_Master_C). Some junto com o HUD em menus e cenas. Cada pino tem a cor da
--- categoria do marcador (labels.lua).
+-- (WB_MainHUD_Master_C). Some junto com o HUD em menus e cenas. Cada pino é o ícone do próprio
+-- jogo para a categoria (icons.lua), na cor da categoria (labels.lua), sobre um fundo escuro
+-- arredondado. Sem os ícones, um quadrado colorido.
 -- Custo por atualização: algumas chamadas ao jogo, só quando algo mudou. Nada de varrer
 -- todos os objetos do jogo, a não ser para achar o HUD uma vez (e de novo se ele sumir).
 local M = {}
@@ -12,6 +13,9 @@ local DIM = { R = 0.85, G = 0.85, B = 0.9, A = 0.8 }
 local BG = { R = 0.02, G = 0.02, B = 0.05, A = 0.45 }
 
 local BAR_W, BAR_H, BAR_Y = 560, 20, 92
+-- Pinos: lado do fundo (o mais perto e os outros) e o ícone em relação ao fundo.
+local PIN_NEAR, PIN_OTHER, GLYPH = 26, 19, 0.86
+local TILE_COLOR = { R = 0.0, G = 0.0, B = 0.02, A = 0.72 }
 
 local state
 local hudw, W
@@ -64,19 +68,39 @@ local function setText(e, s)
     if e.text ~= s then e.text = s; e.w:SetText(ktl:Conv_StringToText(s)) end
 end
 
--- Cor da categoria; só chama o jogo quando a categoria daquele pino muda.
+-- Ícone e cor da categoria; só chama o jogo quando a categoria daquele pino muda.
 local function setCat(e, cat)
     if e.cat == cat then return end
     e.cat = cat
     local c = state.color and state.color(cat)
-    e.w:SetColorAndOpacity(c and { R = c[1], G = c[2], B = c[3], A = 1.0 } or PINK)
+    local icons = state.icons
+    local tex = icons and icons.ready() and icons.texture(cat)
+    if tex then
+        if not e.tiled then
+            local tile = icons.tile()
+            if tile then e.tile.w:SetBrushFromTexture(tile, false) end
+            e.tiled = true
+        end
+        e.w:SetBrushFromTexture(tex, false)
+        e.w:SetColorAndOpacity(c and icons.tint(cat, c) or PINK)
+    else
+        e.w:SetColorAndOpacity(c and { R = c[1], G = c[2], B = c[3], A = 1.0 } or PINK)
+    end
+    e.iconic = tex and true or false
 end
 
 local function setPos(e, x, y)
     if not e.x or math.abs(e.x - x) > 0.5 or math.abs(e.y - y) > 0.5 then
         e.x, e.y = x, y
         e.slot:SetPosition({ X = x, Y = y })
+        if e.tile then e.tile.slot:SetPosition({ X = x, Y = y }) end
     end
+end
+
+-- Pino = fundo (só com ícone) + ícone.
+local function showPin(e, on)
+    show(e, on)
+    if e.tile then show(e.tile, on and e.iconic == true) end
 end
 
 -- Escala: os tamanhos acima são para 1080 de altura. A interface do jogo é feita para 4K
@@ -98,12 +122,17 @@ local function build(p)
     setPos(W.bar, 0, BAR_Y * K)
     W.tick = addBox(root, DIM, 2 * K, BAR_H * 0.5 * K, 0.5)
     setPos(W.tick, 0, (BAR_Y - BAR_H * 0.25) * K)
-    for i = 1, 4 do
-        local s = ((i == 1) and 12 or 8) * K
-        W.pins[i] = addBox(root, PINK, s, s, 0.5)
+    -- Do mais longe para o mais perto: o pino 1 (o mais perto, maior) fica por cima.
+    for i = 4, 1, -1 do
+        local s = ((i == 1) and PIN_NEAR or PIN_OTHER) * K
+        local tile = addBox(root, TILE_COLOR, s, s, 0.5)
+        local pin = addBox(root, PINK, s * GLYPH, s * GLYPH, 0.5)
+        pin.tile = tile
+        show(tile, false)
+        W.pins[i] = pin
     end
     W.label = addText(root, math.floor(18 * K), WHITE, 0.5, 0.5)
-    setPos(W.label, 0, (BAR_Y - BAR_H - 4) * K)
+    setPos(W.label, 0, (BAR_Y - BAR_H - 8) * K) -- acima do ícone mais perto
     W.header = addText(root, math.floor(13 * K), DIM, 0.5, 0.5)
     setPos(W.header, 0, (BAR_Y + BAR_H + 2) * K)
     _G.OUTFITPINS_UI_ROOT = root
@@ -215,7 +244,7 @@ local function update()
             t = math.max(-1, math.min(1, t))
             setPos(pin, t * half, BAR_Y * K)
             setCat(pin, state.category and state.category(m) or "outfit")
-            show(pin, true)
+            showPin(pin, true)
             if i == 1 then
                 local label = state.name(m) .. "  " .. fmtDist(e.dist)
                 if edge == "<" then label = "< " .. label elseif edge == ">" then label = label .. " >" end
@@ -223,7 +252,7 @@ local function update()
                 show(W.label, true)
             end
         else
-            show(pin, false)
+            showPin(pin, false)
             if i == 1 then show(W.label, false) end
         end
     end

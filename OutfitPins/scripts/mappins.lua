@@ -1,7 +1,8 @@
--- OutfitPins mappins: losangos no mapa do jogo (menu > Mapa) nos colecionáveis que faltam no
--- mundo atual, na cor da categoria (labels.lua), com o nome ao lado quando o mapa tem zoom.
--- Caixas e baús são os mais numerosos: losango menor e sem nome. Uma legenda no canto diz o
--- que cada cor é e quantos faltam nesta página do mapa.
+-- OutfitPins mappins: marcadores no mapa do jogo (menu > Mapa) nos colecionáveis que faltam no
+-- mundo atual: o ícone do próprio jogo para a categoria (icons.lua), na cor da categoria
+-- (labels.lua), sobre um fundo escuro, com o nome ao lado quando o mapa tem zoom. Sem os
+-- ícones, losangos coloridos. Caixas e baús são os mais numerosos: marcador menor e sem nome.
+-- Uma legenda no canto diz o que cada ícone é e quantos faltam nesta página do mapa.
 --
 -- Como o mapa do jogo funciona (WB_GameMenu_Map):
 --   * cada área do mapa (MapAlias, ex. Xion_Ground) tem um volume no mundo (SBWorldMapVolume);
@@ -21,16 +22,20 @@ local MAP_TICK = "/Game/Art/UI/Widget/GameMenu/Map/WB_GameMenu_Map.WB_GameMenu_M
 local PINK = { R = 1.0, G = 0.45, B = 0.78, A = 1.0 }
 local WHITE = { R = 1.0, G = 1.0, B = 1.0, A = 0.95 }
 local DIM = { R = 0.85, G = 0.85, B = 0.9, A = 0.9 }
-local PIN_SIZE = 36
+local PIN_SIZE = 36   -- losango (sem os ícones do jogo)
+local ICON_SIZE = 54  -- fundo do ícone; o ícone ocupa GLYPH dele
+local GLYPH = 0.86
 local LABEL_SIZE = 26
 local FULL_UPDATE = 0.2 -- s entre recálculos da lista (o mapa é estático)
 -- Zoom do mapa (CurrentSize): 1, 1.5 ou 2.5, animado entre eles. Com ~40 pins numa página,
 -- os nomes só aparecem a partir do segundo nível de zoom.
 local LABEL_ZOOM = 1.4
--- Caixas e baús: losango menor e nunca com nome (o nome seria só "Caixa de suprimentos").
+-- Caixas e baús: marcador menor e nunca com nome (o nome seria só "Caixa de suprimentos").
 local SMALL = { box = 0.65, chest = 0.8 }
+local SMALL_ICON = { box = 0.75, chest = 0.85 }
+local TILE_COLOR = { R = 0.0, G = 0.0, B = 0.02, A = 0.72 }
 -- Legenda: na tela do mapa (unidades de 4K), canto superior esquerdo, abaixo das abas do menu.
-local LEGEND_X, LEGEND_Y, LEGEND_ROW, LEGEND_TEXT = 110, 330, 40, 24
+local LEGEND_X, LEGEND_Y, LEGEND_ROW, LEGEND_TEXT = 110, 530, 40, 24 -- abaixo do nome da área (XION) e da linha decorativa
 -- Ordem da legenda (a mesma prioridade do gerador do banco).
 local CAT_ORDER = { "outfit", "exospine", "weaponcore", "bodycore", "betacore", "dronecore", "tumblercore",
     "gear", "passcode", "can", "document", "memory", "chest", "box" }
@@ -52,6 +57,9 @@ end
 
 local function log(...) if state and state.log then state.log(...) end end
 
+-- Ícones do jogo disponíveis (icons.lua)? Só dentro do Tick do mapa.
+local function iconsOn() return state.icons ~= nil and state.icons.ready() end
+
 local function construct(path, outer, name)
     uid = uid + 1
     return StaticConstructObject(StaticFindObject(path), outer, FName(string.format("OutfitPins_Map%s_%d_%d", name, os.time() % 100000, uid)))
@@ -70,7 +78,24 @@ local function iconHost(map)
     return nil
 end
 
+-- Tira widgets do mod que sobraram num painel (de uma versão anterior carregada a quente, por
+-- exemplo). Do fim para o começo, pelo nome.
+local function removeStale(panel, prefix)
+    local n = 0
+    pcall(function()
+        for i = panel:GetChildrenCount() - 1, 0, -1 do
+            local ch = panel:GetChildAt(i)
+            if ch and ch:IsValid() and ch:GetFName():ToString():sub(1, #prefix) == prefix then
+                panel:RemoveChildAt(i)
+                n = n + 1
+            end
+        end
+    end)
+    if n > 0 then log("pins do mapa: %d widgets antigos removidos", n) end
+end
+
 local function build(map, host)
+    removeStale(host, "OutfitPins_Map")
     local ov = construct("/Script/UMG.Overlay", map.WidgetTree, "Root")
     ov:SetVisibility(3)
     local slot = host:AddChildToOverlay(ov)
@@ -95,6 +120,7 @@ local function buildLegend()
     local cls = ""
     pcall(function() cls = root:GetClass():GetFName():ToString() end)
     if cls ~= "CanvasPanel" then log("pins do mapa: raiz do mapa é %s, legenda desligada", cls); return end
+    removeStale(root, "OutfitPins_MapLegend")
     local tree = c.map.WidgetTree
     local function text(size, color)
         local tb = construct("/Script/UMG.TextBlock", tree, "LegendText")
@@ -119,11 +145,15 @@ local function buildLegend()
         im:SetVisibility(1)
         local s = root:AddChildToCanvas(im)
         s:SetAutoSize(false)
-        s:SetSize({ X = 18, Y = 18 })
         s:SetAnchors({ Minimum = { X = 0, Y = 0 }, Maximum = { X = 0, Y = 0 } })
         s:SetAlignment({ X = 0.5, Y = 0.5 })
         s:SetZOrder(1000)
-        im:SetRenderTransformAngle(45)
+        if iconsOn() then
+            s:SetSize({ X = 30, Y = 30 }) -- ícone do jogo (pintado em updateLegend)
+        else
+            s:SetSize({ X = 18, Y = 18 })
+            im:SetRenderTransformAngle(45)
+        end
         local y = LEGEND_Y + i * LEGEND_ROW
         s:SetPosition({ X = LEGEND_X + 12, Y = y })
         local t = text(LEGEND_TEXT - 2, DIM)
@@ -164,7 +194,13 @@ local function updateLegend(counts, total, blocked)
             if r.pin.cat ~= cat then
                 r.pin.cat = cat
                 local col = state.color(cat)
-                r.pin.w:SetColorAndOpacity({ R = col[1], G = col[2], B = col[3], A = 1.0 })
+                local tex = iconsOn() and state.icons.texture(cat)
+                if tex then
+                    r.pin.w:SetBrushFromTexture(tex, false)
+                    r.pin.w:SetColorAndOpacity(state.icons.tint(cat, col))
+                else
+                    r.pin.w:SetColorAndOpacity({ R = col[1], G = col[2], B = col[3], A = 1.0 })
+                end
             end
             setText(r.text, string.format("%s  %d", state.word(cat), n))
             vis(r.pin, true)
@@ -174,16 +210,30 @@ local function updateLegend(counts, total, blocked)
     for j = i + 1, #lg.rows do vis(lg.rows[j].pin, false); vis(lg.rows[j].text, false) end
 end
 
-local function newPin()
-    local tree = c.map.WidgetTree
-    local im = construct("/Script/UMG.Image", tree, "Pin")
-    im:SetColorAndOpacity(PINK)
-    pcall(function() im:SetBrushSize({ X = PIN_SIZE, Y = PIN_SIZE }) end)
+local function centered(im, size)
+    pcall(function() im:SetBrushSize({ X = size, Y = size }) end)
     im:SetVisibility(3)
     local s = c.ov:AddChildToOverlay(im)
     s:SetHorizontalAlignment(2)
     s:SetVerticalAlignment(2)
-    im:SetRenderTransformAngle(45)
+end
+
+-- Pino: fundo escuro + ícone do jogo, ou só um losango colorido sem os ícones. O fundo vem
+-- antes no Overlay, então fica por baixo do ícone.
+local function newPin()
+    local tree = c.map.WidgetTree
+    local iconic = iconsOn() and state.icons.tile() ~= nil
+    local tile = nil
+    if iconic then
+        tile = construct("/Script/UMG.Image", tree, "PinTile")
+        tile:SetBrushFromTexture(state.icons.tile(), false)
+        tile:SetColorAndOpacity(TILE_COLOR)
+        centered(tile, ICON_SIZE)
+    end
+    local im = construct("/Script/UMG.Image", tree, "Pin")
+    im:SetColorAndOpacity(PINK)
+    centered(im, iconic and ICON_SIZE * GLYPH or PIN_SIZE)
+    if not iconic then im:SetRenderTransformAngle(45) end
     local tb = construct("/Script/UMG.TextBlock", tree, "Label")
     tb.Font.Size = LABEL_SIZE
     tb:SetColorAndOpacity({ SpecifiedColor = WHITE, ColorUseRule = 0 })
@@ -194,7 +244,7 @@ local function newPin()
     s2:SetHorizontalAlignment(1) -- esquerda
     s2:SetVerticalAlignment(2)
     tb:SetRenderTransformPivot({ X = 0, Y = 0.5 }) -- a escala de zoom encolhe a partir da esquerda
-    local pin = { im = im, tb = tb, shown = true, lshown = true }
+    local pin = { im = im, tile = tile, iconic = iconic, tb = tb, shown = true, lshown = true }
     c.pins[#c.pins + 1] = pin
     return pin
 end
@@ -202,7 +252,11 @@ end
 -- Losango e nome têm visibilidade própria: o nome depende do zoom e da categoria.
 local function show(pin, on, label)
     label = on and label or false
-    if pin.shown ~= on then pin.shown = on; pin.im:SetVisibility(on and 3 or 1) end
+    if pin.shown ~= on then
+        pin.shown = on
+        pin.im:SetVisibility(on and 3 or 1)
+        if pin.tile then pin.tile:SetVisibility(on and 3 or 1) end
+    end
     if pin.lshown ~= label then pin.lshown = label; pin.tb:SetVisibility(label and 3 or 1) end
 end
 
@@ -234,14 +288,25 @@ local function place(pin, tx, ty, k, text, cat)
     if catChanged then
         pin.cat = cat
         local col = state.color and state.color(cat)
-        pin.im:SetColorAndOpacity(col and { R = col[1], G = col[2], B = col[3], A = 1.0 } or PINK)
+        local tex = pin.iconic and state.icons.texture(cat)
+        if tex then
+            pin.im:SetBrushFromTexture(tex, false)
+            pin.im:SetColorAndOpacity(state.icons.tint(cat, col or { 1, 0.45, 0.78 }))
+        else
+            pin.im:SetColorAndOpacity(col and { R = col[1], G = col[2], B = col[3], A = 1.0 } or PINK)
+        end
     end
     if catChanged or pin.tx ~= tx or pin.ty ~= ty or pin.k ~= k then
         pin.tx, pin.ty, pin.k = tx, ty, k
-        local f = SMALL[cat] or 1
+        local f = (pin.iconic and SMALL_ICON[cat] or SMALL[cat]) or 1
         pin.im:SetRenderTranslation({ X = tx, Y = ty })
         pin.im:SetRenderScale({ X = k * f, Y = k * f })
-        pin.tb:SetRenderTranslation({ X = c.halfW + tx + (PIN_SIZE * 0.75 + 6) * k, Y = ty })
+        if pin.tile then
+            pin.tile:SetRenderTranslation({ X = tx, Y = ty })
+            pin.tile:SetRenderScale({ X = k * f, Y = k * f })
+        end
+        local halfPin = pin.iconic and ICON_SIZE * 0.5 or PIN_SIZE * 0.75
+        pin.tb:SetRenderTranslation({ X = c.halfW + tx + (halfPin + 6) * k, Y = ty })
         pin.tb:SetRenderScale({ X = k, Y = k })
     end
 end

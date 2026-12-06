@@ -16,9 +16,13 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
   - Session 1 (outfits only): the user loved the map pins ("Exatamente isso que eu queria").
 - **Next, decided by the user on 2026-12-06** (verbatim: "use os icones do proprio game
   primeiro, e depois vamos ver os chefes"):
-  1. **Icons instead of drawn diamonds, using the game's own icons first** (§4, "User questions
-     from 2026-12-06"). Our own PNGs only if the game's icons cannot be used safely.
-  2. **Then bosses/elites** (weapon cores) and probably Tumblers (tumbler/drone modules).
+  1. ✅ **Icons from the game itself instead of drawn diamonds** (`icons.lua`, ARCHITECTURE,
+     ENGINE notes §8). On the map: hot-loaded and checked with screenshots (icons, legend
+     position). **The compass with icons is deployed but needs a game restart to show.** Our
+     own PNGs only if the game's icons ever fail.
+  2. **Then bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and
+     probably Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
+     `Map/Pin/Icon_Pin_Monster` (loaded).
 - **In progress:** extending everything to *all* collectibles.
   - The data side is done. `node tools/build-collect-db.js` generates
     `OutfitPins/scripts/collect_db.lua` with 696 markers across 13 worlds. Each marker has a

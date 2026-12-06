@@ -33,16 +33,23 @@ Layout:
   its map position, and its render scale is `1/CurrentSize`, so it keeps the same size on screen.
 
 The mod adds its own `Overlay` to `Overlay_70` (the parent of `Overlay_Active`), fill-aligned:
-- **Diamonds:** `Image`, center-aligned, angle 45°. Translation = map position, scale =
-  1/CurrentSize. They follow drag and zoom for free.
+- **Markers** (since 2026-12-06): two center-aligned `Image`s per marker, a dark backing
+  (`HUD/WhiteRoundBox` tinted black, 54 px) and the game's icon for the category on top (86 %
+  of that), tinted with the category colour (`icons.lua`). Translation = map position, scale =
+  1/CurrentSize. They follow drag and zoom for free. Without the game icons: a diamond (36 px,
+  angle 45°).
 - **Labels:** `TextBlock`, left-aligned, pivot (0, 0.5). Translation X =
-  `halfW + tx + (PIN_SIZE*0.75 + 6)*k`, where `halfW = Image_ForSizeDummy.Brush.ImageSize.X / 2`
+  `halfW + tx + (ICON_SIZE*0.5 + 6)*k` (diamonds: `PIN_SIZE*0.75`), where `halfW = Image_ForSizeDummy.Brush.ImageSize.X / 2`
   (1820) and `k = 1/CurrentSize`.
-- Category colour per diamond. Boxes and chests are smaller (render scale `k * 0.65` / `k * 0.8`)
-  and never have labels. Other labels show only at `CurrentSize >= 1.4`.
-- **Legend** (since 2026-12-06): widgets added to `WidgetTree.RootWidget` when it is a
-  `CanvasPanel`, so they do not pan or zoom. Anchored top-left at (110, 330), rows 40 apart.
-  The root type and the position still need checking in game, with a screenshot.
+- Boxes and chests use the game's blue map-pin icons untinted, are smaller (render scale
+  `k * 0.75` / `k * 0.85`; diamonds `0.65` / `0.8`) and never have labels. Other labels show
+  only at `CurrentSize >= 1.4`.
+- **Legend** (since 2026-12-06): widgets added to `WidgetTree.RootWidget`, which is a
+  `CanvasPanel` (checked in game), so they do not pan or zoom. Anchored top-left at (110, 530),
+  below the area name and its decorative line, rows 40 apart, a 30 px icon per row. Checked
+  with screenshots.
+- When building, widgets named `OutfitPins_Map*` left in the container or the root by an older
+  copy of the module (hot reload) are removed first (`removeStale`).
 - Before building, `Overlay_Active` and its parent must be valid. The map Tick can run while the
   menu opens or closes without them, which used to give a nullptr error in `AddChildToOverlay`.
 

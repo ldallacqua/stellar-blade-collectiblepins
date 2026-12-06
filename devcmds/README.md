@@ -15,6 +15,9 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `probe_savemgr.lua` | Lists `GameInstance.SaveObjectManager.SaveObjectList`. It was empty when idle (2026-12-06) | Safe; aborts during load/save |
 | `probe_enum.lua` | Numeric values of `ESBObjectState` (None 0, Enable 1, Disable 2) | Safe |
 | `test_labels.lua` | Pure-Lua test of `labels.lua`: a name for every marker, no tag or passcode leaks → `out\test\labels.tsv` | Safe |
+| `probe_icons.lua` | One `FindAllOf("Texture2D")` (~0.5 s freeze): which of the game's icon textures are loaded → `out\textures_ui.txt` | Stable world only, not while loading |
+| `preview_icons.lua` | Shows candidate icon textures on the HUD (white and tinted) for a screenshot; run again to remove. Widgets are built in the compass tick (`shared.pendingJob`) | Safe; set `_G.OUTFITPINS_PREVIEW_LIST` for another list |
+| `hotload_mappins.lua` | Hot-loads `mappins.lua` + `icons.lua` from `out\test\` (swaps `_G.OUTFITPINS_MAP_TICK`; old widgets are removed by name) | Safe; the compass needs a restart |
 | `test_savefile.lua` | Pure-Lua test of `savefile.lua` on a copy of the save in `out\test\copy.sav`: same lines as `savestate.js` → `out\test\savefile_state.txt`, then watcher + `tracker.applySave` counts per world. Never prints the save path | Safe |
 | `test_tracker.lua` | Pure-Lua test of `tracker.lua` + `collect_db.lua` loaded from `out\test\`, with a state file. No hooks, no game objects | Safe |
 | `probe_text.lua` | Text and string-table experiments | Safe |

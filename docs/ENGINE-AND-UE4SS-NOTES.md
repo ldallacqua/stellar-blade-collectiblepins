@@ -170,6 +170,26 @@ local slot = canvas:AddChildToCanvas(w)       -- CanvasPanelSlot: SetAnchors/Set
 - UI scale: the game's UI is authored for 2160p. `K = (viewportSize.Y / viewportScale) / 1080`.
 - `TextBlock:GetDesiredSize()` returned 0 on a freshly created widget. Do not rely on it for
   layout. Use alignment instead, e.g. left-aligned text with pivot (0, 0.5).
+- **Game textures on our widgets:** `image:SetBrushFromTexture(tex, false)` keeps the brush size
+  (the slot size in a canvas, or `SetBrushSize` in an overlay) and works inside a Tick.
+  `SetColorAndOpacity` multiplies the texture, so white icons take any colour, but already
+  coloured ones (the blue `Map/Pin/*`) get muddy. Get textures with `StaticFindObject` on the
+  exact path, only if they are already loaded. Our widget then holds a reference, so GC keeps
+  the texture.
+- **Loaded in a world without opening any menu** (2026-12-06, `devcmds/probe_icons.lua`: one
+  `FindAllOf("Texture2D")`, 8789 textures, 486 ms; 1830 under `/Art/UI/`):
+  - `/Game/Art/UI/Texture/Item/Scan/scan_*`: can, memorystick, core, exospine, gear, material,
+    card, etc. These are white glyphs on a baked black square.
+  - `Album/Icons/Icon_Document`, `Icon_Memory`, `Icon_Passcode_Owend`, `Icon_Character`:
+    white glyphs on transparent.
+  - `Map/Pin/Icon_Pin_*` (Box, Puzzle, Star, Monster, Heart, ...), light blue.
+  - `HUD/WhiteRoundBox` (a white rounded square, good as a tintable backing),
+    `Map/Map_Toast_IconBG` (hexagon outline), `Item/CommonIcon/icon_location` (pin shape).
+  - **Not loaded:** the inventory item icons (`Item/Icon_Item_Can`, `Item/BodyCore`, ...),
+    since `ItemTable.Asset2D` is a soft reference. Also `Album/Icons/Icon_etc`, even though
+    `FindAllOf` listed it: `StaticFindObject` missed it (~0.4 s each time).
+- `devcmds/preview_icons.lua` shows a list of textures on the HUD, white and tinted, for a
+  screenshot, and a second run removes them.
 
 ## 9. Crash analysis
 

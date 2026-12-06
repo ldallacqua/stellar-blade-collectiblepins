@@ -41,6 +41,8 @@ if not (okDb and type(db) == "table" and type(db.markers) == "table") then
     db = dofile(scriptDir .. dbName)
 end
 local labels = dofile(scriptDir .. "labels.lua")
+local icons = dofile(scriptDir .. "icons.lua")
+icons.setLog(log)
 local tracker = dofile(scriptDir .. "tracker.lua")
 local savefile = dofile(scriptDir .. "savefile.lua")
 local ui = dofile(scriptDir .. "ui.lua")
@@ -101,6 +103,7 @@ local shared = {
     category = labels.category,
     word = labels.word,
     color = labels.color,
+    icons = icons, -- ícones do jogo por categoria (só dentro de um Tick)
     isDone = function(m) return tracker.isDone(m) end,
     isBlocked = function(m) return tracker.isOff(m) end,
     currentMarkers = function() return current.worldAlias and byWorld[current.worldAlias] or nil end,

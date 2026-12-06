@@ -3,6 +3,7 @@
 ```
 main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   markers per world
    │                    labels.lua     names and colours per category
+   │                    icons.lua      the game's own icon texture per category
    │                    tracker.lua    collected state
    │                    savefile.lua   reads the save file on disk → tracker.applySave
    │                    ui.lua         compass (HUD)
@@ -133,12 +134,29 @@ ENGINE notes §7.
   `ok()` is true once a save was parsed.
 - Tested by `devcmds/test_savefile.lua`.
 
+## icons.lua
+
+The game's own icons, per category (user decision, 2026-12-06: "use os icones do proprio game
+primeiro"). Only textures that stay loaded in a world (ENGINE notes §8).
+
+- `BY_CAT`: outfit = `Album/Icons/Icon_Character`; can, exospine, gear, cores = `Item/Scan/scan_*`;
+  memory, document, passcode = `Album/Icons/*`; box = `Map/Pin/Icon_Pin_Box`, chest =
+  `Map/Pin/Icon_Pin_Puzzle`. `TILE` = `HUD/WhiteRoundBox` (the backing).
+- `ready()`: looks up a sentinel (`scan_can`) once. If it is there, it resolves all paths and logs
+  `ícones do jogo: ligados`. If not, no icons, and it retries after 60 s, at most 3 times per
+  session, because each `StaticFindObject` miss freezes the game ~0.4 s. Every path is looked up
+  only once.
+- `texture(cat)`, `tile()`, `tint(cat, color)`. Box and chest are `NATIVE` (white tint, since
+  the pin textures are already blue).
+- Call only inside a Tick.
+
 ## ui.lua (compass)
 
 - Finds the HUD (`WB_MainHUD_Master_C`) with `GetAllWidgetsOfClass`, caches it, and re-finds it
   at most every 10 s if it is gone.
 - Builds once: a full-screen CanvasPanel at ZOrder 1000, a background bar 560×20 at y = 92, a center
-  tick, 4 pins (the first is bigger), a label, and a header. All sizes are scaled by `K`.
+  tick, 4 pins (the first is bigger: 26 vs 19), a label, and a header. All sizes are scaled by
+  `K`. Each pin is a dark backing plus an icon; pin 1 is added last, so it is on top.
 - `update()`, per tick at 33 ms:
   1. filter not-done and not-blocked markers with a position;
   2. sort by distance;
@@ -146,8 +164,9 @@ ENGINE notes §7.
   4. map ±90° onto the bar (clamped, with `<`/`>` at the edges);
   5. set the label for the nearest marker;
   6. set the header `"Colecionáveis aqui: N  (+M indisponíveis)"`.
-- Each pin takes its marker's category colour (`state.color(state.category(m))`). It calls
-  `SetColorAndOpacity` only when that pin's category changes.
+- Each pin takes its marker's category icon and colour (`icons.texture(cat)`,
+  `icons.tint(cat, color)`). It calls the game only when that pin's category changes. Without
+  the game icons, a coloured square.
 - Tick attachment: the first loadable candidate among pawn `ReceiveTick`, PC `ReceiveTick`,
   CameraManager `ReceiveTick` and HUD `Tick`. One hook per function address. A
   `triedPath` cache avoids slow `StaticFindObject` misses.
@@ -163,18 +182,20 @@ ENGINE notes §7.
     - `iconHost(map)` first checks that `Overlay_Active` and its parent are valid. If not (the
       menu is opening or closing), nothing is built and the guard is not counted.
   - Every 0.2 s, recompute the list for this map page:
-    - each visible marker gets a diamond (`Image`, 36 px, 45°) in its category colour, and a
-      white label (`TextBlock`, 26 pt, shadow);
-    - boxes and chests get smaller diamonds (`SMALL`: ×0.65 / ×0.8) and never a label;
+    - each visible marker gets a dark backing + the game's icon (54 px) in its category colour,
+      and a white label (`TextBlock`, 26 pt, shadow). Without the game icons: a diamond (36 px,
+      45°);
+    - boxes and chests are smaller (`SMALL_ICON`: ×0.75 / ×0.85) and never get a label;
     - labels show only when `CurrentSize >= LABEL_ZOOM` (1.4): zoom levels 1.5 and 2.5, not 1;
     - colour, scale and visibility are set only when they change.
   - Between full updates, only the scale and label visibility change, during the zoom
     animation.
-  - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (diamond + `"<word>  N"`)
+  - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (icon + `"<word>  N"`)
     per category present on the page, in `CAT_ORDER`.
     - It is added to `map.WidgetTree.RootWidget`, only if that is a `CanvasPanel`, so it stays
       fixed on screen. Otherwise the legend is skipped and logged.
-    - Position: `LEGEND_X/Y` in 4K units, top-left. **Not verified in game yet.**
+    - Position: `LEGEND_X/Y` = (110, 530) in 4K units, top-left, below the area name. Checked
+      with screenshots.
     - It is built once per map widget, lazily, inside the Tick.
 - `volumeFor(alias)`: the `SBWorldMapVolume` whose `MapAlias` matches. Cached per world+alias.
 - Placement formula and container details: see MAP-WIDGET.
