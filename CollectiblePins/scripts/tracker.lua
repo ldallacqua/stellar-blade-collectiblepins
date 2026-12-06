@@ -45,6 +45,12 @@ local pickupBy = {}    -- alias do item solto -> { marcadores }
 local npcBy = {}       -- EventSpawnId do inimigo -> { marcadores }
 local NPC_DEAD = 5     -- LifeState no save (ZoneNpcStorageList): 1 vivo, 5 morto
 local dirty = false
+-- Versão do que o tracker sabe: sobe a cada mudança (pego, estado, desativação, posição). A
+-- bússola e os pins do mapa só refazem a lista do que falta quando ela muda; entre mudanças,
+-- não perguntam nada por marcador.
+local version = 0
+local function changed() dirty = true; version = version + 1 end
+local EMPTY = {}
 local getPc = function() return nil end
 
 local function str(v)
@@ -103,10 +109,10 @@ local function loadPersisted()
                 local e, x, y, z = v:match("^(%S+) (%S+) (%S+) (%S+)$")
                 local m = e and markersById[e]
                 x, y, z = tonumber(x), tonumber(y), tonumber(z)
-                if m and not m.vending and x and y and z then m.x, m.y, m.z, m.fromSave = x, y, z, true end
+                if m and not m.vending and x and y and z then m.x, m.y, m.z, m.fromSave = x, y, z, true; version = version + 1 end
             else
                 -- O formato anterior associava a posição do save com o objeto seguinte.
-                dirty = true
+                changed()
             end
         end
     end
@@ -125,14 +131,14 @@ end
 function M.markEnv(id, tag)
     if opened[id] then return end
     opened[id] = true
-    dirty = true
+    changed()
     if tag ~= "save" then log("objeto pego/aberto: %s (%s)", id, tag) end
 end
 
 function M.markAch(ach, source)
     if achDone[ach] or not wantAch[ach] then return end
     achDone[ach] = true
-    dirty = true
+    changed()
     if source ~= "save" then log("registro lido: %s (%s)", ach, source) end
 end
 
@@ -155,6 +161,7 @@ end
 function M.markLiveItem(alias)
     if M.has(alias) then return end
     liveItems[alias] = true
+    version = version + 1
     log("item pego ao vivo: %s (vale até o jogo gravar)", alias)
 end
 
@@ -163,12 +170,12 @@ function M.markItem(alias, source)
     if source ~= "save" then checkPickup(alias) end
     if obtained[alias] then return end
     obtained[alias] = true
-    dirty = true
+    changed()
     if source ~= "save" then log("item obtido: %s (%s)", alias, source) end
 end
 
 local function setEnvState(id, s)
-    if envState[id] ~= s then envState[id] = s; dirty = true end
+    if envState[id] ~= s then envState[id] = s; changed() end
 end
 
 -- Mudança de estado ao vivo de um objeto (qualquer nome que ele tenha).
@@ -180,7 +187,7 @@ function M.envChanged(name, tag)
     for _, m in ipairs(list) do
         setEnvState(m.id, tag)
         -- Se mudou de estado, está ativo (a ativação não tem gancho próprio).
-        if disabled[m.id] then disabled[m.id] = nil; dirty = true end
+        if disabled[m.id] then disabled[m.id] = nil; changed() end
         if has(m.states, tag) or t:find("open") or t:find("complete") then
             M.markEnv(m.id, tag)
             if m.records then for _, r in ipairs(m.records) do M.markAch(r.ach, "ao vivo") end end
@@ -198,18 +205,22 @@ function M.liveChange(name, old, new, dist)
     local t = new:lower()
     for _, m in ipairs(list) do
         setEnvState(m.id, new)
-        if disabled[m.id] then disabled[m.id] = nil; dirty = true end
+        if disabled[m.id] then disabled[m.id] = nil; changed() end
         if has(m.states, new) or t:find("open") or t:find("complete") then
             M.markEnv(m.id, new)
             if m.records then for _, r in ipairs(m.records) do M.markAch(r.ach, "ao vivo") end end
         elseif dist <= LIVE_RADIUS and LIVE_CATS[m.cat] and not M.isDone(m) then
             liveDone[m.id] = true
+            version = version + 1
             log("pego ao vivo: %s (vale até o jogo gravar)", m.id)
         end
     end
 end
 
 function M.markersFor(name) return byName[name] end
+function M.version() return version end
+-- Para quem muda um marcador por fora (live.lua dá posição à máquina de latas).
+function M.touch() version = version + 1 end
 function M.envStateOf(id) return envState[id] end
 
 -- Consultas ---------------------------------------------------------------------
@@ -232,7 +243,7 @@ function M.isDone(m)
     -- Itens únicos: ter todos encerra o marcador. Itens empilháveis (núcleos, moeda NieR) não
     -- dizem nada sobre um lugar. O banco antigo (outfit_db) não tem "unique": conta como único.
     local n = 0
-    for _, it in ipairs(m.items or {}) do
+    for _, it in ipairs(m.items or EMPTY) do
         if it.unique ~= false then
             n = n + 1
             local eq = it.equip
@@ -265,6 +276,18 @@ function M.contextSaves(p)
         if ok and sg and sg:IsValid() then list[#list + 1] = sg end
     end
     return list
+end
+
+local CTX_FIELDS = { "CurrentSaveContext", "CurrentLoadContext" }
+local function ctxSave(p, field) return p[field].SaveGameData end
+
+-- O jogo está carregando ou gravando agora? Igual a #contextSaves(p) > 0, sem lixo.
+function M.saveBusy(p)
+    for i = 1, 2 do
+        local ok, sg = pcall(ctxSave, p, CTX_FIELDS[i])
+        if ok and sg and sg:IsValid() then return true end
+    end
+    return false
 end
 
 local function scanOne(sg)
@@ -317,12 +340,12 @@ local function scanOne(sg)
                             setEnvState(m.id, stateTag)
                             if dropped then c.open = c.open + 1; M.markEnv(m.id, "save") end
                             if type(act) == "number" and (disabled[m.id] == true) ~= isOff then
-                                disabled[m.id] = isOff or nil; dirty = true
+                                disabled[m.id] = isOff or nil; changed()
                             end
                             if isOff then c.off = c.off + 1 end
                             if l and not m.vending and (l.X ~= 0 or l.Y ~= 0 or l.Z ~= 0) then
                                 m.x, m.y, m.z, m.fromSave = l.X, l.Y, l.Z, true
-                                dirty = true
+                                changed()
                             end
                         end
                     end
@@ -379,13 +402,13 @@ function M.applySave(facts)
                 if e.state ~= "" then setEnvState(m.id, e.state) end
                 if e.dropped then c.open = c.open + 1; M.markEnv(m.id, "save") end
                 if e.act ~= nil and (disabled[m.id] == true) ~= isOff then
-                    disabled[m.id] = isOff or nil; dirty = true
+                    disabled[m.id] = isOff or nil; changed()
                 end
                 if isOff then c.off = c.off + 1 end
                 local l = e.loc
                 if l and not m.vending and (m.x ~= l[1] or m.y ~= l[2] or m.z ~= l[3] or not m.fromSave) then
                     m.x, m.y, m.z, m.fromSave = l[1], l[2], l[3], true
-                    dirty = true
+                    changed()
                 end
             end
         end
@@ -407,7 +430,7 @@ function M.applySave(facts)
             for _, m in ipairs(list) do
                 if n.life == NPC_DEAD then c.open = c.open + 1; M.markEnv(m.id, "save") end
                 local l = n.loc
-                if l and not m.x then m.x, m.y, m.z, m.fromSave = l[1], l[2], l[3], true; dirty = true end
+                if l and not m.x then m.x, m.y, m.z, m.fromSave = l[1], l[2], l[3], true; changed() end
             end
         end
     end
@@ -465,7 +488,8 @@ function M.install(opts)
     end)
     log("hooks: item=%s env=%s", okA and "ok" or tostring(errA), okE and "ok" or tostring(errE))
 
-    LoopAsync(5000, function() pcall(persist) return false end)
+    local perf = opts.perf
+    LoopAsync(5000, function() if perf then perf.run("async:persist", persist) else pcall(persist) end return false end)
 end
 
 -- Para testes: o que o tracker sabe agora.

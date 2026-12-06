@@ -3,8 +3,11 @@
 -- jogo para a categoria (icons.lua), na cor da categoria (labels.lua), só o ícone, sem fundo.
 -- Cada ícone é escalado para ter o mesmo tamanho visível (icons.scale). Sem os ícones, um
 -- quadrado colorido.
--- Custo por atualização: algumas chamadas ao jogo, só quando algo mudou. Nada de varrer
--- todos os objetos do jogo, a não ser para achar o HUD uma vez (e de novo se ele sumir).
+-- Custo (docs/PERFORMANCE.md): a cada ~33 ms, umas dez leituras do jogo (mundo, controle, HUD,
+-- rotação da câmera) e só os setters do que mudou; a cada 100 ms, a posição da personagem e da
+-- câmera, a distância e a escolha dos quatro mais perto (só Lua, sobre a lista do que falta,
+-- refeita quando o tracker muda). Nada de varrer todos os objetos do jogo, a não ser para achar
+-- o HUD uma vez (e de novo se ele sumir).
 local M = {}
 
 local HUD_CLASS = "WB_MainHUD_Master_C"
@@ -49,6 +52,13 @@ local pc
 local uid = 0
 local ktl, wll
 local errCount = 0
+
+-- Trechos raros medidos por perf.lua (com out/perf.txt): nomes com dois-pontos ficam fora do
+-- total do mod e aparecem nos engasgos (a montagem da bússola custa ~0,45 s na entrada).
+local function mark(name, t0)
+    local P = state and state.perf
+    if P then P.mark(name, os.clock() - t0) end
+end
 
 local function new(path, name)
     uid = uid + 1
@@ -123,7 +133,9 @@ local function setCat(e, cat)
     e.cat = cat
     local c = state.color and state.color(cat)
     local icons = state.icons
+    local t0 = os.clock()
     local tex = icons and icons.ready() and icons.texture(cat)
+    mark("bússola:ícones", t0)
     local size
     if tex then
         e.w:SetBrushFromTexture(tex, false)
@@ -168,6 +180,7 @@ end
 -- Escala: os tamanhos acima são para 1080 de altura. A interface do jogo é feita para 4K
 -- (escala 1.0 em 2160), então medimos a altura útil do HUD e escalamos tudo.
 local function build(p)
+    local t0 = os.clock()
     local vs, sc = wll:GetViewportSize(p), wll:GetViewportScale(p)
     K = (sc and sc > 0 and vs and vs.Y > 0) and (vs.Y / sc) / 1080 or 1
     local canvas = hudw.WidgetTree.RootWidget
@@ -184,6 +197,7 @@ local function build(p)
     rs:SetAnchors({ Minimum = { X = 0, Y = 0 }, Maximum = { X = 1, Y = 1 } })
     rs:SetOffsets({ Left = 0, Top = 0, Right = 0, Bottom = 0 })
     rs:SetZOrder(1000)
+    mark("montar:raiz", t0); t0 = os.clock()
     W = { root = { w = root, slot = rs, shown = true }, pins = {}, drop = 0 }
     local function box(color, w, h, x, y)
         local b = addBox(root, color, w * K, h * K, 0.5)
@@ -206,6 +220,7 @@ local function build(p)
     for j = -3, 3 do
         if j == 0 then box(INK, 2, 12, 0, ROW_STRIP) else box(CYAN_LINE, 1, 6, j / 3 * W.half, ROW_STRIP) end
     end
+    mark("montar:caixas", t0); t0 = os.clock()
     -- Do mais longe para o mais perto: o pino 1 (o mais perto, maior) fica por cima.
     for i = 4, 1, -1 do
         local s = ((i == 1) and PIN_NEAR or PIN_OTHER) * K
@@ -213,6 +228,7 @@ local function build(p)
         pin.base = s
         W.pins[i] = pin
     end
+    mark("montar:pinos", t0); t0 = os.clock()
     -- Setas nas pontas da faixa: o mais perto está atrás, daquele lado.
     W.left = addText(root, math.floor(22 * K), CYAN, 0.5, 0.5, FONT_MAIN)
     setPos(W.left, -(half - 12) * K, ROW_STRIP * K)
@@ -229,7 +245,9 @@ local function build(p)
     setPos(W.header, -(half - MARGIN) * K, ROW_SUM * K)
     W.blocked = addText(root, math.floor(16 * K), DIM, 0.5, 1, FONT_SUB)
     setPos(W.blocked, (half - MARGIN) * K, ROW_SUM * K)
+    mark("montar:textos", t0); t0 = os.clock()
     W.gameCompass = findGameCompass(canvas)
+    mark("montar:bússola-do-jogo", t0)
     W.nextCompassCheck = 0
     if state.log then
         state.log("bússola do jogo: %s", W.gameCompass and "achada (a do mod desce quando ela aparece)" or "não achada")
@@ -238,39 +256,54 @@ local function build(p)
 end
 
 -- O HUD do jogo é achado com WidgetBlueprintLibrary.GetAllWidgetsOfClass só entre os
--- widgets na tela (feito em C++ pelo jogo, barato), e guardado. FindAllOf do UE4SS travaria
--- a tela ~400 ms. Procura de novo só se o guardado deixar de existir, a cada 10 s no máximo.
-local HUD_CLASS_PATH = "/Game/Art/UI/Widget/HUD/WB_MainHUD_Master.WB_MainHUD_Master_C"
-local hudClass, wbl
+-- widgets na tela (feito em C++ pelo jogo, barato), pelo nome da classe, e guardado.
+-- FindAllOf do UE4SS travaria a tela ~400 ms, e procurar a classe pelo caminho
+-- (StaticFindObject) custava ~200 ms na primeira vez de cada sessão. Procura de novo só se o
+-- guardado deixar de existir, a cada 10 s no máximo.
+local uwClass, wbl
 
+-- Funções fixas para o pcall: uma closure nova por chamada é lixo a cada tick.
+local function isInViewport(w) return w:IsInViewport() end
 local function inViewport(w)
-    local ok, v = pcall(function() return w:IsInViewport() end)
+    local ok, v = pcall(isInViewport, w)
     return ok and v
 end
 
 -- Os itens da lista de saída vêm embrulhados (RemoteUnrealParam): o widget sai com :get().
+local function getObj(v) return v:get() end
 local function unwrap(v)
-    local ok, r = pcall(function() return v:get() end)
+    local ok, r = pcall(getObj, v)
     if ok and r then return r end
     return v
 end
 
-local function findHud(p)
-    if hudw and hudw:IsValid() then return inViewport(hudw) end
-    hudw, W = nil, nil
+-- O HUD sair da tela (cenas, menus) é conferido HUD_EVERY; a validade, a cada tick (os
+-- widgets da bússola são filhos dele).
+local HUD_EVERY = 0.25
+local nextHud, hudOn = 0, false
+local function findHud(p, now)
+    if hudw and hudw:IsValid() then
+        if now >= nextHud then nextHud = now + HUD_EVERY; hudOn = inViewport(hudw) end
+        return hudOn
+    end
+    hudw, W, nextHud = nil, nil, 0
     if os.time() < nextFind then return false end
     nextFind = os.time() + 10
-    if not (hudClass and hudClass:IsValid()) then hudClass = StaticFindObject(HUD_CLASS_PATH) end
-    if not (hudClass and hudClass:IsValid()) then return false end
+    local t0 = os.clock()
     for i = #hudOut, 1, -1 do hudOut[i] = nil end
     local found = hudOut
-    wbl:GetAllWidgetsOfClass(p, found, hudClass, true)
+    wbl:GetAllWidgetsOfClass(p, found, uwClass, true)
     for _, v in ipairs(found) do
         local w = unwrap(v)
-        if w and w:IsValid() then hudw = w; break end
+        if w and w:IsValid() and w:GetClass():GetFName():ToString() == HUD_CLASS then hudw = w; break end
     end
+    for i = #hudOut, 1, -1 do hudOut[i] = nil end -- solta os embrulhos já (veja live.lua)
+    mark("bússola:achar-hud", t0)
     if hudw and state.log then state.log("bússola presa ao HUD: %s", hudw:GetFName():ToString()) end
-    return hudw ~= nil and inViewport(hudw)
+    if not hudw then return false end
+    nextHud = now + HUD_EVERY
+    hudOn = inViewport(hudw)
+    return hudOn
 end
 
 local function getPc()
@@ -284,29 +317,37 @@ local function getPc()
     return pc
 end
 
--- Vírgula decimal, como no português.
-local function fmtDist(cm)
-    local m = cm / 100
-    if m >= 1000 then return (string.format("%.1f km", m / 1000):gsub("%.", ",")) end
-    return string.format("%d m", math.floor(m + 0.5))
+-- Distância em texto, com vírgula decimal. A chave (metros inteiros; acima de 1 km, décimos de
+-- km, em negativo) muda exatamente quando o texto mudaria: o texto só é refeito então.
+local function distKey(cm)
+    local r = math.floor(cm / 100 + 0.5)
+    if r < 1000 then return r end
+    return -math.floor(cm / 10000 + 0.5)
+end
+local function distText(key)
+    if key >= 0 then return string.format("%d m", key) end
+    local t = -key
+    return string.format("%d,%d km", t // 10, t % 10)
 end
 
 -- Corta nomes longos em NAME_MAX caracteres (UTF-8), com reticências.
+local function u8len(s) return utf8.len(s) end
 local function clip(s)
-    local ok, n = pcall(function() return utf8.len(s) end)
+    local ok, n = pcall(u8len, s)
     if not ok or not n or n <= NAME_MAX then return s end
     local cut = utf8.offset(s, NAME_MAX)
     return s:sub(1, cut - 1) .. "…"
 end
 
 -- Com a bússola do jogo na tela, a nossa desce para baixo dela (confere duas vezes por segundo).
+local function compassOn(gc) return gc:IsValid() and gc:IsVisible() end
 local function avoidGameCompass(now)
     if now < W.nextCompassCheck then return end
     W.nextCompassCheck = now + 0.5
     local gc = W.gameCompass
     local on = false
     if gc then
-        local ok, v = pcall(function() return gc:IsValid() and gc:IsVisible() end)
+        local ok, v = pcall(compassOn, gc)
         on = ok and v or false
     end
     local drop = on and GAME_COMPASS_DROP or 0
@@ -321,54 +362,136 @@ local function hideAll()
     if W and W.root.w:IsValid() then show(W.root, false) end
 end
 
-local function update()
-    if state.worldReady and not state.worldReady() then return end
-    local list = state.enabled and state.currentMarkers() or nil
-    if not list or #list == 0 then return hideAll() end
-    local p = getPc()
-    if not p then return hideAll() end
-    local pawn = p.Pawn
-    if not pawn or not pawn:IsValid() then return hideAll() end
-    if not findHud(p) then return end
-    if not W then build(p) end
-
-    local ploc = pawn:K2_GetActorLocation()
-    local cm = p.PlayerCameraManager
-    local camLoc, camRot = ploc, p:GetControlRotation()
-    if cm and cm:IsValid() then camLoc, camRot = cm:GetCameraLocation(), cm:GetCameraRotation() end
-    local yaw = math.rad(camRot.Yaw)
-
-    local items, remaining, blocked = {}, 0, 0
-    for _, m in ipairs(list) do
+-- O que falta no mundo atual (só Lua). Refeito só quando a lista do mundo ou a versão do
+-- tracker muda (tracker.version): entre mudanças, nenhuma pergunta por marcador.
+local sel = { list = nil, ver = nil, open = {}, nOpen = 0, remaining = 0, blocked = 0 }
+local function refreshOpen(list)
+    local ver = state.version and state.version() or nil
+    if ver and sel.list == list and sel.ver == ver then return end
+    sel.list, sel.ver = list, ver
+    local open, n, remaining, blocked = sel.open, 0, 0, 0
+    for i = 1, #list do
+        local m = list[i]
         if not state.isDone(m) then
             if state.isBlocked and state.isBlocked(m) then blocked = blocked + 1
             else
                 remaining = remaining + 1
-                if m.x then
-                    local dx, dy, dz = m.x - ploc.X, m.y - ploc.Y, m.z - ploc.Z
-                    items[#items + 1] = { m = m, dist = math.sqrt(dx * dx + dy * dy + dz * dz) }
-                end
+                if m.x then n = n + 1; open[n] = m end
             end
         end
     end
-    if remaining == 0 and blocked == 0 then return hideAll() end
+    for i = n + 1, sel.nOpen do open[i] = nil end
+    sel.nOpen, sel.remaining, sel.blocked = n, remaining, blocked
+end
+
+-- Os mais perto, em vagas fixas (sem tabela nova nem sort por atualização).
+local topM, topD = {}, {}
+local function pickNearest(px, py, pz, want)
+    local n, open = 0, sel.open
+    for i = 1, sel.nOpen do
+        local m = open[i]
+        local dx, dy, dz = m.x - px, m.y - py, m.z - pz
+        local d2 = dx * dx + dy * dy + dz * dz
+        if n < want or d2 < topD[n] then
+            local j = n < want and n + 1 or n
+            while j > 1 and topD[j - 1] > d2 do
+                topM[j], topD[j] = topM[j - 1], topD[j - 1]
+                j = j - 1
+            end
+            topM[j], topD[j] = m, d2
+            if n < want then n = n + 1 end
+        end
+    end
+    for i = n + 1, 4 do topM[i], topD[i] = nil, nil end
+end
+
+-- A câmera lida da propriedade que GetCameraLocation/GetCameraRotation devolvem (o jogo a
+-- preenche a cada frame): 18 µs as duas, contra 71 µs por função (devcmds/probe_rootloc.lua).
+local function povOf(cm) return cm.CameraCachePrivate.POV end
+local function k2Location(a) local l = a:K2_GetActorLocation(); return l.X, l.Y, l.Z end
+
+-- Posição da personagem e da câmera: lidas a cada LOC_EVERY (a distância e a escolha dos mais
+-- perto mudam devagar). A rotação da câmera, que move os pinos, a cada tick.
+local LOC_EVERY = 0.1
+local nextLoc = 0
+local camX, camY = 0, 0
+
+local function update()
+    local list = state.enabled and state.currentMarkers() or nil
+    if not list or #list == 0 then return hideAll() end
+    -- Mundo trocando, carregando ou gravando: não mexe em nada.
+    local p
+    if state.readyPc then p = state.readyPc()
+    elseif not state.worldReady or state.worldReady() then p = getPc() end
+    if not p then return end
+    local now = os.clock()
+    if not findHud(p, now) then return end
+    if not W then
+        build(p)
+        if state.onBuilt then state.onBuilt() end
+    end
+
+    local cm = p.PlayerCameraManager
+    if cm and not cm:IsValid() then cm = nil end
+    local pov
+    if cm then
+        local okP, v = pcall(povOf, cm)
+        if okP then pov = v end
+    end
+    local pl = state.player
+    if now >= nextLoc or not pl.x then
+        nextLoc = now + LOC_EVERY
+        local pawn = p.Pawn
+        if not (pawn and pawn:IsValid()) then return hideAll() end
+        local x, y, z = (state.location or k2Location)(pawn)
+        pl.x, pl.y, pl.z, pl.at = x, y, z, now
+        if pov then local c = pov.Location; camX, camY = c.X, c.Y
+        elseif cm then local c = cm:GetCameraLocation(); camX, camY = c.X, c.Y
+        else camX, camY = x, y end
+        refreshOpen(list)
+        pickNearest(x, y, z, math.min(4, state.maxShown or 4))
+        if sel.remaining == 0 and sel.blocked == 0 then return hideAll() end
+        -- Mesmas palavras da legenda do mapa; os indisponíveis só quando existem.
+        if W.remaining ~= sel.remaining then
+            W.remaining = sel.remaining
+            setText(W.header, string.format("Faltam aqui: %d", sel.remaining))
+        end
+        if W.blockedN ~= sel.blocked then
+            W.blockedN = sel.blocked
+            if sel.blocked > 0 then setText(W.blocked, string.format("+%d indisponíveis", sel.blocked)) end
+        end
+        show(W.blocked, sel.blocked > 0)
+        local m1 = topM[1]
+        if m1 then
+            if W.labelM ~= m1 or W.labelVer ~= sel.ver then
+                W.labelM, W.labelVer = m1, sel.ver
+                setText(W.label, clip(state.name(m1)))
+            end
+            local d = math.sqrt(topD[1])
+            local key = distKey(d)
+            if W.distKey ~= key then W.distKey = key; setText(W.dist, distText(key)) end
+            setTextColor(W.dist, d < NEAR_M * 100 and AMBER or CYAN)
+        end
+        show(W.label, m1 ~= nil)
+        show(W.dist, m1 ~= nil)
+    elseif sel.remaining == 0 and sel.blocked == 0 then
+        return hideAll()
+    end
     show(W.root, true)
-    avoidGameCompass(os.clock())
-    table.sort(items, function(a, b) return a.dist < b.dist end)
+    avoidGameCompass(now)
 
-    -- Mesmas palavras da legenda do mapa; os indisponíveis só quando existem.
-    setText(W.header, string.format("Faltam aqui: %d", remaining))
-    if blocked > 0 then setText(W.blocked, string.format("+%d indisponíveis", blocked)) end
-    show(W.blocked, blocked > 0)
-
+    local yawDeg
+    if pov then yawDeg = pov.Rotation.Yaw
+    elseif cm then yawDeg = cm:GetCameraRotation().Yaw
+    else yawDeg = p:GetControlRotation().Yaw end
+    local yaw = math.rad(yawDeg)
     local half = W.half * K
     local edge
     for i = 1, 4 do
-        local e = items[i]
+        local m = topM[i]
         local pin = W.pins[i]
-        if e and i <= (state.maxShown or 4) then
-            local m = e.m
-            local rel = math.atan(m.y - camLoc.Y, m.x - camLoc.X) - yaw
+        if m then
+            local rel = math.atan(m.y - camY, m.x - camX) - yaw
             rel = (rel + math.pi) % (2 * math.pi) - math.pi
             local t = rel / (math.pi / 2) -- -1..1 dentro de ±90°; positivo = à direita
             if i == 1 then edge = t < -1 and "<" or (t > 1 and ">" or nil) end
@@ -376,16 +499,8 @@ local function update()
             setPos(pin, t * half, ROW_STRIP * K)
             setCat(pin, state.category and state.category(m) or "outfit")
             show(pin, true)
-            if i == 1 then
-                setText(W.label, clip(state.name(m)))
-                setText(W.dist, fmtDist(e.dist))
-                setTextColor(W.dist, e.dist < NEAR_M * 100 and AMBER or CYAN)
-                show(W.label, true)
-                show(W.dist, true)
-            end
         else
             show(pin, false)
-            if i == 1 then show(W.label, false); show(W.dist, false) end
         end
     end
     show(W.left, edge == "<")
@@ -411,17 +526,20 @@ local hookFn, hookPath
 local lastTick = 0
 local warnedNoTick = false
 
+local noPerf = { frame = function() end, run = function(_, fn, ...) return pcall(fn, ...) end }
 local function onTick()
+    local P = state.perf or noPerf
+    P.frame("jogo") -- este Tick vem a cada frame: é onde perf.lua mede o tempo de frame
     local now = os.clock()
     if now - lastTick < TICK_INTERVAL then return end
     lastTick = now
     local job = state.pendingJob
     if job then
         state.pendingJob = nil
-        local ok, err = pcall(job)
+        local ok, err = P.run("job", job)
         if not ok and state.log then state.log("tarefa no tick falhou: %s", tostring(err)) end
     end
-    local ok, err = pcall(update)
+    local ok, err = P.run("compass", update)
     if not ok then
         errCount = errCount + 1
         if errCount <= 5 and state.log then state.log("bússola erro: %s", tostring(err)) end
@@ -458,16 +576,21 @@ end
 function M.attach(p)
     if hookFn and hookFn:IsValid() then return true end
     hookFn, hookPath = nil, nil
-    local hud = nil
-    pcall(function() if findHud(p) then hud = hudw end end)
+    -- O HUD só é procurado se os outros não servirem (main.lua chama isto já na entrada do
+    -- mundo, quando o HUD pode ainda não existir).
     local cands = {
         { p.Pawn, "ReceiveTick" },
         { p, "ReceiveTick" },
         { p.PlayerCameraManager, "ReceiveTick" },
-        { hud, "Tick" },
+        { "hud", "Tick" },
     }
     for _, c in ipairs(cands) do
-        local ok, fpath, f = pcall(bpFunction, c[1], c[2])
+        local obj = c[1]
+        if obj == "hud" then
+            obj = nil
+            pcall(function() if findHud(p, os.clock()) then obj = hudw end end)
+        end
+        local ok, fpath, f = pcall(bpFunction, obj, c[2])
         if ok and fpath then
             local addr = f:GetAddress()
             if not hookedAddr[addr] then
@@ -488,18 +611,31 @@ function M.attach(p)
 end
 
 function M.resetWorld()
-    hudw, hudClass, W, pc, hookFn, hookPath = nil, nil, nil, nil, nil, nil
-    nextFind, nextPc = 0, 0
+    hudw, W, pc, hookFn, hookPath = nil, nil, nil, nil, nil
+    nextFind, nextPc, nextHud, nextLoc = 0, 0, 0, 0
+    sel.list, sel.ver = nil, nil
+    for i = 1, 4 do topM[i], topD[i] = nil, nil end
+    if state and state.player then state.player.x = nil end
     _G.COLLECTIBLEPINS_UI_ROOT = nil
 end
 
 function M.hasTick() return hookFn ~= nil and hookFn:IsValid() end
 
+-- As duas fontes, procuradas já na entrada do mundo (main.lua): a primeira busca custa ~20 ms
+-- cada, e na montagem da bússola ela caía com você já jogando.
+function M.prefetchFonts()
+    gameFont(FONT_MAIN)
+    gameFont(FONT_SUB)
+end
+
 function M.install(sharedState)
     state = sharedState
+    -- Posição da personagem da última atualização (main.lua passa a live.due).
+    state.player = state.player or { at = -math.huge }
     ktl = StaticFindObject("/Script/Engine.Default__KismetTextLibrary")
     wll = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary")
     wbl = StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary")
+    uwClass = StaticFindObject("/Script/UMG.UserWidget")
 end
 
 return M

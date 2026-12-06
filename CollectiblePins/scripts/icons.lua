@@ -6,9 +6,13 @@
 --
 -- Só texturas que o jogo mantém carregadas o tempo todo num mundo (vistas com
 -- devcmds/probe_icons.lua sem o mapa ter sido aberto). Nada de LoadAsset. StaticFindObject num
--- caminho que não existe trava a tela ~0,4 s, então:
+-- caminho que não existe trava a tela ~0,4 s, e mesmo num que existe a primeira busca da
+-- sessão custa 20-200 ms (a segunda, ~0: devcmds/probe_find_cost.lua). Então:
 --   * primeiro um caminho-sentinela; se ele faltar, nada de ícones (ficam os losangos) e só se
 --     tenta de novo daqui a RETRY_EVERY s, no máximo MAX_TRIES vezes por sessão;
+--   * main.lua aquece (prefetch) as categorias do mundo logo que ele é reconhecido, junto dos
+--     engasgos do próprio carregamento; depois a bússola e o mapa só pegam o resultado (antes,
+--     as 11 buscas caíam na montagem da bússola, ~0,4 s já com você jogando);
 --   * cada caminho é procurado uma vez só (o resultado, achado ou não, fica guardado).
 -- Usar só de dentro de um Tick (a bússola e o mapa chamam daqui ao montar os widgets).
 -- Os widgets que usam a textura guardam referência a ela, então o jogo não a descarta.
@@ -83,13 +87,40 @@ local function find(rel)
     return v or nil
 end
 
--- Primeira textura disponível da categoria: (textura, caminho) ou nil.
+-- Primeira textura disponível da categoria: (textura, caminho) ou nil. Uma reserva ou a falta
+-- de ícone vai para o log uma vez por categoria.
+local noted = {}
 local function pick(cat)
-    for _, rel in ipairs(BY_CAT[cat] or BY_CAT.outfit) do
+    local list = BY_CAT[cat] or BY_CAT.outfit
+    for i, rel in ipairs(list) do
         local t = find(rel)
-        if t then return t, rel end
+        if t then
+            if i > 1 and not noted[cat] then noted[cat] = true; log("ícone de %s: usa %s", cat, rel) end
+            return t, rel
+        end
     end
+    if not noted[cat] then noted[cat] = true; log("ícone de %s: nenhum (fica o losango)", cat) end
     return nil
+end
+
+-- Aquecimento: a primeira opção de cada categoria em cats ({ [cat] = true }) é procurada uma
+-- vez, sem guardar nada. Se o sentinela ainda não estiver carregado, para aí (no máximo uma
+-- busca perdida, ~0,4 s, ainda no carregamento), e tudo segue como sem o aquecimento.
+local function fullPath(rel) return BASE .. rel .. "." .. rel:match("([%w_]+)$") end
+function M.prefetch(cats)
+    if ok == false then return 0 end
+    local s = StaticFindObject(fullPath(SENTINEL))
+    if not (s and s:IsValid()) then return 0 end
+    local n, seen = 1, { [SENTINEL] = true }
+    for cat in pairs(cats) do
+        local rel = (BY_CAT[cat] or BY_CAT.outfit)[1]
+        if not seen[rel] then
+            seen[rel] = true
+            n = n + 1
+            StaticFindObject(fullPath(rel))
+        end
+    end
+    return n
 end
 
 -- true se os ícones podem ser usados agora. Barato depois da primeira vez.
@@ -100,16 +131,7 @@ function M.ready()
     cache[SENTINEL] = nil
     if find(SENTINEL) then
         ok = true
-        local notes = {}
-        local cats = {}
-        for cat in pairs(BY_CAT) do cats[#cats + 1] = cat end
-        table.sort(cats)
-        for _, cat in ipairs(cats) do
-            local _, rel = pick(cat)
-            if not rel then notes[#notes + 1] = cat .. " sem ícone"
-            elseif rel ~= BY_CAT[cat][1] then notes[#notes + 1] = cat .. " usa " .. rel end
-        end
-        log("ícones do jogo: ligados%s", #notes > 0 and (" (" .. table.concat(notes, "; ") .. ")") or "")
+        log("ícones do jogo: ligados (cada categoria é procurada quando aparece pela primeira vez)")
     else
         ok = false
         log("ícones do jogo: não carregados (tentativa %d de %d), ficam os losangos", tries, MAX_TRIES)
