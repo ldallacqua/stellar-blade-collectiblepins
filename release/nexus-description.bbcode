@@ -1,0 +1,73 @@
+[size=5][b]CollectiblePins[/b][/size]
+Shows every collectible you still don't have, inside the game: a compass bar on the HUD and pins on the game's own world map. Each marker disappears once you pick the item up.
+
+[img]https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/download/media/compass-closeup.jpg[/img]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*][b]Compass bar[/b] at the top of the HUD: the nearest uncollected items, their direction and distance, and how many are left in the area.
+[*][b]Pins on the world map[/b] (menu > Map), drawn with the game's own icons, with a legend of what is left in the region per category and the item name on hover. They follow drag and zoom.
+[*][b]Every collectible[/b]: outfits, cans (NieR cans included), memory sticks, documents, passcodes, gear, exospines, body/beta/weapon cores, drone and tumbler modules (including those carried by enemies), photo challenges, supply boxes and chests.
+[*][b]Markers vanish once collected.[/b] The mod reads your save file (read only: it never writes to it) and notices pickups live.
+[*][b]English or Portuguese[/b], following the game's language. Item, record and enemy names are the game's own.
+[*][b]Light[/b]: about 0.8% of the game thread while playing, and the map keeps its frame rate while zooming.
+[/list]
+
+[img]https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/download/media/map-legend.jpg[/img]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]Stellar Blade on Steam (PC).
+[*][url=https://www.nexusmods.com/stellarblade/mods/148]UE4SS for Stellar Blade[/url]. Tested with UE4SS 3.1.0 for StellarBlade.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Install UE4SS for Stellar Blade.
+[*]Download the main file and extract it into <Steam library>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\
+You should end up with ...\ue4ss\Mods\CollectiblePins\enabled.txt
+[*]Start the game.
+[/list]
+[b]Update[/b]: extract over the old folder and keep out\ (it remembers what you collected).
+[b]Uninstall[/b]: delete ue4ss\Mods\CollectiblePins\
+Manual installation is the tested path.
+
+[size=4][b]Keys[/b][/size]
+[list]
+[*][b]F6[/b] shows or hides the compass and the map pins.
+[*][b]F7[/b] writes your position to out\positions.txt, for reporting a wrong marker.
+[/list]
+[b]Language[/b]: Portuguese when the game is in Portuguese (Brazil), English otherwise. To force one, create ue4ss\Mods\CollectiblePins\out\lang.txt containing en or pt.
+
+[img]https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/download/media/map-detail.jpg[/img]
+
+[size=4][b]Notes[/b][/size]
+[list]
+[*]Markers come from the game's own tables (positions, items, achievements). Items given by events, shops or quest rewards with no place in the world are not pinned.
+[*]"+N unavailable" counts items you cannot get yet, such as rewards of a quest you have not started.
+[*]Passcodes show only as "Passcode": the record's title is the code itself.
+[*]Nothing is sent anywhere. The save file is found from Steam's own files and is only read.
+[*]Found a wrong or missing marker? Stand where it should be, press F7, and post the last line of out\positions.txt in the Bugs tab or as a [url=https://github.com/ldallacqua/stellar-blade-collectiblepins/issues]GitHub issue[/url], with what you expected.
+[/list]
+
+[size=4][b]Verified download[/b][/size]
+The file here is the same archive as the GitHub release. It is built by GitHub Actions from the tagged commit and carries a signed build provenance attestation.
+[code]CollectiblePins-1.0.0.zip
+SHA-256: 45f63fd7f68aa3beb6d5ab7bd8f319d231864709caec457086734e83d9765c30[/code]
+To check it, in PowerShell:
+[code]Get-FileHash .\CollectiblePins-1.0.0.zip -Algorithm SHA256
+gh attestation verify CollectiblePins-1.0.0.zip --repo ldallacqua/stellar-blade-collectiblepins[/code]
+Release page: [url=https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/tag/v1.0.0]v1.0.0 on GitHub[/url]
+
+[size=4][b]Source code[/b][/size]
+MIT licensed, on [url=https://github.com/ldallacqua/stellar-blade-collectiblepins]GitHub[/url], with the docs on how the marker data is generated from the game. The repository holds no game assets or game data.
+
+[size=4][b]Português (BR)[/b][/size]
+Mostra no próprio jogo onde estão os colecionáveis que você ainda não pegou: uma bússola no topo da tela e pins no mapa do jogo, com legenda por categoria e o nome do item ao passar o mouse. Cada marcador some quando você pega o item. Os textos ficam em português quando o jogo está em português. [b]F6[/b] liga e desliga. Instalação: instale o UE4SS e extraia o zip em ...\SB\Binaries\Win64\ue4ss\Mods\
+
+[size=4][b]Credits[/b][/size]
+[list]
+[*]The UE4SS project, and UE4SS for Stellar Blade.
+[*]The code was written with AI coding agents (Claude Code and OpenAI Codex), directed, reviewed and tested in game by the author. The thumbnail was made with AI image generation; the screenshots are from the game.
+[*]Stellar Blade is a trademark of its owners. This is an unofficial fan mod, not affiliated with or endorsed by SHIFT UP or Sony Interactive Entertainment.
+[/list]
