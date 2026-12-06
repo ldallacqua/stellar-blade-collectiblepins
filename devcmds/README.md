@@ -20,6 +20,7 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `hotload_mappins.lua` | Hot-loads `mappins.lua` + `icons.lua` from `out\test\` (swaps `_G.OUTFITPINS_MAP_TICK`; old widgets are removed by name) | Safe; the compass needs a restart |
 | `spy_rpcs.lua` | Hooks the PlayerController's env/achievement/item RPCs and logs their arguments to `outspy.txt`; run again to remove. **They never fired** (2026-12-06), even when picking up a document | Safe (registering was fine) |
 | `probe_envactors.lua` | `GetAllActorsOfClass(SBZoneEnvActor)` + `EnvSpawnAlias`/`StateTagName` of the current world's markers → `outenvactors.txt`. 180 actors in Xion, < 1 ms | Safe (in a world) |
+| `trace_pickups.lua` | Records observed `StateTagName` / `IsValid` changes for Fada, gear box 048, puzzle chest 132, and every Xion supply box → `out/pickup_trace_*.tsv`. Stops in six minutes or on a second run | Read-only; start idle in Xion |
 | `probe_map_hover.lua` | One-shot on the next map Tick: map/pointer/icon function and property names (filtered), widget tree, sound properties → `outmap_hover.txt` | Safe (names and a few typed reads only) |
 | `spy_mapsound.lua` | Hooks the map BP's `IconHover`/`IconUnHover`/... and logs pointer position, pan, zoom → `outspy_sound.txt` | Safe now. **An earlier version with native hooks on engine sound functions CRASHED the game** |
 | `probe_sounds.lua` | Lists loaded UI sound assets (`FindAllOf` SoundCue/SoundWave) → `outsounds_ui.txt` | ~1 s freeze; stable world only. Not run yet |

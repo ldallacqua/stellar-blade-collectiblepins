@@ -5,6 +5,28 @@ test, is in progress; the save is now read from the file on disk).
 
 Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
+## Current test: Xion pickup trace
+
+The first pickup test is instrumented via `devcmds/trace_pickups.lua`. The running test save
+already had Fada (`Xion_10_EnvS_103`), gear box `Xion_10_EnvS_048`, and puzzle chest
+`Xion_10_EnvS_132` pending, so there was no restart or restore. The initial trace saw all
+three actors valid (respectively `Off`, `Close`, `Close`). It also saw six loaded supply
+boxes. These are baseline observations.
+
+- Run the command through the dev channel while idle in Xion. It writes a new
+  `out/pickup_trace_*.tsv` and runs for up to six minutes. Run it again to stop early.
+  It samples the three named targets and all Xion supply-box markers, including finished
+  markers and actors beyond the live detector's radius. The trace records each observed
+  `StateTagName` or `IsValid` change with the marker and an actor reference number.
+- Ask the player to pick up Fada first. Then test the gear box, successfully solve and open
+  the puzzle chest, and open a regular supply box. For each one, note when the reward is
+  granted and when the compass pin disappears. Compare the trace with the save-watcher
+  log and capture another `probe_envactors.lua` snapshot after the box/chest actions.
+- Still pending: capture the interactions and use those results to fix `live.lua`. Verify
+  that the pins disappear on pickup and that an unopened puzzle chest keeps its pin.
+  Then check map hover at zoom 1.5 and 2.5, followed by bosses/elites and Tumblers, and
+  lastly the map hover sound. Ask the user before restoring real progress.
+
 ## 0. TL;DR
 
 - **Working and deployed (on `feat/all-collectibles`):** all collectibles.
