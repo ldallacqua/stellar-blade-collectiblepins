@@ -310,7 +310,22 @@ Results so far (2026-12-06, Xion, step 1–4 code):
   nearest collectibles, and that set changes as you move. Possible improvements, to discuss: merge
   pins at the same spot, show more pins.
 
-#### Step 5a: read the save file ✅ written and tested, not deployed
+#### Step 5b: Christmas items and the coroutine log error ✅ committed, not deployed
+
+- Deployed step 5a at 03:07 UTC and restarted. `save no disco: encontrado` and, in Xion, the
+  compass showed **`Colecionáveis aqui: 42 (+25 indisponíveis)`**, as predicted.
+- But each read logged `save no disco: erro ao ler (... lua_instances ...)`: UE4SS functions
+  fail inside the mod's own coroutine (ENGINE notes §2). The facts were applied anyway. Fixed:
+  only the parse runs in the coroutine.
+- The user pointed out that the Christmas items were wrongly unavailable. `Xion_10_EnvS_231..234`
+  are the Christmas target drones (presents hanging from drones, shot down). They are `Off`
+  until you get close. The builder now treats switches started by `E_Seq_*` as available
+  (GAME-DATA). Also `Xion_10_EnvS_235`, under the tree, is now "Vestido Natalino" instead of a
+  plain box. Expected Xion with the 23:52 save: 46 missing / 21 unavailable / 2 done.
+- Next: deploy and restart **when the user says it is OK** (they are playing), then check that
+  the log has no `erro ao ler` and the compass shows 46 (+21) or fewer.
+
+#### Step 5a: read the save file ✅ deployed 2026-12-06 03:07 UTC
 
 - `savefile.lua` (see ARCHITECTURE and ENGINE notes §7) + `tracker.applySave` + the watcher
   loop in `main.lua`. The in-memory read now runs only if the file was not read.
@@ -379,9 +394,20 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
     nullptr`, in `build` → `AddChildToOverlay`, from the map tick. `pcall` caught it.
     Guarded in step 4 (`iconHost()`). Confirm in step 5 that it is gone.
 - Fishing spots: probably not wanted, since the game map shows them. Confirm.
-- Reward switches, e.g. the Christmas target-drone outfits in Xion, are hidden while `Off`
-  (counted as unavailable). If the user wants to know they exist, show them in a different
-  style instead of hiding them. Ask.
+- Reward switches set by quests/NPCs (epilogue gear in Xion, quest drones in WasteLandB) are
+  hidden while `Off` (counted as unavailable). The Christmas drones are shown since step 5b. If
+  the user wants to know the others exist, show them in a different style instead of hiding
+  them. Ask.
+- **User questions from 2026-12-06** (answered in chat):
+  - Outfits from quests or shops are not shown at all (no fixed place in the data). Quest-gated
+    boxes are counted as unavailable and hidden.
+  - Game8 categories not shown: weapon cores (drop from elites/bosses: reward groups
+    `m_*_elite*`, `m_*_boss`), tumbler modules and most drone modules (from Tumblers:
+    `e_tumbler_*`), plus camps, waypoints, shops and fishing spots by design.
+  - **The user wants icons instead of drawn diamonds** ("vai ser MUUUITO melhor"). Plan: try the
+    game's own icon textures first (`SetBrushFromTexture`, only textures already loaded, exact
+    paths, no blind `StaticFindObject`). Fallback: our own original PNGs loaded with
+    `KismetRenderingLibrary:ImportFileAsTexture2D` inside a tick. Never copy Game8's icons.
 - Known gaps:
   - Records unlocked by items with no fixed place (tumbler drops, quest rewards, Xion NPCs) are
     intentionally not mapped.

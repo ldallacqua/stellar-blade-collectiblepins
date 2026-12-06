@@ -93,8 +93,12 @@ Builder rules in short:
   - Category = best item: outfit > exospine > cores > gear > passcode > can > document > memory.
     Otherwise `chest` for locked/puzzle/countdown boxes, or `box`.
   - Done = `Open`/dropped, or all *direct, unique* items owned.
-  - A non-box object that grants notable items is a **reward switch**: `reward = true`. The
-    tracker counts it as unavailable while it is `Off`; see GAME-DATA.
+  - A non-box object that grants notable items is a **reward switch**. If a level sequence
+    (`E_Seq_*`) starts it, its reward tags become `states`. Otherwise it gets `reward = true`,
+    and the tracker counts it as unavailable while it is `Off`. See GAME-DATA.
+  - `REWARD_OVERRIDE`: boxes whose reward group is missing from the table.
+    `Xion_10_EnvS_235` → `b_Xion_Box11` (Santa Dress, `BS_Christmas_01`), one of the two presents
+    under the Xion tree.
 - Text: rich-text markup is stripped, e.g. `Capítulo 1-<StoryTitle_1>β</>` → `Capítulo 1-β`.
   Unfilled placeholders such as `<Item_Records_WLB_Memory_40_Name>` become `''`, and the mod
   falls back to the category word.

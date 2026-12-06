@@ -102,12 +102,16 @@ Observed in the user's real save (`tools/debug/savescan.js` + `tools/analysis/st
 - A state of `Off` on an object whose initial state is not `Off` means "not available now" (event
   disabled, not reached yet).
 - **Reward switches** (`Env_EnvState_2Phase/3Phase` without records) are not pickups. They grant
-  items when something happens elsewhere. The builder marks them `reward = true`, and the
-  tracker counts them as unavailable while they are `Off`. Examples, from the Korean
-  `Description`:
-  - Xion `Xion_10_EnvS_231..234`: Christmas target drone 1–4 rewards;
-  - Xion `Xion_10_EnvS_080/121..123`: epilogue NPC rewards ("after phase 5");
-  - `WLB_30_EnvS_042/043`: sub-quest 039 drone rewards;
+  items in some state. Two kinds (builder, since 2026-12-06):
+  - **Started by a level sequence** (a `TagEventList` with `E_Seq_*`): the player can do it on
+    the spot. No `reward` flag, so `Off` is available, and the reward tags go into `states`.
+    Xion `Xion_10_EnvS_231..234`, the Christmas target drones: `Off` until you get close, `A`
+    while flying, `B` when shot (present dropped). They used to be hidden as unavailable, and
+    the user saw that was wrong.
+  - **Everything else**: `reward = true`, and the tracker counts it as unavailable while it is
+    `Off`. Examples, from the Korean `Description`:
+    - Xion `Xion_10_EnvS_080/121..123`: epilogue NPC rewards ("after phase 5");
+    - `WLB_30_EnvS_042/043`: sub-quest 039 drone rewards, started by `E_EnvC_*`;
   - `DED30_EnvS_002`: request 015 drop pod.
 - **`EnvActivate`** (`ESBObjectState`: None 0, Enable 1, Disable 2) works together with
   `ZoneEnvSpawnTable.InitActivate`:

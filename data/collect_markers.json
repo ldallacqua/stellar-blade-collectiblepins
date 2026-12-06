@@ -16036,27 +16036,6 @@
   "cat": "box"
  },
  {
-  "id": "Xion_10_EnvS_235",
-  "world": "Xion",
-  "env": "Env_SupplyBox_Recipe01_Down",
-  "x": -1047,
-  "y": 36,
-  "z": 452,
-  "init": "Close",
-  "cats": [
-   "box"
-  ],
-  "items": [],
-  "states": [
-   "Open"
-  ],
-  "records": [],
-  "names": [
-   "Xion_10_EnvS_235"
-  ],
-  "cat": "box"
- },
- {
   "id": "Xion_10_EnvS_239",
   "world": "Xion",
   "env": "Env_SupplyBox_Recipe01_Down",
@@ -17636,12 +17615,13 @@
     "name": "Brincos de Guirlanda"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_231"
   ],
-  "reward": true,
   "cat": "outfit"
  },
  {
@@ -17664,12 +17644,13 @@
     "name": "Protetor de Orelhas do Trenó"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_232"
   ],
-  "reward": true,
   "cat": "outfit"
  },
  {
@@ -17692,12 +17673,13 @@
     "name": "Garota Natalina"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_233"
   ],
-  "reward": true,
   "cat": "outfit"
  },
  {
@@ -17720,12 +17702,43 @@
     "name": "Óculos de Cristais de Neve"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_234"
   ],
-  "reward": true,
+  "cat": "outfit"
+ },
+ {
+  "id": "Xion_10_EnvS_235",
+  "world": "Xion",
+  "env": "Env_SupplyBox_Recipe01_Down",
+  "x": -1047,
+  "y": 36,
+  "z": 452,
+  "init": "Close",
+  "cats": [
+   "outfit",
+   "box"
+  ],
+  "items": [
+   {
+    "alias": "BS_Christmas_01",
+    "cat": "outfit",
+    "unique": true,
+    "equip": "BS_Christmas_01",
+    "name": "Vestido Natalino"
+   }
+  ],
+  "states": [
+   "Open"
+  ],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_235"
+  ],
   "cat": "outfit"
  },
  {

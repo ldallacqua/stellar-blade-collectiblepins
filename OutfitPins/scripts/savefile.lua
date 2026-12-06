@@ -229,20 +229,26 @@ function M.watcher(opts)
     local doneSize, doneTail = nil, nil   -- conteúdo já lido
     local job, wait = nil, 0
 
+    -- Dentro da corrotina, só Lua puro: as funções do UE4SS (print, ExecuteInGameThread, objetos
+    -- do jogo...) falham numa corrotina criada pelo mod ("The lua state ... has no instance
+    -- inside lua_instances", visto em 2026-12-06). Por isso validar, registrar e aplicar ficam
+    -- em finish(), chamado por tick() fora da corrotina.
+    local jobData = nil
     local function startJob(d)
-        job = coroutine.create(function()
-            local facts = M.parse(d, coroutine.yield)
-            -- O jogo segura o arquivo enquanto grava, então isto não é meia gravação: é um
-            -- formato que o mod não conhece. Fica registrado e só tenta de novo quando mudar.
-            if not M.valid(d, facts) then
-                log("save no disco: formato desconhecido (%d bytes, %d conquistas, %d objetos), ignorado",
-                    #d, facts.stats.ach, facts.stats.env)
-                return
-            end
-            coroutine.yield()
-            w.parsed = w.parsed + 1
-            opts.apply(facts)
-        end)
+        jobData = d
+        job = coroutine.create(function() return M.parse(d, coroutine.yield) end)
+    end
+
+    local function finish(d, facts)
+        -- O jogo segura o arquivo enquanto grava, então isto não é meia gravação: é um formato
+        -- que o mod não conhece. Fica registrado e só tenta de novo quando o arquivo mudar.
+        if not M.valid(d, facts) then
+            log("save no disco: formato desconhecido (%d bytes, %d conquistas, %d objetos), ignorado",
+                #d, facts.stats.ach, facts.stats.env)
+            return
+        end
+        w.parsed = w.parsed + 1
+        opts.apply(facts)
     end
 
     local function probe()
@@ -269,12 +275,14 @@ function M.watcher(opts)
 
     function w.tick()
         if job then
-            local ok, err = coroutine.resume(job)
+            local ok, res = coroutine.resume(job)
             if not ok then
-                log("save no disco: erro ao ler (%s)", tostring(err))
-                job = nil
+                job, jobData = nil, nil
+                log("save no disco: erro ao ler (%s)", tostring(res))
             elseif coroutine.status(job) == "dead" then
-                job = nil
+                local d = jobData
+                job, jobData = nil, nil
+                finish(d, res) -- a última etapa da análise só devolve o resultado
             end
             return
         end

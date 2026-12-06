@@ -39,6 +39,10 @@ measuring.
 - Hooks cannot practically be unregistered. To hot-reload code behind a hook, register a thin
   wrapper that calls `_G.SOME_FUNCTION`, then swap `_G.SOME_FUNCTION`. `mappins.lua` does this with
   `_G.OUTFITPINS_MAP_TICK` and `_G.OUTFITPINS_MAP_HOOKED`.
+- **Coroutines created by the mod cannot call UE4SS functions.** `print` from inside one failed
+  with `The lua state '0x...' has no instance inside lua_instances unordered map` (2026-12-06).
+  Do only pure Lua inside a coroutine, and call `print`, game objects, etc. outside it.
+  `savefile.lua` parses in a coroutine and logs/applies after it ends.
 - The Lua `debug` library is available. `debug.getupvalue`/`setupvalue` on a module function can
   disable an old closure, e.g. replace its `onTick` upvalue with a no-op. This was used once to
   stop a leaking hot-loaded module.

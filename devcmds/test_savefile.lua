@@ -57,8 +57,10 @@ local db = loadfile(dir .. "collect_db.lua")()
 local T = loadfile(dir .. "tracker.lua")()
 T.init({ log = function() end, outDir = dir, file = "test_state_file.txt", markers = db.markers })
 local logs = {}
-local w = SF.watcher({ log = function(f, ...) logs[#logs + 1] = string.format(f, ...) end, tickSeconds = 5, path = src,
-    apply = function(facts) local n, r = T.applySave(facts); logs[#logs + 1] = string.format("+%d [%s, etapa mais longa %.1f ms]", n, r, facts.stats.longest) end })
+-- log de verdade do mod (print do UE4SS) dentro do vigia: pega funções do UE4SS chamadas de
+-- dentro da corrotina, que falham no jogo.
+local w = SF.watcher({ log = function(f, ...) local s = string.format(f, ...); logs[#logs + 1] = s; log("[teste] %s", s) end, tickSeconds = 5, path = src,
+    apply = function(facts) local n, r = T.applySave(facts); local s = string.format("+%d [%s, etapa mais longa %.1f ms]", n, r, facts.stats.longest); logs[#logs + 1] = s; log("[teste] %s", s) end })
 local ticks = 0
 while w.parsed == 0 and ticks < 50 do w.tick(); ticks = ticks + 1 end
 for _, l in ipairs(logs) do out("vigia:", l) end

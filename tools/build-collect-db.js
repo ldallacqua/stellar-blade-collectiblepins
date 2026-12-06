@@ -191,6 +191,11 @@ for (const c of cans) {
 
 // 3. Boxes and other objects with rewards; 4. angel remains.
 const BOX_RE = /^Env_SupplyBox/;
+// Boxes whose reward is not in the table. Xion_10_EnvS_235 is CG_Christmas_BoxSpawn_NanoSuit, next to
+// Xion_10_EnvS_236 (CG_Christmas_BoxSpawn_DroneSeal = b_Xion_Box12). Its reward column is empty, and
+// b_Xion_Box11 (the Santa Dress, BS_Christmas_01) is used nowhere else: guides confirm the two presents
+// under the Xion tree give the Santa Dress and the Rudolph drone pack.
+const REWARD_OVERRIDE = { Xion_10_EnvS_235: "b_Xion_Box11" };
 const CHEST_RE = /^Env_SupplyBox_(Display|Countdown|\d+Countdown)|_Lock$/;
 for (const s of spawns) {
   if (isTest(s._row) || isTest(s.Zone) || /LV_Test/.test(s.ZoneList)) continue;
@@ -205,6 +210,7 @@ for (const s of spawns) {
   const isBox = BOX_RE.test(s.EnvAlias);
   const found = [];
   for (let n = 1; n <= 10; n++) for (const it of groupItems(s[`State_RewardGroup${n}`])) found.push(it);
+  if (REWARD_OVERRIDE[s._row]) for (const it of groupItems(REWARD_OVERRIDE[s._row])) found.push(it);
   // A can that has its own marker (CanTable) is not repeated on the box or switch that releases it.
   const notable = found.filter((it) => itemCat(it.alias) && !canItems.has(it.alias));
   if (found.some((it) => canItems.has(it.alias)) && !notable.length && !markers.has(s._row)) continue;
@@ -225,10 +231,24 @@ for (const s of spawns) {
     m.cats.add(CHEST_RE.test(s.EnvAlias) ? 'chest' : 'box');
     m.states.add('Open');
   } else {
-    // A switch that grants items when an action happens elsewhere (Env_EnvState_*Phase: quest
-    // drones, Christmas target drones, epilogue NPCs). Not a pickup: while it is Off the reward is
-    // not available, so the mod counts it as unavailable (as the outfit-only mod did).
-    m.reward = true;
+    // A switch that grants items in some state (Env_EnvState_*Phase). Two kinds:
+    //   * started by a level sequence (a TagEventList with E_Seq_*): the player can do it on the
+    //     spot. The Christmas target drones in Xion fly in when you get close (Off -> A) and drop
+    //     their present when shot (-> B). Off only means "not started yet": available, and the
+    //     reward states count as collected.
+    //   * everything else: epilogue NPCs and request rewards (no event lists), sub-quest 039 drones
+    //     in WasteLandB (started by E_EnvC_*, quest objects per the Korean Description). While it
+    //     is Off the reward is not available, so the mod counts it as unavailable (m.reward).
+    let world = false; // started by a level sequence
+    for (let n = 1; n <= 10; n++) if (/E_Seq_/.test(s[`TagEventList${n}`] || '')) world = true;
+    if (world) {
+      for (let n = 1; n <= 10; n++) {
+        const tag = s[`RewardTagName${n}`];
+        if (tag && tag !== 'None' && s[`State_RewardGroup${n}`] !== 'None') m.states.add(tag);
+      }
+    } else {
+      m.reward = true;
+    }
   }
 }
 
