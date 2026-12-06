@@ -18,9 +18,9 @@ devcmds/names2.lua (+ names for new keys) ──► out/names.tsv / names_collec
 
 | Kind | Files |
 |---|---|
-| Tables | `tbl_*.tsv` + `rows_*.txt` for ZoneEnvSpawnTable, ZoneEnvTable, RewardGroupTable, ItemTable, ItemSpawnTable, EventItemTable, CanTable, ShopTable, ShopItemTable, ZoneTable, WorldTable, WorldMapTable, ZoneCampTable, IsolatedAreaTable, AlbumTable, AchievementTable |
+| Tables | `tbl_*.tsv` + `rows_*.txt` for ZoneEnvSpawnTable, ZoneEnvTable, RewardGroupTable, ItemTable, ItemSpawnTable, EventItemTable, EventSpawnTable, CharacterTable, CanTable, ShopTable, ShopItemTable, ZoneTable, WorldTable, WorldMapTable, ZoneCampTable, IsolatedAreaTable, AlbumTable, AchievementTable |
 | Harvests | `harvest_<tag>.tsv` for AltesLab, B07, E03, E04, E05, F01, F02, MatrixXI. AbyssLab, C05, Epilogue, G03 and Persistent came out empty. |
-| Names | `names.tsv`: cosmetics, current language + English |
+| Names | `names.tsv`: cosmetics, current language + English. `names_collect.tsv`: everything else the collect builder names (records, items, enemies, photo albums) |
 
 ## 1. Dumping DataTables (in game)
 
@@ -59,8 +59,21 @@ devcmds/names2.lua (+ names for new keys) ──► out/names.tsv / names_collec
     not saved;
   - then the culture is restored.
 - The game language is Portuguese (Brazil).
-- **Pending:** names for `data/name_keys.tsv` (StringTable_Records + ItemStringTable). See
-  HANDOFF step 1.
+- `devcmds/names_collect.lua` reads the names for everything else the collect builder needs:
+  1. Copy `data/name_keys.tsv` to `MOD\out\`. The builder writes it as `<StringTable>\t<key>`.
+  2. Stand in a world and run the command through the dev channel. It writes
+     `out/names_collect.tsv` as `key\ttext` and merges with the results of a previous run.
+  3. Run `tools/sync-raw.ps1`, then `node tools/build-collect-db.js`. The builder must print
+     `name keys still needed: 0`.
+  - The command skips a string table that is not in memory instead of loading it.
+  - On 2026-12-06, in Xion, `StringTable_Records` and `ItemStringTable` were both already in
+    memory. All 379 keys took 0.06 s.
+  - If the command reports a table as not loaded, open the in-game "Banco de Dados" menu once
+    and run it again.
+  - Enemy names come from `/Game/Local/Localize/CharacterStringTable` (keys such as
+    `Char_M_Raven_Name` from CharacterTable's `Name` column). On 2026-12-06, in the Wasteland,
+    it was already in memory; `devcmds/probe_stringtables.lua` lists the loaded string tables and
+    which of them holds a key.
 
 ## 4. Building
 
@@ -74,16 +87,41 @@ Builder rules in short:
   - `AlbumTable` → achievement → (ChangeState, ZoneEnvSpawnAlias, EnvState) → world object.
   - Category = MemoryStick → `memory`, Document → `document`, PassCode → `passcode`.
   - Done = all of the marker's record achievements.
-- Cans: `CanTable` → Acquire/Detect object. Done = item owned. NieR cans: state `On`/`GetCan`.
+- Cans: `CanTable` → Acquire/Detect object. Done = item owned.
+  - For paired vending cans, position comes from the enabled machine (`DetectEnvSpawnAlias`).
+    The dispensed actor (`AcquireEnvSpawnAlias`) supplies the pickup state and can start
+    disabled while the machine is already usable.
+  - NieR cans: done = state `GetCan` or dropped.
+  - They start `On`. Until 2026-12-06 the builder also counted `On` as done, which would have
+    hidden every NieR can.
 - Boxes:
   - Every `Env_SupplyBox*`, plus any object whose reward groups (resolved through nested groups)
     contain a notable item.
   - Category = best item: outfit > exospine > cores > gear > passcode > can > document > memory.
     Otherwise `chest` for locked/puzzle/countdown boxes, or `box`.
   - Done = `Open`/dropped, or all *direct, unique* items owned.
+  - A non-box object that grants notable items is a **reward switch**. If a level sequence
+    (`E_Seq_*`) starts it, its reward tags become `states`. Otherwise it gets `reward = true`,
+    and the tracker counts it as unavailable while it is `Off`. See GAME-DATA.
+  - `REWARD_OVERRIDE`: boxes whose reward group is missing from the table.
+    `Xion_10_EnvS_235` → `b_Xion_Box11` (Santa Dress, `BS_Christmas_01`), one of the two presents
+    under the Xion tree.
+- Text: rich-text markup is stripped, e.g. `Capítulo 1-<StoryTitle_1>β</>` → `Capítulo 1-β`.
+  Unfilled placeholders such as `<Item_Records_WLB_Memory_40_Name>` become `''`, and the mod
+  falls back to the category word.
+- Sanity check: no marker may count its own `init` state as done. On 2026-12-06 the count was 0.
 - Angel remains: `bodycore`/`betacore`, done = state `On`.
 - Loose pickups (EventItemTable, SaveType Save): gear, exospine, cores. Done = picked near the
   marker (live).
+- Ground items from `ItemSpawnTable` (15 drone modules): row name = spawn point, zone from the
+  prefix. Done = `bGetStorage` true for that spawn point in the save.
+- Enemy drops (`EventSpawnTable` + `CharacterTable` + `RewardGroupTable`): only drops of
+  DropType `All`, at every nesting level. SaveType `ResetZone` spawns are skipped (they
+  respawn). One marker per spawn, except a single Boss/Elite character within 15000 units, which
+  merges. Done = LifeState 5 in the save, or the `Kill_Character_<alias>` achievement for
+  spawns of SaveType `None`.
+- Photo challenges: `PhotoChallenge_<Set>_<n>` achievements on a `ZoneEnvSpawnAlias`. Done =
+  the achievement; unavailable until `PhotoChallenge_<Set>_Acquire` is complete.
 - Skipped:
   - test levels;
   - worlds `None` and `SysTest_P`;
@@ -95,3 +133,7 @@ Builder rules in short:
 - `node tools/debug/savescan.js <copy of save>.sav > envs.tsv` writes alias, state and dropped.
 - `node tools/analysis/statejoin.js . envs.tsv '<regex on env type>'` shows the state
   distribution per object type.
+- `node tools/debug/savestate.js <copy>.sav > state.txt` writes the full collected state in the
+  `collected.txt` format.
+- `node tools/analysis/donecheck.js state.txt [World] [--list]` applies the tracker rules and
+  prints done / unavailable / open per world and category.

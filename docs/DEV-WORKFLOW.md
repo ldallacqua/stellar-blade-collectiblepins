@@ -25,6 +25,31 @@ Start-Process "steam://rungameid/3489700"
 Get-Process SB-Win64-Shipping, SB, crs-handler -ErrorAction SilentlyContinue | Stop-Process -Force -Confirm:$false
 ```
 
+## Repeat tests with the same items (save backup restore)
+
+User request, 2026-12-06: "fecha o jogo e restaura o backup ... aí conseguimos ir testando mais
+vezes os mesmos itens, fala isso pra próxima IA também". To test pickups again on the same items:
+
+1. The reference copy of the 00:48 test base is `MOD\out\test-base\StellarBladeSave00_0048.sav`.
+   It predates Fada (`Xion_10_EnvS_103`), the gear box `Xion_10_EnvS_048`, document
+   `Xion_10_EnvS_210`, puzzle chest `Xion_10_EnvS_132` and the supply box. The mod reads it
+   as `item=66 reg=31 abertos=55 desativados=89`. Keep reference copies of important saves
+   outside `ue4ss\SaveBackup\`: files in that folder can disappear across launches.
+   `MOD\out\test-base\StellarBladeSave00_TerrasAridas.sav` is the separate checkpoint for
+   the Terras Áridas transition and enemy-reward tests. Confirm the required reference copy
+   before shutting down the game. The user intends to start a new playthrough after the tests.
+2. Tell the player and get approval before closing the game. Verify the save timestamp has
+   settled and that the game is no longer writing the save before closing it.
+3. Copy the backup over `%LOCALAPPDATA%\SB\Saved\SaveGames\<id>\StellarBladeSave00.sav` and set
+   its date to now, so Steam Cloud treats the local file as the newest. Never print or commit the
+   `<id>` folder name.
+4. Delete `Mods\OutfitPins\out\collected.txt`. The mod only ever *adds* collected facts, so
+   without this the restored items would stay hidden. It is rebuilt from the save file on the
+   first parse (log `save no disco: +N novos [...]`).
+5. Start the game. Check that the first parse matches the chosen checkpoint. Confirm the
+   active world after Continue. For the current transition regression, use the checks in
+   HANDOFF under "World transition incident".
+
 ## The in-game dev channel
 
 1. Create `MOD\out\dev.txt`, with any content, and (re)start the game. The log shows
@@ -103,7 +128,25 @@ Never touch the original. Then:
 ```bash
 node tools/debug/savescan.js copy.sav > envs.tsv        # alias \t state \t dropped
 node tools/analysis/statejoin.js . envs.tsv 'Corpse|Records|SupplyBox'
+node tools/debug/savestate.js copy.sav > state.txt      # collected.txt format: I/A/E/S/D/P lines
+node tools/analysis/donecheck.js state.txt [World] [--list]   # tracker rules, counts per world+category
 ```
+
+Keep the copy and `state.txt` outside the repo, e.g. in a temp folder. They hold the user's
+progress.
+
+## Testing tracker logic without restarting the game
+
+The game's Lua 5.4 can run pure-Lua tests through the dev channel. `devcmds/test_tracker.lua`
+loads fresh copies of the modules from `MOD\out\test\`, never the running mod's scripts. It
+registers no hook and touches no game object.
+
+1. Copy `OutfitPins\scripts\{main,tracker,collect_db}.lua` to `MOD\out\test\`.
+2. Write `MOD\out\test\test_state.txt` with `savestate.js` from a save copy.
+3. Run `test_tracker.lua` through the dev channel. It checks that the files compile and runs the
+   live-rule checks.
+4. Diff `MOD\out\test\result.tsv` against `donecheck.js` columns 1–6. They must be identical.
+   They were on 2026-12-06.
 
 ## Analysis scripts
 

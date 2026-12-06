@@ -10,10 +10,13 @@
 //     chests (locked/puzzle boxes). Collected = opened (reward dropped / state Open) or, for boxes with
 //     unique items, owning all of them.
 //   * Angel remains (body and beta cores): collected = state On.
-//   * Loose world pickups (EventItemTable) of gear, exospines and cores.
+//   * Loose world pickups (EventItemTable, ItemSpawnTable) of gear, exospines and cores.
+//   * Enemy drops (EventSpawnTable): treasure drones with modules or records, bosses with weapon cores.
+//   * Photo challenges (PhotoChallenge_* achievements): the spot to photograph, done by its achievement,
+//     unavailable until the request that starts the challenge was accepted.
 //
 // Output: OutfitPins/scripts/collect_db.lua, data/collect_markers.json and data/name_keys.tsv (the
-// string keys whose text has to be read from the running game, see tools/make-names-cmd.js).
+// string keys whose text has to be read from the running game, see devcmds/names_collect.lua).
 // Usage: node tools/build-collect-db.js
 const fs = require('fs');
 const path = require('path');
@@ -53,10 +56,16 @@ if (fs.existsSync(nm2)) for (const l of fs.readFileSync(nm2, 'utf8').split(/\r?\
   if (key && local && local !== key) text.set(key, local);
 }
 const needKeys = new Map(); // key -> string table
+// Game text can carry rich-text markup ("Capítulo 1-<StoryTitle_1>β</>") or be an unfilled
+// placeholder ("<Item_Records_WLB_Memory_40_Name>"). Keep only plain text; '' means "no name".
+function cleanText(t) {
+  if (!t || /^<[^<>]*>$/.test(t)) return '';
+  return t.replace(/<[^<>]*>/g, '').trim();
+}
 function str(table, key) {
   if (!key || key === 'None') return '';
   if (!text.has(key)) needKeys.set(key, table);
-  return text.get(key) || '';
+  return cleanText(text.get(key) || '');
 }
 const itemName = (alias) => {
   const it = items.get(alias);
@@ -107,7 +116,7 @@ function groupItems(g, depth = 0, seen = new Set()) {
 // Categories, best first. The mod knows the colours and Portuguese names.
 const COSMETIC = new Set(['NanoSuit', 'EarRing', 'FaceAccessory', 'Drone', 'Hair', 'Adam', 'Lily']);
 const CORE_CAT = { BodyCore: 'bodycore', betacore: 'betacore', WeaponCore: 'weaponcore', WeaponCore_Damaged: 'weaponcore', DroneCore: 'dronecore', TumblerCore: 'tumblercore' };
-const RANK = ['outfit', 'exospine', 'weaponcore', 'bodycore', 'betacore', 'dronecore', 'tumblercore', 'gear', 'passcode', 'can', 'document', 'memory', 'chest', 'box'];
+const RANK = ['outfit', 'exospine', 'weaponcore', 'bodycore', 'betacore', 'dronecore', 'tumblercore', 'gear', 'passcode', 'can', 'document', 'memory', 'photo', 'chest', 'box'];
 const SKIP_WORLDS = new Set(['None', 'SysTest_P']);
 function itemCat(alias) {
   const it = items.get(alias);
@@ -166,14 +175,23 @@ for (const m of markers.values()) m.records.sort((a, b) => KIND_RANK[a.kind] - K
 let nCans = 0;
 const canItems = new Set();
 for (const c of cans) {
-  const s = spawnBy.get(c.AcquireEnvSpawnAlias) || spawnBy.get(c.DetectEnvSpawnAlias);
+  const detect = spawnBy.get(c.DetectEnvSpawnAlias);
+  const s = spawnBy.get(c.AcquireEnvSpawnAlias) || detect;
   if (!s || isTest(s._row)) continue;
   const m = markerFor(s);
   m.cats.add('can');
+  if (detect?.EnvAlias === 'Env_VendingMachine_Fake_Can' && detect.InitActivate === 'ESBObject_Enable' && s !== detect) {
+    // The hidden can is disabled until the machine dispenses it. The machine is the map location.
+    const p = spawnPos(detect);
+    m.vending = true;
+    m.x = p ? Math.round(p.x) : null;
+    m.y = p ? Math.round(p.y) : null;
+    m.z = p ? Math.round(p.z) : null;
+  }
   if (/Nier/.test(c._row)) {
     // NieR cans all give the same currency item, so only the object's state says it was picked.
+    // Env_Can_Nier starts On (InitStateTag) and drops its reward on GetCan: On is NOT "picked".
     m.nier = true;
-    m.states.add('On');
     m.states.add('GetCan');
     m.items.push({ alias: c.ItemAlias, cat: 'can', unique: false, name: str('ItemStringTable', items.get(c.ItemAlias) ? items.get(c.ItemAlias).Name : '') });
   } else {
@@ -185,6 +203,11 @@ for (const c of cans) {
 
 // 3. Boxes and other objects with rewards; 4. angel remains.
 const BOX_RE = /^Env_SupplyBox/;
+// Boxes whose reward is not in the table. Xion_10_EnvS_235 is CG_Christmas_BoxSpawn_NanoSuit, next to
+// Xion_10_EnvS_236 (CG_Christmas_BoxSpawn_DroneSeal = b_Xion_Box12). Its reward column is empty, and
+// b_Xion_Box11 (the Santa Dress, BS_Christmas_01) is used nowhere else: guides confirm the two presents
+// under the Xion tree give the Santa Dress and the Rudolph drone pack.
+const REWARD_OVERRIDE = { Xion_10_EnvS_235: "b_Xion_Box11" };
 const CHEST_RE = /^Env_SupplyBox_(Display|Countdown|\d+Countdown)|_Lock$/;
 for (const s of spawns) {
   if (isTest(s._row) || isTest(s.Zone) || /LV_Test/.test(s.ZoneList)) continue;
@@ -199,6 +222,7 @@ for (const s of spawns) {
   const isBox = BOX_RE.test(s.EnvAlias);
   const found = [];
   for (let n = 1; n <= 10; n++) for (const it of groupItems(s[`State_RewardGroup${n}`])) found.push(it);
+  if (REWARD_OVERRIDE[s._row]) for (const it of groupItems(REWARD_OVERRIDE[s._row])) found.push(it);
   // A can that has its own marker (CanTable) is not repeated on the box or switch that releases it.
   const notable = found.filter((it) => itemCat(it.alias) && !canItems.has(it.alias));
   if (found.some((it) => canItems.has(it.alias)) && !notable.length && !markers.has(s._row)) continue;
@@ -218,6 +242,25 @@ for (const s of spawns) {
   if (isBox) {
     m.cats.add(CHEST_RE.test(s.EnvAlias) ? 'chest' : 'box');
     m.states.add('Open');
+  } else {
+    // A switch that grants items in some state (Env_EnvState_*Phase). Two kinds:
+    //   * started by a level sequence (a TagEventList with E_Seq_*): the player can do it on the
+    //     spot. The Christmas target drones in Xion fly in when you get close (Off -> A) and drop
+    //     their present when shot (-> B). Off only means "not started yet": available, and the
+    //     reward states count as collected.
+    //   * everything else: epilogue NPCs and request rewards (no event lists), sub-quest 039 drones
+    //     in WasteLandB (started by E_EnvC_*, quest objects per the Korean Description). While it
+    //     is Off the reward is not available, so the mod counts it as unavailable (m.reward).
+    let world = false; // started by a level sequence
+    for (let n = 1; n <= 10; n++) if (/E_Seq_/.test(s[`TagEventList${n}`] || '')) world = true;
+    if (world) {
+      for (let n = 1; n <= 10; n++) {
+        const tag = s[`RewardTagName${n}`];
+        if (tag && tag !== 'None' && s[`State_RewardGroup${n}`] !== 'None') m.states.add(tag);
+      }
+    } else {
+      m.reward = true;
+    }
   }
 }
 
@@ -237,6 +280,131 @@ for (const e of events) {
     items: [{ alias: e.SpawnItemAlias, cat, unique: UNIQUE.has(cat), name: itemName(e.SpawnItemAlias) }],
   });
   nPickups++;
+}
+
+// 5b. Item spawn points placed in the levels (ItemSpawnTable: row = spawn point name, e.g.
+//     WLA_30_E_ItemS_015). Most are materials and ammo; the notable ones are drone modules on the
+//     ground. The save keeps them in ZoneEventItemStorageList (EventSpawnAlias + bGetStorage).
+for (const r of T('ItemSpawnTable')) {
+  const cat = itemCat(r.ItemAlias);
+  if (!cat || !/^(gear|exospine|weaponcore|bodycore|betacore|dronecore|tumblercore)$/.test(cat)) continue;
+  if (isTest(r._row) || markers.has(r._row)) continue;
+  const zone = 'Zone_' + r._row.replace(/_E_ItemS_\d+$/, '');
+  const p = placed.get(r._row);
+  markers.set(r._row, {
+    id: r._row, world: zoneWorld.get(zone) || null, env: 'Pickup', x: p ? Math.round(p.x) : null, y: p ? Math.round(p.y) : null, z: p ? Math.round(p.z) : null,
+    init: '', cats: new Set([cat]), states: new Set(), records: [], names: new Set([r._row]), pickup: r.ItemAlias,
+    items: [{ alias: r.ItemAlias, cat, unique: UNIQUE.has(cat), name: itemName(r.ItemAlias) }],
+  });
+  nPickups++;
+}
+
+// 6. Enemy drops (EventSpawnTable + CharacterTable): treasure drones that carry a drone module, a
+//    tumbler module or a record, and bosses/elites that drop a weapon core (and gear). The reward group is the
+//    spawn's own (RewardGroup) or else each character's (RewardGroupAlias). Only guaranteed drops
+//    count (DropType All all the way down). ResetZone spawns come back after a zone reset, so they
+//    are farmable, not collectibles; demo and test worlds are skipped.
+//    Done: the save's ZoneNpcStorageList says the spawn is dead (LifeState 5, m.npcs). Spawns the game
+//    does not save (SaveType None: one-off bosses) use the Kill_Character_<alias> achievement instead
+//    (m.ach), and records also use their album achievement.
+const evSpawns = T('EventSpawnTable');
+const chars = new Map(T('CharacterTable').map((c) => [c._row, c]));
+const albumByItem = new Map();
+for (const a of album) {
+  const x = /^Ach_Album_Unlock_(.+)$/.exec(a.AchievementUnlocked || '');
+  if (x) albumByItem.set(x[1], a);
+}
+function guaranteedItems(g, depth = 0, seen = new Set()) {
+  if (!g || g === 'None' || depth > 4 || seen.has(g)) return [];
+  seen.add(g);
+  const outItems = [];
+  for (const r of groupRows.get(g) || []) {
+    if (!/All/.test(r.DropType)) continue;
+    if (r.ItemAlias && r.ItemAlias !== 'None') outItems.push(r.ItemAlias);
+    else if (r.GroupAlias && r.GroupAlias !== 'None') outItems.push(...guaranteedItems(r.GroupAlias, depth + 1, seen));
+  }
+  return outItems;
+}
+const charList = (s) => [...(s.CharacterAlias || '').matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+const ENEMY_SKIP_WORLDS = new Set([...SKIP_WORLDS, 'MatrixEleven_Demo']);
+const ENEMY_MERGE = 15000; // the same boss placed twice close by (story and rematch) is one marker
+let nEnemies = 0;
+const enemyByKey = new Map(); // world|characters|items -> [markers]
+for (const s of evSpawns) {
+  if (isTest(s.Zone) || isTest(s._row) || /ResetZone/.test(s.SaveType)) continue;
+  const world = zoneWorld.get(s.Zone);
+  if (!world || ENEMY_SKIP_WORLDS.has(world)) continue;
+  const cs = charList(s);
+  const groups = s.RewardGroup !== 'None' ? [s.RewardGroup] : cs.map((c) => chars.get(c)?.RewardGroupAlias).filter((g) => g && g !== 'None');
+  const got = [...new Set(groups.flatMap((g) => guaranteedItems(g)))];
+  const recs = got.filter((a) => albumByItem.has(a));
+  const notable = got.filter((a) => /^(weaponcore|dronecore|tumblercore|gear)$/.test(itemCat(a) || ''));
+  if (!recs.length && !notable.length) continue;
+  const p = placed.get(s.SpawnPointName);
+  const saved = /_Save/.test(s.SaveType);
+  const kill = saved ? '' : cs.map((c) => `Kill_Character_${c}`).find((a) => ach.has(a)) || '';
+  if (!saved && !kill) { console.warn('enemy without a way to tell it was beaten:', s._row, cs.join('+')); continue; }
+  const key = [world, cs.join('+'), got.slice().sort().join('+')].join('|');
+  // Only a boss or elite is the same fight twice; two treasure drones close by are two drops.
+  const ch = chars.get(cs[0]);
+  const boss = cs.length === 1 && /^(Boss|Elite)/.test(ch?.Rank || '');
+  const near = boss && (enemyByKey.get(key) || []).find((m) => p && m.x !== null && Math.hypot(m.x - p.x, m.y - p.y) < ENEMY_MERGE);
+  if (near) {
+    near.npcs.push(+s.ID);
+    near.names.add(s.SpawnPointName);
+    // The arena fight (EventOnDead opens the way) is where the boss really is.
+    if (s.EventOnDead && p) { near.x = Math.round(p.x); near.y = Math.round(p.y); near.z = Math.round(p.z); }
+    continue;
+  }
+  const id = s.SpawnPointName;
+  if (markers.has(id)) continue;
+  const m = {
+    id, world, env: 'Enemy', x: p ? Math.round(p.x) : null, y: p ? Math.round(p.y) : null, z: p ? Math.round(p.z) : null,
+    init: '', cats: new Set(), states: new Set(), records: [], names: new Set([id]), items: [],
+    npcs: saved ? [+s.ID] : [], ach: kill,
+    // Treasure drones have no name in the game; "drone" tells the player who carries the item.
+    enemy: (ch && str('CharacterStringTable', ch.Name)) || (/^N_\w*Drone/.test(cs[0]) ? 'drone' : ''),
+  };
+  for (const a of recs) {
+    const al = albumByItem.get(a);
+    const kind = recordKind[al.AlbumType.replace('ESBAlbumType_', '')] || 'document';
+    m.cats.add(kind);
+    m.records.push({ kind, ach: al.AchievementUnlocked, title: str('StringTable_Records', al.Name) });
+  }
+  m.records.sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind]);
+  for (const a of notable) {
+    const cat = itemCat(a);
+    m.cats.add(cat);
+    // Every boss/elite that drops gear also drops a weapon core, which names the marker; the gear
+    // only joins m.cats (collect_markers.json, for comparisons) and needs no name of its own.
+    if (cat === 'gear' && notable.some((b) => itemCat(b) !== 'gear')) continue;
+    m.items.push({ alias: a, cat, unique: false, name: itemName(a) });
+  }
+  markers.set(id, m);
+  if (!enemyByKey.has(key)) enemyByKey.set(key, []);
+  enemyByKey.get(key).push(m);
+  nEnemies++;
+}
+
+// 7. Photo challenges. Each PhotoChallenge_<Set>_<n> achievement completes when a decal object
+//    (Env_PhotoChallengeDecal, a ZoneEnvSpawnAlias) is photographed; PhotoChallenge_<Set>_Acquire is
+//    accepting the request that starts the set. The album entry PhotoChallenge_<Set>_<nn> has the title.
+let nPhotos = 0;
+const photoAlbum = new Map(album.filter((a) => /PhotoChallenge/.test(a.AlbumType)).map((a) => [a._row, a]));
+for (const a of ach.values()) {
+  const x = /^PhotoChallenge_(\w+?)_(\d+|Complete)$/.exec(a._row);
+  if (!x || !/Complete/.test(a.EventType) || !/ZoneEnvSpawnAlias/.test(a.ParamType1)) continue;
+  const id = a.ParamValue1;
+  if (isTest(id) || markers.has(id)) continue;
+  const al = photoAlbum.get(`PhotoChallenge_${x[1]}_${x[2] === 'Complete' ? '01' : x[2].padStart(2, '0')}`);
+  const p = placed.get(id);
+  const need = `PhotoChallenge_${x[1]}_Acquire`;
+  markers.set(id, {
+    id, world: zoneWorld.get('Zone_' + id.replace(/_EnvS_\d+$/, '')) || null, env: 'Photo', x: p ? Math.round(p.x) : null, y: p ? Math.round(p.y) : null, z: p ? Math.round(p.z) : null,
+    init: '', cats: new Set(['photo']), states: new Set(), records: [], names: new Set([id]), ach: a._row, need: ach.has(need) ? need : '',
+    items: [{ alias: '', cat: 'photo', unique: false, name: al ? str('StringTable_Records', al.Name) : '' }],
+  });
+  nPhotos++;
 }
 
 // Final category and the list the mod gets.
@@ -261,6 +429,12 @@ const lua = [
   '-- cat: categoria; ach: conquista que marca como pego; states: estados do objeto que contam como pego;',
   '-- init: estado inicial do objeto; names: outros nomes do mesmo objeto (save e ganchos);',
   '-- items: itens que decidem o nome e, se unique, contam como pego quando você já tem todos.',
+  '-- pickup: item solto no chão; nier: lata NieR (só o estado diz se foi pega);',
+  '-- vending: mostra a máquina enquanto a lata ainda não foi coletada;',
+  '-- reward: recompensa de uma ação em outro lugar (drone, NPC): desligada = indisponível.',
+  '-- npcs: spawns de inimigo (EventSpawnId) que carregam o item: morto no save (LifeState 5) = pego;',
+  '-- ach: conquista que marca como pego (Kill_Character_* de um chefe que o save não guarda, foto tirada);',
+  '-- need: conquista sem a qual não dá para pegar ainda (pedido aceito): indisponível; enemy: nome do inimigo.',
   'return {',
   '  worlds = {',
   ...worldPaths.map(([p, a]) => `    [${L(p)}] = ${L(a)},`),
@@ -272,6 +446,12 @@ const lua = [
     + (m.names.size > 1 ? `, names = { ${[...m.names].filter((n) => n !== m.id).map(L).join(', ')} }` : '')
     + (m.pickup ? `, pickup = ${L(m.pickup)}` : '')
     + (m.nier ? ', nier = true' : '')
+    + (m.vending ? ', vending = true' : '')
+    + (m.reward && !m.records.length ? ', reward = true' : '')
+    + (m.npcs && m.npcs.length ? `, npcs = { ${m.npcs.join(', ')} }` : '')
+    + (m.ach ? `, ach = ${L(m.ach)}` : '')
+    + (m.need ? `, need = ${L(m.need)}` : '')
+    + (m.enemy ? `, enemy = ${L(m.enemy)}` : '')
     + `, items = { ${luaItems(m)} } },`),
   '  },',
   '}',
@@ -288,7 +468,7 @@ for (const m of list) {
   perWorld[m.world] = perWorld[m.world] || {};
   perWorld[m.world][m.cat] = (perWorld[m.world][m.cat] || 0) + 1;
 }
-console.log('markers:', list.length, 'records', nRecords, 'cans', nCans, 'pickups', nPickups, dropped);
+console.log('markers:', list.length, 'records', nRecords, 'cans', nCans, 'pickups', nPickups, 'enemies', nEnemies, 'photos', nPhotos, dropped);
 console.log(perCat);
 for (const [w, c] of Object.entries(perWorld)) console.log(' ', w.padEnd(22), JSON.stringify(c));
 console.log('name keys still needed:', needKeys.size);
