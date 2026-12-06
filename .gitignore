@@ -11,3 +11,5 @@ node_modules/
 *.png
 .DS_Store
 Thumbs.db
+# Release build output (tools/package.js)
+dist/

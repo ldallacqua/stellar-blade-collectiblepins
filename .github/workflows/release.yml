@@ -1,0 +1,41 @@
+# Publishes a GitHub release when a version tag (v1.2.3) is pushed:
+#   1. checks the Lua syntax and that the tag matches VERSION in main.lua;
+#   2. builds dist/CollectiblePins-<version>.zip and SHA256SUMS.txt (tools/package.js);
+#   3. signs a build provenance attestation for the zip (public repositories only);
+#   4. creates the release with the zip, SHA256SUMS.txt and notes from CHANGELOG.md.
+# Verify a download: gh attestation verify CollectiblePins-<version>.zip --repo <owner>/<repo>
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Lua syntax (Lua 5.4, as in UE4SS)
+        run: |
+          sudo apt-get install -y -qq lua5.4 >/dev/null
+          for f in CollectiblePins/scripts/*.lua; do luac5.4 -p "$f"; done
+      - name: Build the archive
+        id: pkg
+        run: node tools/package.js --tag "${GITHUB_REF_NAME}"
+      - name: Attest build provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.pkg.outputs.zip }}
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.pkg.outputs.zip }}" dist/SHA256SUMS.txt \
+            --title "CollectiblePins ${{ steps.pkg.outputs.version }}" \
+            --notes-file dist/RELEASE_NOTES.md --verify-tag

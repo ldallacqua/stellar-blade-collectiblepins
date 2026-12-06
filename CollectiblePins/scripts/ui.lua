@@ -29,7 +29,9 @@ local PLATE_W, PLATE_H, PLATE_Y = 460, 84, 36
 local ROW_NAME, ROW_STRIP, ROW_SUM = 58, 84, 106
 local MARGIN = 16
 local STRIP_W, STRIP_H = 404, 16
-local NAME_MAX = 30 -- caracteres; mais que isso é cortado com reticências
+-- Caracteres; mais que isso é cortado com reticências. Com 29 ("Document: The Xion #2 · drone")
+-- o nome já encostava na distância ("50 m") na caixa da bússola.
+local NAME_MAX = 26
 local NEAR_M = 25   -- distância em âmbar abaixo disso
 -- A bússola do próprio jogo (WB_MainHUD_TrackCompass, com um objetivo rastreado) fica no topo,
 -- centralizada, de y≈50 a ≈168 nestas unidades (padding 100 e altura 236 em 4K). Enquanto ela
@@ -327,7 +329,7 @@ end
 local function distText(key)
     if key >= 0 then return string.format("%d m", key) end
     local t = -key
-    return string.format("%d,%d km", t // 10, t % 10)
+    return string.format(state.text("km"), t // 10, t % 10)
 end
 
 -- Corta nomes longos em NAME_MAX caracteres (UTF-8), com reticências.
@@ -452,13 +454,15 @@ local function update()
         pickNearest(x, y, z, math.min(4, state.maxShown or 4))
         if sel.remaining == 0 and sel.blocked == 0 then return hideAll() end
         -- Mesmas palavras da legenda do mapa; os indisponíveis só quando existem.
-        if W.remaining ~= sel.remaining then
-            W.remaining = sel.remaining
-            setText(W.header, string.format("Faltam aqui: %d", sel.remaining))
+        -- Os formatos vêm de labels.lua no idioma do jogo; trocar o idioma também refaz o texto.
+        local fmt, bfmt = state.text("remaining"), state.text("unavailable")
+        if W.remaining ~= sel.remaining or W.remainingFmt ~= fmt then
+            W.remaining, W.remainingFmt = sel.remaining, fmt
+            setText(W.header, string.format(fmt, sel.remaining))
         end
-        if W.blockedN ~= sel.blocked then
-            W.blockedN = sel.blocked
-            if sel.blocked > 0 then setText(W.blocked, string.format("+%d indisponíveis", sel.blocked)) end
+        if W.blockedN ~= sel.blocked or W.blockedFmt ~= bfmt then
+            W.blockedN, W.blockedFmt = sel.blocked, bfmt
+            if sel.blocked > 0 then setText(W.blocked, string.format(bfmt, sel.blocked)) end
         end
         show(W.blocked, sel.blocked > 0)
         local m1 = topM[1]
@@ -469,7 +473,8 @@ local function update()
             end
             local d = math.sqrt(topD[1])
             local key = distKey(d)
-            if W.distKey ~= key then W.distKey = key; setText(W.dist, distText(key)) end
+            local kfmt = state.text("km")
+            if W.distKey ~= key or W.kmFmt ~= kfmt then W.distKey, W.kmFmt = key, kfmt; setText(W.dist, distText(key)) end
             setTextColor(W.dist, d < NEAR_M * 100 and AMBER or CYAN)
         end
         show(W.label, m1 ~= nil)

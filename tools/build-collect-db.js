@@ -42,20 +42,24 @@ for (const s of spawns) {
   if (s.EnvActorName && s.EnvActorName !== 'None' && !spawnBy.has(s.EnvActorName)) spawnBy.set(s.EnvActorName, s);
 }
 
-// Names read from the game (current language). names.tsv: cosmetics (alias, key, cat, local, en);
-// names_collect.tsv: key \t text for everything else.
+// Names read from the game, in its language (pt-BR here) and in English. names.tsv: cosmetics
+// (alias, key, cat, local, en); names_collect.tsv: key \t text \t English text for everything else.
 const text = new Map();
+const textEn = new Map();
 const nm1 = path.join(RAW, 'names.tsv');
 if (fs.existsSync(nm1)) for (const l of fs.readFileSync(nm1, 'utf8').split(/\r?\n/)) {
-  const [, key, , local] = l.split('\t');
+  const [, key, , local, en] = l.split('\t');
   if (key && local) text.set(key, local);
+  if (key && en) textEn.set(key, en);
 }
 const nm2 = path.join(RAW, 'names_collect.tsv');
 if (fs.existsSync(nm2)) for (const l of fs.readFileSync(nm2, 'utf8').split(/\r?\n/)) {
-  const [key, local] = l.split('\t');
+  const [key, local, en] = l.split('\t');
   if (key && local && local !== key) text.set(key, local);
+  if (key && en && en !== key) textEn.set(key, en);
 }
-const needKeys = new Map(); // key -> string table
+const needKeys = new Map(); // key -> string table, for keys with no text yet
+const usedKeys = new Map(); // every key the database names, for devcmds/names_collect.lua
 // Game text can carry rich-text markup ("Capítulo 1-<StoryTitle_1>β</>") or be an unfilled
 // placeholder ("<Item_Records_WLB_Memory_40_Name>"). Keep only plain text; '' means "no name".
 function cleanText(t) {
@@ -64,12 +68,24 @@ function cleanText(t) {
 }
 function str(table, key) {
   if (!key || key === 'None') return '';
+  usedKeys.set(key, table);
   if (!text.has(key)) needKeys.set(key, table);
   return cleanText(text.get(key) || '');
+}
+// The English text of the same key; '' when unknown, and the mod then shows the game's language.
+let missingEn = 0;
+function strEn(table, key) {
+  if (!key || key === 'None') return '';
+  if (text.has(key) && !textEn.has(key)) missingEn++;
+  return cleanText(textEn.get(key) || '');
 }
 const itemName = (alias) => {
   const it = items.get(alias);
   return it ? str('ItemStringTable', it.Name) : '';
+};
+const itemNameEn = (alias) => {
+  const it = items.get(alias);
+  return it ? strEn('ItemStringTable', it.Name) : '';
 };
 
 // Positions from the level harvests (harvest_*.tsv: kind, key, level, x, y, z, class).
@@ -164,7 +180,7 @@ for (const a of album) {
   m.names.add(x.ParamValue1);
   if (x.ParamValue2) m.states.add(x.ParamValue2);
   // One object can unlock more than one record (a corpse with a memory stick and a passcode).
-  m.records.push({ kind, ach: a.AchievementUnlocked, title: str('StringTable_Records', a.Name) });
+  m.records.push({ kind, ach: a.AchievementUnlocked, title: str('StringTable_Records', a.Name), title_en: strEn('StringTable_Records', a.Name) });
   nRecords++;
 }
 // Best kind first, so the label starts with it.
@@ -193,10 +209,10 @@ for (const c of cans) {
     // Env_Can_Nier starts On (InitStateTag) and drops its reward on GetCan: On is NOT "picked".
     m.nier = true;
     m.states.add('GetCan');
-    m.items.push({ alias: c.ItemAlias, cat: 'can', unique: false, name: str('ItemStringTable', items.get(c.ItemAlias) ? items.get(c.ItemAlias).Name : '') });
+    m.items.push({ alias: c.ItemAlias, cat: 'can', unique: false, name: itemName(c.ItemAlias), name_en: itemNameEn(c.ItemAlias) });
   } else {
     canItems.add(c.ItemAlias);
-    m.items.push({ alias: c.ItemAlias, cat: 'can', unique: true, name: str('ItemStringTable', c.StringKeyTitle) });
+    m.items.push({ alias: c.ItemAlias, cat: 'can', unique: true, name: str('ItemStringTable', c.StringKeyTitle), name_en: strEn('ItemStringTable', c.StringKeyTitle) });
   }
   nCans++;
 }
@@ -216,7 +232,7 @@ for (const s of spawns) {
     const core = /BodyCore/.test(s.EnvAlias) ? 'BodyCore' : 'betacore';
     m.cats.add(CORE_CAT[core]);
     m.states.add('On');
-    m.items.push({ alias: core, cat: CORE_CAT[core], unique: false, name: itemName(core) });
+    m.items.push({ alias: core, cat: CORE_CAT[core], unique: false, name: itemName(core), name_en: itemNameEn(core) });
     continue;
   }
   const isBox = BOX_RE.test(s.EnvAlias);
@@ -237,7 +253,7 @@ for (const s of spawns) {
     const cat = itemCat(it.alias);
     m.cats.add(cat);
     const i = items.get(it.alias);
-    m.items.push({ alias: it.alias, cat, unique: UNIQUE.has(cat) && it.direct, equip: i && i.EquipmentAlias !== 'None' ? i.EquipmentAlias : '', name: itemName(it.alias) });
+    m.items.push({ alias: it.alias, cat, unique: UNIQUE.has(cat) && it.direct, equip: i && i.EquipmentAlias !== 'None' ? i.EquipmentAlias : '', name: itemName(it.alias), name_en: itemNameEn(it.alias) });
   }
   if (isBox) {
     m.cats.add(CHEST_RE.test(s.EnvAlias) ? 'chest' : 'box');
@@ -277,7 +293,7 @@ for (const e of events) {
   markers.set(id, {
     id, world: zoneWorld.get(e.Zone) || (e.World !== 'None' ? e.World : null), env: 'Pickup', x: p ? Math.round(p.x) : null, y: p ? Math.round(p.y) : null, z: p ? Math.round(p.z) : null,
     init: '', cats: new Set([cat]), states: new Set(), records: [], names: new Set([id]), pickup: e.SpawnItemAlias,
-    items: [{ alias: e.SpawnItemAlias, cat, unique: UNIQUE.has(cat), name: itemName(e.SpawnItemAlias) }],
+    items: [{ alias: e.SpawnItemAlias, cat, unique: UNIQUE.has(cat), name: itemName(e.SpawnItemAlias), name_en: itemNameEn(e.SpawnItemAlias) }],
   });
   nPickups++;
 }
@@ -294,7 +310,7 @@ for (const r of T('ItemSpawnTable')) {
   markers.set(r._row, {
     id: r._row, world: zoneWorld.get(zone) || null, env: 'Pickup', x: p ? Math.round(p.x) : null, y: p ? Math.round(p.y) : null, z: p ? Math.round(p.z) : null,
     init: '', cats: new Set([cat]), states: new Set(), records: [], names: new Set([r._row]), pickup: r.ItemAlias,
-    items: [{ alias: r.ItemAlias, cat, unique: UNIQUE.has(cat), name: itemName(r.ItemAlias) }],
+    items: [{ alias: r.ItemAlias, cat, unique: UNIQUE.has(cat), name: itemName(r.ItemAlias), name_en: itemNameEn(r.ItemAlias) }],
   });
   nPickups++;
 }
@@ -364,12 +380,13 @@ for (const s of evSpawns) {
     npcs: saved ? [+s.ID] : [], ach: kill,
     // Treasure drones have no name in the game; "drone" tells the player who carries the item.
     enemy: (ch && str('CharacterStringTable', ch.Name)) || (/^N_\w*Drone/.test(cs[0]) ? 'drone' : ''),
+    enemy_en: (ch && strEn('CharacterStringTable', ch.Name)) || '',
   };
   for (const a of recs) {
     const al = albumByItem.get(a);
     const kind = recordKind[al.AlbumType.replace('ESBAlbumType_', '')] || 'document';
     m.cats.add(kind);
-    m.records.push({ kind, ach: al.AchievementUnlocked, title: str('StringTable_Records', al.Name) });
+    m.records.push({ kind, ach: al.AchievementUnlocked, title: str('StringTable_Records', al.Name), title_en: strEn('StringTable_Records', al.Name) });
   }
   m.records.sort((a, b) => KIND_RANK[a.kind] - KIND_RANK[b.kind]);
   for (const a of notable) {
@@ -378,7 +395,7 @@ for (const s of evSpawns) {
     // Every boss/elite that drops gear also drops a weapon core, which names the marker; the gear
     // only joins m.cats (collect_markers.json, for comparisons) and needs no name of its own.
     if (cat === 'gear' && notable.some((b) => itemCat(b) !== 'gear')) continue;
-    m.items.push({ alias: a, cat, unique: false, name: itemName(a) });
+    m.items.push({ alias: a, cat, unique: false, name: itemName(a), name_en: itemNameEn(a) });
   }
   markers.set(id, m);
   if (!enemyByKey.has(key)) enemyByKey.set(key, []);
@@ -402,7 +419,7 @@ for (const a of ach.values()) {
   markers.set(id, {
     id, world: zoneWorld.get('Zone_' + id.replace(/_EnvS_\d+$/, '')) || null, env: 'Photo', x: p ? Math.round(p.x) : null, y: p ? Math.round(p.y) : null, z: p ? Math.round(p.z) : null,
     init: '', cats: new Set(['photo']), states: new Set(), records: [], names: new Set([id]), ach: a._row, need: ach.has(need) ? need : '',
-    items: [{ alias: '', cat: 'photo', unique: false, name: al ? str('StringTable_Records', al.Name) : '' }],
+    items: [{ alias: '', cat: 'photo', unique: false, name: al ? str('StringTable_Records', al.Name) : '', name_en: al ? strEn('StringTable_Records', al.Name) : '' }],
   });
   nPhotos++;
 }
@@ -423,7 +440,7 @@ list.sort((a, b) => a.world.localeCompare(b.world) || a.cat.localeCompare(b.cat)
 
 const worldPaths = worlds.map((w) => [w.UMapPath.replace(/\..*$/, ''), w._row]);
 const L = (s) => JSON.stringify(s ?? '');
-const luaItems = (m) => m.items.map((i) => `{ alias = ${L(i.alias)}, unique = ${i.unique ? 'true' : 'false'}, equip = ${L(i.equip || '')}, name = ${L(i.name)} }`).join(', ');
+const luaItems = (m) => m.items.map((i) => `{ alias = ${L(i.alias)}, unique = ${i.unique ? 'true' : 'false'}, equip = ${L(i.equip || '')}, name = ${L(i.name)}${i.name_en && i.name_en !== i.name ? `, name_en = ${L(i.name_en)}` : ''} }`).join(', ');
 const lua = [
   "-- Generated by tools/build-collect-db.js from the game's own tables. Do not edit by hand.",
   '-- cat: categoria; ach: conquista que marca como pego; states: estados do objeto que contam como pego;',
@@ -441,7 +458,7 @@ const lua = [
   '  },',
   '  markers = {',
   ...list.map((m) => `    { id = ${L(m.id)}, world = ${L(m.world)}, cat = ${L(m.cat)}, x = ${m.x ?? 'nil'}, y = ${m.y ?? 'nil'}, z = ${m.z ?? 'nil'}, init = ${L(m.init)}`
-    + (m.records.length ? `, records = { ${m.records.map((r) => `{ kind = ${L(r.kind)}, ach = ${L(r.ach)}, title = ${L(r.title)} }`).join(', ')} }` : '')
+    + (m.records.length ? `, records = { ${m.records.map((r) => `{ kind = ${L(r.kind)}, ach = ${L(r.ach)}, title = ${L(r.title)}${r.title_en && r.title_en !== r.title ? `, title_en = ${L(r.title_en)}` : ''} }`).join(', ')} }` : '')
     + (m.states.size ? `, states = { ${[...m.states].map(L).join(', ')} }` : '')
     + (m.names.size > 1 ? `, names = { ${[...m.names].filter((n) => n !== m.id).map(L).join(', ')} }` : '')
     + (m.pickup ? `, pickup = ${L(m.pickup)}` : '')
@@ -452,6 +469,7 @@ const lua = [
     + (m.ach ? `, ach = ${L(m.ach)}` : '')
     + (m.need ? `, need = ${L(m.need)}` : '')
     + (m.enemy ? `, enemy = ${L(m.enemy)}` : '')
+    + (m.enemy_en && m.enemy_en !== m.enemy ? `, enemy_en = ${L(m.enemy_en)}` : '')
     + `, items = { ${luaItems(m)} } },`),
   '  },',
   '}',
@@ -459,7 +477,8 @@ const lua = [
 ].join('\n');
 fs.writeFileSync(path.join(ROOT, 'CollectiblePins', 'scripts', 'collect_db.lua'), lua);
 fs.writeFileSync(path.join(ROOT, 'data', 'collect_markers.json'), JSON.stringify(list.map((m) => ({ ...m, cats: [...m.cats], states: [...m.states], names: [...m.names] })), null, 1));
-fs.writeFileSync(path.join(ROOT, 'data', 'name_keys.tsv'), [...needKeys].map(([k, t]) => `${t}\t${k}`).join('\n') + '\n');
+// All keys, not only the missing ones: names_collect.lua reads each in two languages (~0.1 s).
+fs.writeFileSync(path.join(ROOT, 'data', 'name_keys.tsv'), [...usedKeys].map(([k, t]) => `${t}\t${k}`).join('\n') + '\n');
 
 const perCat = {};
 const perWorld = {};
@@ -472,3 +491,4 @@ console.log('markers:', list.length, 'records', nRecords, 'cans', nCans, 'pickup
 console.log(perCat);
 for (const [w, c] of Object.entries(perWorld)) console.log(' ', w.padEnd(22), JSON.stringify(c));
 console.log('name keys still needed:', needKeys.size);
+console.log('names without English text (run devcmds/names_collect.lua again):', missingEn);

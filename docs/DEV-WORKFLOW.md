@@ -129,7 +129,16 @@ powershell -ExecutionPolicy Bypass -File tools\debug\capwin.ps1 -Out C:\temp\sho
 ```
 
 - Uses `PrintWindow` and works with the borderless DirectX window, even in the background.
-- Output is 3840×2160 on the original machine.
+- The window is 3840×2160 on the original machine. The PNG is saved at half size; `-Full` keeps
+  the full resolution (release screenshots).
+- The NVIDIA performance overlay (top-left) is drawn into the capture. Cover it before publishing.
+- English screenshots on a PT-BR install: run `devcmds/culture.lua` (the game's menus and the mod
+  switch to English in memory), open what you need, then run it again with `WANT = "pt-BR"`.
+- Screenshots are game imagery: keep them out of git. The README's images are assets of the
+  `media` release on GitHub.
+- If desktop control refuses to click because another window is in front (on 2026-12-06 the
+  Spotify widget of the Xbox Game Bar, `SpotifyXboxGamebarWebView`), ask the user before closing
+  it.
 
 ## Crash analysis
 
