@@ -11,8 +11,9 @@
 --   * primeiro um caminho-sentinela; se ele faltar, nada de ícones (ficam os losangos) e só se
 --     tenta de novo daqui a RETRY_EVERY s, no máximo MAX_TRIES vezes por sessão;
 --   * main.lua aquece (prefetch) todas as categorias na tela de carregamento (InitGameState
---     post), onde um engasgo não se vê, e de novo as do mundo quando ele é reconhecido (se já
---     estiverem aquecidas, ~0 ms); depois a bússola e o mapa só pegam o resultado (antes, as 11
+--     post), onde um engasgo não se vê, menos as de LATE, que ainda não existem ali; e de novo as
+--     do mundo quando ele é reconhecido (as já aquecidas custam ~0; Icon_Can_s, 240 ms, só na
+--     primeira entrada da sessão). Depois a bússola e o mapa só pegam o resultado (antes, as 11
 --     buscas caíam na montagem da bússola, ~0,4 s já com você jogando);
 --   * cada caminho é procurado uma vez só (o resultado, achado ou não, fica guardado).
 -- Usar só de dentro de um Tick (a bússola e o mapa chamam daqui ao montar os widgets).
@@ -108,21 +109,38 @@ end
 -- vez, sem guardar nada. Se o sentinela ainda não estiver carregado, para aí (no máximo uma
 -- busca perdida, ~0,4 s, ainda no carregamento), e tudo segue como sem o aquecimento.
 local function fullPath(rel) return BASE .. rel .. "." .. rel:match("([%w_]+)$") end
-function M.prefetch(cats)
-    if ok == false then return 0 end
+-- Texturas que só existem depois que o mundo carrega (não estão na tela de carregamento). Uma
+-- busca que falha percorre todos os objetos (~120-230 ms), e a primeira que acha um objeto
+-- carregado tarde custa quase o mesmo (Icon_Can_s: 240 ms; as que já existem no carregamento,
+-- ~18 ms). Rodada C7, 2026-12-06. Por isso o aquecimento do carregamento pula estas.
+local LATE = { ["Item/Icon_Can_s"] = true }
+
+-- Devolve: caminhos procurados (com o sentinela), quantos existiam, e uma nota para o log com os
+-- que faltaram ou passaram de 5 ms. early = true pula as texturas de LATE.
+function M.prefetch(cats, early)
+    if ok == false then return 0, 0, "ícones desligados" end
     cats = cats or BY_CAT
     local s = StaticFindObject(fullPath(SENTINEL))
-    if not (s and s:IsValid()) then return 0 end
-    local n, seen = 1, { [SENTINEL] = true }
+    if not (s and s:IsValid()) then return 1, 0, "sentinela falta" end
+    local n, found, seen, notes = 1, 1, { [SENTINEL] = true }, {}
     for cat in pairs(cats) do
         local rel = (BY_CAT[cat] or BY_CAT.outfit)[1]
-        if not seen[rel] then
+        if not seen[rel] and not (early and LATE[rel]) then
             seen[rel] = true
             n = n + 1
-            StaticFindObject(fullPath(rel))
+            local t0 = os.clock()
+            local t = StaticFindObject(fullPath(rel))
+            local dt = os.clock() - t0
+            local short = rel:match("([%w_]+)$")
+            if t and t:IsValid() then
+                found = found + 1
+                if dt > 0.005 then notes[#notes + 1] = string.format("%s %.0f ms", short, dt * 1000) end
+            else
+                notes[#notes + 1] = short .. " falta"
+            end
         end
     end
-    return n
+    return n, found, table.concat(notes, ", ")
 end
 
 -- true se os ícones podem ser usados agora. Barato depois da primeira vez.

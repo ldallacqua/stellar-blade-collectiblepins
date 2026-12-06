@@ -1,29 +1,39 @@
 # HANDOFF: exactly where work stopped
 
-## Performance pass (2026-12-06, branch perf/measure-and-optimize; in progress)
+## Performance pass (2026-12-06, branch perf/measure-and-optimize)
 
-Measured with `tools/debug/perf-ab.ps1` (FrameProbe, a separate mod in `devtools/`, measures frames
-with the mod off too) and the mod's own `perf.lua` (`out/perf.txt` turns it on; reports every 10 s in
-UE4SS.log as "desempenho" and in `out/perf.tsv`). Standing still in Terras Áridas, 144 fps cap:
+Done and measured in game. The method, tools, every run and what made the difference are in
+docs/PERFORMANCE.md. Standing still in Terras Áridas, frame cap 144 fps:
 
-| Run | Compass per update | Mod on game thread | Allocation | Entry hitches caused by the mod |
-|---|---|---|---|---|
-| B1 (before) | 1.75 ms ×29/s | 57–61 ms/s (6%) | ~840 KB/s | ~460 ms compass build + ~80 ms first map build |
-| C5 (now) | ~0.25 ms | 6.9–8.1 ms/s (0.7–0.8%) | 180–260 KB/s | ~370 ms at world recognition (icon/font lookups, during the game's own entry stutter), 34 ms compass build, 68 ms first map build |
+| | Before (B1) | Now (C8) |
+|---|---|---|
+| Compass per update | 1.75 ms, ~29 times/s | ~0.25 ms |
+| Mod on the game thread | 57–61 ms/s (6%) | 7.5–9 ms/s (0.75–0.9%) |
+| Lua garbage | ~840 KB/s | 210–240 KB/s |
+| Frames with mod work vs without | — | 6.95 vs 6.94 ms on average |
+| Map zoom | ~120 fps, 12–14 ms frames (C3) | 144 fps, max 5 ms |
+| Entry hitches the mod causes | ~221 ms + ~460 ms compass build + ~80 ms first map build | 198 ms once per session (the can icon), 34 ms compass build, 49 ms first map build (game paused) |
 
-Frames with mod work now average the same as frames without (6.96 vs 6.94 ms). Map zoom: 144 fps, max
-5 ms (was ~120 fps with 12–14 ms frames). The ~350–475 ms hitch on the first menu open is the game's
-own (seen with the mod off, run A1).
+- The icons and fonts are looked up in the loading screen, where it does not show (219 ms).
+- The 2 h 50 min soak (C5) showed a flat heap (5–14 MB) and the same fps and p99 as at the start.
+- The game crashed at the end of that soak, idle in the background ("GameThread timed out
+  waiting for RenderThread"). The dump points to a GPU-side hang, not the mod (HISTORY #32).
 
-Main changes: property reads instead of UFunction calls (camera POV cache, RootComponent location),
-allocation-free compass/hover paths, version-keyed caches, round-robin pin rescaling during zoom,
-generational GC restarted after the first build, lists released after each live pass, icon/font
-prewarm at world recognition, allocation-free save-busy check.
+Known remaining costs (PERFORMANCE.md):
+- One ~14 ms frame a few seconds after each save write, from the collection that frees the 5 MB
+  save string.
+- The ~350–475 ms hitch on the first menu open, which is the game's own.
+- FrameProbe's own heap grows. In C8, one full collection after ten minutes took it from 21 MB to
+  7 MB: its collector barely runs, and ~12 KB/s is kept for a reason not yet found. It is a dev
+  tool that does not ship; keep its runs short.
 
-Still to do: move the icon/font prewarm into the loading screen (InitGameState post), spread the
-first map pin build over several frames, look at the ~7.6 MB GC major after a save-file parse (one
-14 ms frame), write docs/PERFORMANCE.md and the engine notes, fix devcmds/probe_find_cost.lua
-(FindObject overload error), restore the test setup (FrameProbe : 0, remove out/perf.txt).
+**What to test in game** (with `outperf.txt` deleted, as normal play):
+1. Continue into a world. The only thing the mod adds is one short hitch about 6 s after the
+   load, on the first entry of the session. A later entry (fast travel) should add nothing.
+2. Walk, run and fight. The compass should feel exactly like the game without the mod.
+3. Open the Map tab. The pins appear in about a tenth of a second. Zoom in and out: no fps drop.
+4. To measure: create `outperf.txt` (any tag on the first line) and read the `desempenho`
+   lines in `UE4SS.log` (docs/PERFORMANCE.md).
 
 Last updated: 2026-12-06 (afternoon, autonomous while the user was away). Active branch:
 `feat/all-collectibles`, pushed. The map and the compass now also show what enemies drop

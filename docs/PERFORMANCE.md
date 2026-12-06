@@ -70,7 +70,9 @@ Standing still at the Continue point:
 | C3 | Camera POV cache, RootComponent location, lazy HUD lookup | 0.23–0.25 ms | 7.8–9 ms/s (0.8%) | ~300 KB/s |
 | C4 | Generational GC restarted after the first build, lists released after each pass, zoom fix | ~0.25 ms | ~8 ms/s | ~220 KB/s |
 | C5 | Icon and font prewarm at world recognition | ~0.25 ms | 6.9–8.1 ms/s (0.7–0.8%) | 180–260 KB/s |
-| C6 | Prewarm moved into the loading screen; first map pin build spread over frames | see HANDOFF | | |
+| C6 | Prewarm moved into the loading screen; first map pin build spread over frames | ~0.25 ms | 7.1–8.1 ms/s (0.7–0.8%) | 240–270 KB/s |
+| C7 | Logs which icons are missing in the loading screen (only `Icon_Can_s`), with retries | — | — | — |
+| C8 | Final: the late can icon is skipped in the loading screen, no retries | ~0.25 ms | 7.5–9 ms/s (0.75–0.9%) | 210–240 KB/s |
 
 With the mod on, frames with mod work average the same as frames without (C5: 6.96 vs 6.94 ms).
 fps stays at 143.9 and p99 at 8 ms.
@@ -90,11 +92,15 @@ fps stays at 143.9 and p99 at 8 ms.
 
 ### Hitches the mod causes when entering an area
 
-| Moment | B1 | C4 | C5 | C6 |
+| Moment | B1 | C4 | C5 | C8 (now) |
 |---|---|---|---|---|
-| World recognized (~6 s after the load starts, during the game's own entry stutter) | 221 ms (HUD attach) | 203 ms | ~370 ms (fonts + 11 icon lookups) | see HANDOFF |
-| Compass build (~8 s later, while playing) | 449–461 ms | 147 ms | 34 ms | |
-| First map pin build | ~80 ms | 390 ms (icons looked up lazily) | 68 ms of a 94 ms frame | |
+| Loading screen (+0.3 s; not visible) | — | — | — | 219 ms (2 fonts + 10 icons, ~18 ms each) |
+| World recognized (~6 s after the load starts, a few seconds after the game's own entry stutter) | 221 ms (HUD attach) | 203 ms | ~370 ms (fonts + 11 icon lookups) | 198 ms (`Icon_Can_s` only), **first entry of the session only** |
+| Compass build (~8 s later, while playing) | 449–461 ms | 147 ms | 34 ms | 34 ms |
+| First map pin build (game paused in the menu) | ~80 ms | 390 ms (icons looked up lazily) | 68 ms of a 94 ms frame | 49 ms frame (overlay 7 ms + first 12 pins and the legend 25 ms), then ≤5 ms frames (C6) |
+
+Later entries in the same session cost about 0 for the lookups: the second lookup of a path is
+free (`devcmds/probe_icon_cost.lua` after entry: 0.0 ms for every icon the mod uses).
 
 The ~350–475 ms hitch on the first menu open of a session is the game's own: run A1 shows it with
 the mod off.
@@ -134,9 +140,18 @@ them.
 6. **First lookups moved out of play.**
    - The first `StaticFindObject` of a path in a session costs 20–200 ms, even for an object that
      is already loaded. The second costs about 0.
-   - The 11 icon textures and the 2 fonts are now looked up in the loading screen (C6), and again
-     when the world is recognized (about 0 ms if already warm). Before, they fell into the compass
-     build while the player was already moving.
+   - A lookup that finds nothing costs 120–230 ms, growing as the load progresses. A first lookup
+     that finds a texture loaded early (present in the loading screen) costs ~18 ms. One that finds
+     a texture loaded with the world costs about as much as a miss: `Icon_Can_s` 198–240 ms, the
+     unused `scan_*` icons ~195 ms. This looks like a walk over the object list that stops at the
+     match, but that is not confirmed.
+   - The 10 icon textures that exist in the loading screen and the 2 fonts are looked up there
+     (`prewarmLoading`, at InitGameState post), hidden by the loading screen.
+   - The can icon `Icon_Can_s` exists only once the world streams in (`icons.lua` `LATE`). It
+     is looked up when the world is recognized, once per session: the one visible lookup left.
+     No can texture that is always loaded exists (`devcmds/probe_can_icons.lua`: the
+     can-collection textures are not loaded in the world).
+   - Before, all of these fell into the compass build while the player was already moving.
 7. **The first map pin build spread over frames.** Creating a pin costs ~0.45 ms. At most 12 are
    created per frame, so ~150 pins take ~13 frames instead of one 68 ms frame.
 
@@ -151,6 +166,10 @@ them.
 - **The first menu open**: the game's own hitch, not the mod's.
 - **FrameProbe's own heap** grew by ~72 KB/s in the C5 soak (476 MB after almost three hours),
   while CollectiblePins, hooking the same Tick with the same `perf.lua`, stayed flat.
-  - FrameProbe now runs one full collection five minutes in and logs `heap: A KB -> B KB`. That
-    tells retention apart from a collector that never ran.
-  - It is a dev tool and does not ship. Keep FrameProbe runs short until this is explained.
+  - FrameProbe runs one full collection ten minutes after its first measured frame and logs
+    `heap: A KB -> B KB`. In C8 it read 21253 KB -> 7176 KB (17 ms), so it is both:
+    - its collector barely ran (14 MB of garbage freed at once);
+    - it still kept ~7 MB after ten minutes, about 12 KB/s or ~80 bytes per hooked frame. The
+      cause is not found.
+  - It is a dev tool and does not ship. Keep FrameProbe runs short (minutes), and read its fps and
+    frame times, not its heap.
