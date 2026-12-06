@@ -136,6 +136,8 @@ The archive is built by GitHub Actions from the tagged commit, with a signed bui
 \`\`\`
 gh attestation verify ${zipName} --repo ${repo}
 \`\`\`
+
+The file on [Nexus Mods](https://www.nexusmods.com/stellarblade/mods/4280) is this same archive, with the same hash.
 `;
 fs.writeFileSync(path.join(DIST, "RELEASE_NOTES.md"), notes);
 

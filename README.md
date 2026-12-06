@@ -1,7 +1,7 @@
 # CollectiblePins for Stellar Blade (PC)
 
 [![Latest release](https://img.shields.io/github/v/release/ldallacqua/stellar-blade-collectiblepins?label=release)](https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/latest)
-[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-CollectiblePins-d98f40)](NEXUS_MOD_URL)
+[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-CollectiblePins-d98f40)](https://www.nexusmods.com/stellarblade/mods/4280)
 [![CI](https://github.com/ldallacqua/stellar-blade-collectiblepins/actions/workflows/ci.yml/badge.svg)](https://github.com/ldallacqua/stellar-blade-collectiblepins/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -41,7 +41,7 @@ pick the item up.
    into `...\StellarBlade\SB\Binaries\Win64\ue4ss\`.
 2. Download `CollectiblePins-<version>.zip` from
    [Releases](https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/latest) or
-   [Nexus Mods](NEXUS_MOD_URL).
+   [Nexus Mods](https://www.nexusmods.com/stellarblade/mods/4280).
 3. Extract it into `<Steam library>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\`.
    You should end up with `...\ue4ss\Mods\CollectiblePins\enabled.txt`.
 4. Start the game.

@@ -43,3 +43,5 @@ Log: ...\Win64\ue4ss\UE4SS.log, lines starting with [CollectiblePins].
 
 Source, issues and verified releases:
   https://github.com/ldallacqua/stellar-blade-collectiblepins
+Nexus Mods page:
+  https://www.nexusmods.com/stellarblade/mods/4280
