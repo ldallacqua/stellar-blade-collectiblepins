@@ -248,7 +248,7 @@ end)
 
 -- Ao vivo: estado dos objetos perto de você, 10 vezes por segundo, no game thread (anda também
 -- com o jogo pausado, lendo um documento). Só leituras (live.lua).
-local okL = live.init({ tracker = tracker, log = log })
+local okL = live.init({ tracker = tracker, log = log, markers = db.markers })
 log("ao vivo: %s", okL and "ok" or "classe SBZoneEnvActor não encontrada")
 if okL then
     local liveBusy, liveErr = false, 0

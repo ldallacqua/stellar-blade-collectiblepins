@@ -1,7 +1,6 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (second session, by Claude: steps 1–4 done and deployed; step 5, the in-game
-test, is in progress; the save is now read from the file on disk).
+Last updated: 2026-12-06 (live pickup fixes deployed, in-game verification in progress).
 
 Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
@@ -34,7 +33,12 @@ boxes. These are baseline observations.
 - Fada's marker actor stayed valid and `Off` throughout the pickup. The save subsequently
   confirmed the can. A normal loose can has a separate `BP_Item_Can_C` pickup actor
   (observed for Dionísio C); its known FName array `Arguemnts` supplies the three digits
-  of the item alias. Tracing that actor's actual pickup is next.
+  of the item alias. Dionísio C's pickup hid the item actor and started its interaction timer
+  for about 300 ms, before the actor left the world list and later became invalid. Live pickup
+  now follows the exact item alias and that timed interaction signal, kept in memory until
+  the save confirms it. Nine checks with simulated actors passed in the game's Lua runtime.
+  Verified after restarting with the 00:48 test base: Fada vanished from the compass immediately,
+  and the mod logged Can_003 as picked live before the save watcher reported a new write.
 - Check map hover at zoom 1.5 and 2.5 after the pickup fixes. Then bosses/elites and
   Tumblers, and lastly the map hover sound. Ask the user before restoring real progress.
 

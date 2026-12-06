@@ -29,7 +29,7 @@ local PICKUP_RADIUS = 1500   -- 15 m em unidades do jogo
 local obtained, achDone, opened, envState, disabled = {}, {}, {}, {}, {}
 -- Pego ao vivo, provável (live.lua): vale só nesta sessão, não vai para o arquivo. O save do jogo
 -- confirma quando ele gravar; se o jogo fechar antes de gravar, o item volta (no jogo também).
-local liveDone = {}
+local liveDone, liveItems = {}, {}
 local LIVE_RADIUS = 10 -- m: mudança de estado com você a até isso conta como você pegou
 local LIVE_CATS = { document = true, memory = true, passcode = true, can = true }
 local log, outDir, fileName = print, ".\\", "collected.txt"
@@ -136,6 +136,13 @@ local function checkPickup(alias)
     end
 end
 
+-- A interação da lata dá uma confirmação local antes da próxima gravação do jogo.
+function M.markLiveItem(alias)
+    if M.has(alias) then return end
+    liveItems[alias] = true
+    log("item pego ao vivo: %s (vale até o jogo gravar)", alias)
+end
+
 function M.markItem(alias, source)
     if alias == "" or alias == "None" then return end
     if source ~= "save" then checkPickup(alias) end
@@ -192,7 +199,7 @@ function M.envStateOf(id) return envState[id] end
 
 -- Consultas ---------------------------------------------------------------------
 
-function M.has(alias) return alias ~= nil and obtained[alias] == true end
+function M.has(alias) return obtained[alias] == true or liveItems[alias] == true end
 function M.hasAch(ach) return ach ~= nil and achDone[ach] == true end
 
 function M.isDone(m)
@@ -213,7 +220,7 @@ function M.isDone(m)
         if it.unique ~= false then
             n = n + 1
             local eq = it.equip
-            if not (obtained[it.alias] or (eq and eq ~= "" and eq ~= "None" and obtained[eq])) then return false end
+            if not (M.has(it.alias) or (eq and eq ~= "" and eq ~= "None" and M.has(eq))) then return false end
         end
     end
     return n > 0

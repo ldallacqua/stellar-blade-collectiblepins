@@ -159,6 +159,11 @@ document stayed on the compass and the map until the next save).
   (a picked can disappears from the world). Farther away it just streamed out: the entry keeps
   its last state for when the actor comes back.
 - Starts `START_AFTER` (8) s after entering a world, because the game is still restoring states.
+- For loose regular cans, index the loaded `BP_Item_Can_C` actors via `SBItem` once per second
+  in worlds with regular cans. The actor's `Arguemnts` FName array gives the three-digit
+  suffix of its `Can_*` alias. Within 5 m, an item that is hidden during its interaction
+  timer marks that exact alias via `tracker.markLiveItem`. The tracker treats it as owned
+  for this session, and persists it when the save confirms the item.
 - Reads only. Logs `ao vivo: N marcadores com objeto carregado` when that number changes.
 
 ## icons.lua

@@ -17,7 +17,10 @@ local WATCH_RADIUS = 40 * 100   -- 40 m, em unidades do jogo
 local START_AFTER = 8           -- s depois de entrar no mundo (o jogo ainda restaura estados)
 local GONE_RADIUS = 10 * 100    -- objeto que some com você a até 10 m: você pegou (latas somem)
 
-local GS, cls
+local CAN_SCAN_EVERY = 1
+local CAN_PICKUP_RADIUS = 5 * 100
+
+local GS, cls, itemCls
 local tracker
 local log = function() end
 local index = {}                -- alias -> { actor, last, ms, x, y, z }
@@ -26,11 +29,17 @@ local lastIndex = -math.huge
 local world, enteredAt = nil, 0
 local stats = { changes = 0, indexed = 0 }
 
+local canWorlds, canActors, nextCanScan = {}, {}, -math.huge
+
 function M.init(opts)
     tracker = opts.tracker
     log = opts.log or log
     GS = StaticFindObject("/Script/Engine.Default__GameplayStatics")
     cls = StaticFindObject("/Script/SB.SBZoneEnvActor")
+    for _, m in ipairs(opts.markers or {}) do
+        if m.cat == "can" and not m.nier then canWorlds[m.world] = true end
+    end
+    if next(canWorlds) then itemCls = StaticFindObject("/Script/SB.SBItem") end
     return GS ~= nil and GS:IsValid() and cls ~= nil and cls:IsValid()
 end
 
@@ -80,12 +89,55 @@ local function anyOpen(ms)
     return false
 end
 
+local function canItemAlias(actor)
+    local alias
+    actor.Arguemnts:ForEach(function(_, param)
+        local digits = param:get():ToString()
+        if digits:match("^%d%d%d$") then alias = "Can_" .. digits end
+    end)
+    return alias
+end
+
+local function checkLooseCans(p, playerPos, now)
+    if not (itemCls and itemCls:IsValid() and canWorlds[world]) then return end
+    if now >= nextCanScan then
+        nextCanScan = now + CAN_SCAN_EVERY
+        canActors = {}
+        local items = {}
+        GS:GetAllActorsOfClass(p, itemCls, items)
+        for _, param in ipairs(items) do
+            local actor = param:get()
+            if actor and actor:IsValid() and actor:GetClass():GetFName():ToString() == "BP_Item_Can_C" then
+                local alias = canItemAlias(actor)
+                if alias and not tracker.has(alias) then
+                    local pos = actor:K2_GetActorLocation()
+                    canActors[#canActors + 1] = { actor = actor, alias = alias, x = pos.X, y = pos.Y, z = pos.Z }
+                end
+            end
+        end
+    end
+
+    -- O ator do marcador fica Off. A lata coletável se oculta com a interação ainda ativa
+    -- por ~300 ms. Só sumir ou ficar oculta também pode ser streaming.
+    for _, can in ipairs(canActors) do
+        local dx, dy, dz = can.x - playerPos.X, can.y - playerPos.Y, can.z - playerPos.Z
+        if dx * dx + dy * dy + dz * dz <= CAN_PICKUP_RADIUS * CAN_PICKUP_RADIUS and not tracker.has(can.alias) then
+            local actor = can.actor
+            if actor:IsValid() and actor.bHidden and actor.ShowInteractionRemainTime > 0
+                and canItemAlias(actor) == can.alias then
+                tracker.markLiveItem(can.alias)
+            end
+        end
+    end
+end
+
 -- worldAlias: mundo atual (nil fora de um mundo com marcadores); p: PlayerController.
 function M.tick(p, worldAlias)
     local now = os.clock()
     if worldAlias ~= world then
         world, enteredAt = worldAlias, now
         index, pending, lastIndex = {}, nil, -math.huge
+        canActors, nextCanScan = {}, -math.huge
         return
     end
     if not worldAlias or now - enteredAt < START_AFTER then return end
@@ -102,6 +154,7 @@ function M.tick(p, worldAlias)
     end
 
     local l = pawn:K2_GetActorLocation()
+    checkLooseCans(p, l, now)
     local r2 = WATCH_RADIUS * WATCH_RADIUS
     for alias, e in pairs(index) do
         if e.x then

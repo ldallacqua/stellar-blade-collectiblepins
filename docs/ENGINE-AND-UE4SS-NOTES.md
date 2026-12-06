@@ -97,6 +97,12 @@ rate limit.
   state). Both read fine. Seen in Xion (2026-12-06): uncollected documents `Off` (some start
   `On`), read documents `On` (the record completes on `CallPuzzle`, which is transient), boxes
   `Close`, a puzzle chest `WaitPuzzle`.
+- A loose regular can can be a separate `BP_Item_Can_C` actor from the marker's
+  `SBZoneEnvActor`. Known typed reads on `SBItem`: `Arguemnts` is a `TArray<FName>`,
+  `bHidden` a Bool and `ShowInteractionRemainTime` a Float. On Dionísio C pickup, the
+  item became hidden with the timer running for about 300 ms. It left the world actor
+  list before its existing wrapper became invalid. Fada's marker actor stayed valid and
+  `Off` through its pickup.
 - TArray: `arr:ForEach(function(i, e) local v = e:get() end)`. TMap in a save:
   `map:ForEach(function(k, v) v:get() ... end)`.
 - FText to string: `:ToString()`. FName from a string: `FName("x")`. Text from a Lua string:
