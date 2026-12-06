@@ -161,18 +161,26 @@ end
 -- não se vê. Se as texturas ainda não existirem nesse ponto, a busca do sentinela falha (~0,4 s,
 -- ainda na tela de carregamento) e o aquecimento da entrada (prewarm) faz o trabalho. Depois de
 -- dar certo uma vez, não se repete: a segunda busca de um caminho custa ~0.
+-- A textura das latas (icons.lua, LATE) só existe depois que o mundo carrega: ela fica para o
+-- aquecimento da entrada. Tentar de novo durante o carregamento só somava buscas que falham
+-- (~120-230 ms cada; rodada C7).
 local loadWarmed, loadWarmTries = false, 0
+local function warmIcons(cats, early)
+    local ok, n, found, notes = pcall(icons.prefetch, cats, early)
+    if not ok then return 0, 0, tostring(n) end
+    return n or 0, found or 0, notes or ""
+end
 local function prewarmLoading()
     if loadWarmed or loadWarmTries >= 3 then return end
     loadWarmTries = loadWarmTries + 1
     local t0 = os.clock()
     local okF, nf = pcall(ui.warmFonts)
-    local okI, n = pcall(icons.prefetch)
+    local n, found, notes = warmIcons(nil, true)
     local dt = os.clock() - t0
-    loadWarmed = okI and (n or 0) > 0
+    loadWarmed = found > 0
     perf.mark("carregamento:aquecer", dt)
-    log("carregamento: %s fontes e %s ícones procurados em %.0f ms%s", okF and tostring(nf) or "0",
-        okI and tostring(n) or "0", dt * 1000, loadWarmed and "" or " (ícones ainda não carregados; ficam para a entrada)")
+    log("carregamento: %s fontes e %d de %d ícones achados em %.0f ms%s", okF and tostring(nf) or "0",
+        found, n, dt * 1000, notes ~= "" and (" [" .. notes .. "]") or "")
 end
 
 if RegisterLoadMapPreHook then
@@ -418,10 +426,11 @@ local function prewarm(list)
     local cats = {}
     for _, m in ipairs(list) do cats[labels.category(m)] = true end
     pcall(ui.prefetchFonts)
-    local okI, n = pcall(icons.prefetch, cats)
+    local n, found, notes = warmIcons(cats)
     local dt = os.clock() - t0
     perf.mark("entrada:aquecer", dt)
-    log("entrada: fontes e %s ícones procurados em %.0f ms", okI and tostring(n) or "0", dt * 1000)
+    log("entrada: fontes e %d de %d ícones achados em %.0f ms%s", found, n, dt * 1000,
+        notes ~= "" and (" [" .. notes .. "]") or "")
 end
 
 local function observeOnce()

@@ -125,7 +125,7 @@ rate limit.
 |---|---|---|
 | `FindAllOf(cls)` / `FindFirstOf(cls)` | ~400–550 ms | Walks every UObject. Use rarely: one save read per load, and a PC fallback at most every 60 s. |
 | `StaticFindObject(path)`, **path missing** | ~380 ms | Never probe blindly. Cache failures (`triedPath` in `ui.lua`). |
-| `StaticFindObject(path)`, found, **first lookup of that path in the session** | 20–200 ms | Even for an object that has been loaded for a long time. The 11 icon textures together took ~390 ms, the 2 fonts ~20 ms each. Do first lookups in the loading screen (`main.lua` `prewarmLoading`). |
+| `StaticFindObject(path)`, found, **first lookup of that path in the session** | ~18 ms for an object that already exists in the loading screen; ~200–240 ms for one loaded with the world | Even for an object that has been loaded for a long time. A miss costs 120–230 ms in the loading screen, more later. Do first lookups in the loading screen (`main.lua` `prewarmLoading`); see docs/PERFORMANCE.md. |
 | `StaticFindObject(path)`, found, later lookups | ~0 | |
 | `LoadAsset(path)` of an already loaded asset | ~21 ms | Does not make the next `StaticFindObject` of that path cheap. Never during a load (§6). |
 | `StaticFindObject(actor path)` (a level actor, found) | ~344 ms | Not cheap for actors: use `GetAllActorsOfClass` and compare names. |

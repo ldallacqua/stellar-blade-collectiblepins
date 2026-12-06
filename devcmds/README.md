@@ -46,6 +46,7 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `probe_rootloc.lua` | Checks `RootComponent.RelativeLocation` and `CameraCachePrivate.POV` against the UFunctions (same values), and times both | Read-only (in a world) |
 | `probe_icon_cost.lua` | First and second `StaticFindObject` of every icon texture `icons.lua` uses | Read-only; the first run of a session freezes ~0.4 s |
 | `probe_find_cost.lua` | First vs second `StaticFindObject` of UI textures the mod never uses, and `LoadAsset` of a loaded texture | **Has LoadAsset** (of an already loaded texture): stable world only, never while loading |
+| `probe_can_icons.lua` | First `StaticFindObject` of the can-collection textures: none is loaded in the world (each miss ~230 ms) | Read-only; freezes ~1.6 s |
 | `probe_clock.lua` | Resolution and cost of `os.clock` (1 ms steps, ~80 ns) and of a UFunction clock | Safe |
 | `probe_tick.lua` | Lists per-frame BP events on the HUD | **Has LoadAsset** |
 | `hud_test.lua`, `umg_test.lua` | Early widget experiments | **Touch widgets from ExecuteInGameThread → can crash.** Reference only. |

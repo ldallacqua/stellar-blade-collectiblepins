@@ -35,11 +35,14 @@ end
 
 -- In the 3-hour soak of 2026-12-06 (run C5) this mod's Lua heap grew by its whole allocation rate
 -- (~72 KB/s, to 476 MB) while CollectiblePins, hooking the same Tick with the same perf.lua, stayed
--- at 5-14 MB. One full collection five minutes in tells retention (the heap stays) from a collector
--- that never got to run (it drops to ~1 MB). It costs one frame once; the log line says how long.
-local heapCheckAt, heapChecked = os.clock() + 300, false
+-- at 5-14 MB. One full collection ten minutes after the first measured frame tells retention (the
+-- heap stays) from a collector that never got to run (it drops to ~1 MB). It costs one frame, once;
+-- the log line says how long.
+local heapCheckAt, heapChecked = nil, false
 local function heapCheck()
-    if heapChecked or os.clock() < heapCheckAt then return end
+    if heapChecked then return end
+    if not heapCheckAt then heapCheckAt = os.clock() + 600 end -- ten minutes after the first frame
+    if os.clock() < heapCheckAt then return end
     heapChecked = true
     local before, t0 = collectgarbage("count") or 0, os.clock()
     collectgarbage("collect")
