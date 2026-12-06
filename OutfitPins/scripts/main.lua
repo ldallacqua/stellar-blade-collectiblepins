@@ -57,46 +57,68 @@ for _, m in ipairs(db.markers) do
     table.insert(byWorld[m.world], m)
 end
 
+local shared
 local current = { worldPath = nil, worldAlias = nil }
+local worldAddress, worldReady, mapLoading = nil, false, false
+local LIVE_START_AFTER = 8
+local function suspendWorld()
+    worldAddress, worldReady = nil, false
+    current.worldPath, current.worldAlias = nil, nil
+    if shared then shared.pendingJob = nil end
+    live.reset()
+    ui.resetWorld()
+    mappins.resetWorld()
+end
 
 local function worldAliasFromName(fullName)
     local path = fullName and fullName:match("^World%s+([^%.]+)")
     return path, path and db.worlds[path] or nil
 end
 
--- Procurar objetos varrendo o jogo inteiro (FindFirstOf/FindAllOf) custa ~400 ms de tela
--- travada. O PlayerController vem do GameState de cada mapa (gancho de início de mapa, na
--- thread do jogo) via GameplayStatics.GetPlayerController, que é barato. A busca só fica de
--- reserva para quando o mod é carregado com um mapa já aberto, no máximo a cada 60 s.
-local GameplayStatics = StaticFindObject("/Script/Engine.Default__GameplayStatics")
-local pc, gameState, nextPcSearch = nil, nil, 0
-
-pcall(function()
-    RegisterInitGameStatePostHook(function(gs)
-        pcall(function() gameState = gs:get() end)
-        pc = nil
+-- A notificação de LoadMap chega antes de a engine destruir os objetos do mapa antigo.
+-- Os callbacks só limpam o estado Lua. O mundo e o controle são lidos do viewport atual.
+if RegisterLoadMapPreHook and RegisterLoadMapPostHook then
+    RegisterLoadMapPreHook(function()
+        mapLoading = true
+        suspendWorld()
     end)
-end)
+    RegisterLoadMapPostHook(function() mapLoading = false end)
+end
+RegisterInitGameStatePostHook(suspendWorld)
+
+-- O Engine vive durante todo o processo. O viewport, o mundo e o controle podem trocar
+-- no carregamento; os objetos desses três não são guardados entre as chamadas.
+local GameplayStatics = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+local engine, nextEngineSearch = nil, 0
+local function getViewport()
+    if mapLoading then return nil end
+    if not engine and os.time() >= nextEngineSearch then
+        nextEngineSearch = os.time() + 60
+        local found = FindFirstOf("Engine")
+        if found and found:IsValid() then engine = found end
+    end
+    local viewport = engine and engine.GameViewport
+    if viewport and viewport:IsValid() then return viewport end
+end
 
 local function getPc()
-    if pc and pc:IsValid() then return pc end
-    pc = nil
-    if gameState and gameState:IsValid() then
-        local ok, p = pcall(function() return GameplayStatics:GetPlayerController(gameState, 0) end)
-        if ok and p and p:IsValid() then pc = p; return pc end
-        return nil
-    end
-    if os.time() < nextPcSearch then return nil end
-    nextPcSearch = os.time() + 60
-    local p = FindFirstOf("PlayerController")
-    if p and p:IsValid() then pc = p end
-    return pc
+    local viewport = getViewport()
+    if not viewport then return nil end
+    local p = GameplayStatics:GetPlayerController(viewport, 0)
+    if p and p:IsValid() then return p end
+end
+
+local function isCurrentWorldReady()
+    if not worldReady or mapLoading then return false end
+    local viewport = getViewport()
+    local w = viewport and viewport.World
+    return w and w:IsValid() and w:GetAddress() == worldAddress
 end
 
 -- Estado compartilhado com a bússola e os pins -------------------------------------
 -- Nomes e cores por categoria ficam em labels.lua.
 
-local shared = {
+shared = {
     enabled = true,
     maxShown = 4,
     log = log,
@@ -108,6 +130,7 @@ local shared = {
     isDone = function(m) return tracker.isDone(m) end,
     isBlocked = function(m) return tracker.isOff(m) end,
     currentMarkers = function() return current.worldAlias and byWorld[current.worldAlias] or nil end,
+    worldReady = isCurrentWorldReady,
     worldPath = function() return current.worldPath end,
     getPc = getPc,
     ktl = StaticFindObject("/Script/Engine.Default__KismetTextLibrary"),
@@ -170,7 +193,6 @@ end
 -- mais uma tentativa, sempre com a mesma espera de 3 s com o jogo livre.
 local SCAN_AFTER = 9
 local IDLE_BEFORE_READ = 3
-local lastWorldName = nil
 local worldEnteredAt = 0
 local armed, fullSinceLobby, idleSince = false, false, nil
 local ctxBusy, ctxSince = false, 0
@@ -190,16 +212,19 @@ local function readSaves()
 end
 
 LoopAsync(1000, function()
-    if checking then return false end
+    if checking or mapLoading then return false end
     checking = true
     ExecuteInGameThread(function()
+        worldReady = false
         pcall(function()
-            local p = getPc()
-            if not p then return end
-            local w = p:GetWorld()
-            local name = w and w:IsValid() and w:GetFullName() or nil
-            if name ~= lastWorldName then
-                lastWorldName = name
+            local viewport = getViewport()
+            local w = viewport and viewport.World
+            if not (w and w:IsValid()) then suspendWorld(); return end
+            local address = w:GetAddress()
+            if address ~= worldAddress then
+                suspendWorld()
+                local name = w:GetFullName()
+                worldAddress = address
                 current.worldPath, current.worldAlias = worldAliasFromName(name)
                 local n = current.worldAlias and byWorld[current.worldAlias] and #byWorld[current.worldAlias] or 0
                 log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
@@ -210,12 +235,9 @@ LoopAsync(1000, function()
                 armed = not fullSinceLobby
             end
             if not (current.worldAlias and byWorld[current.worldAlias]) then return end
-            local pawn = p.Pawn
+            local p = getPc()
+            local pawn = p and p.Pawn
             if not (pawn and pawn:IsValid()) then idleSince = nil; return end
-            if os.time() - worldEnteredAt >= 3 then
-                ui.attach(p)
-                if okM then pcall(mappins.attach, p) end
-            end
             -- Só olha os ponteiros de contexto (barato); nunca lê o save enquanto estão ativos.
             local busy = #tracker.contextSaves() > 0
             if busy ~= ctxBusy then
@@ -232,6 +254,11 @@ LoopAsync(1000, function()
                     end
                 end
             end
+            worldReady = not busy and os.time() - worldEnteredAt >= LIVE_START_AFTER
+            if worldReady then
+                ui.attach(p)
+                if okM then pcall(mappins.attach, p) end
+            end
             if not armed or saveWatch.ok() then return end
             if os.time() - worldEnteredAt < SCAN_AFTER then return end
             if busy then idleSince = nil; return end
@@ -239,7 +266,14 @@ LoopAsync(1000, function()
             if os.time() - idleSince < IDLE_BEFORE_READ then return end
             armed = false
             -- Ler o save também no tick seguro, quando houver um.
-            if ui.hasTick() then shared.pendingJob = readSaves else readSaves() end
+            if ui.hasTick() then
+                local scheduledWorld = worldAddress
+                shared.pendingJob = function()
+                    if worldAddress == scheduledWorld and isCurrentWorldReady() then readSaves() end
+                end
+            else
+                readSaves()
+            end
         end)
         checking = false
     end)
@@ -253,10 +287,16 @@ log("ao vivo: %s", okL and "ok" or "classe SBZoneEnvActor não encontrada")
 if okL then
     local liveBusy, liveErr = false, 0
     LoopAsync(100, function()
-        if liveBusy then return false end
+        if liveBusy or not worldReady then return false end
         liveBusy = true
+        local scheduledWorld = worldAddress
         ExecuteInGameThread(function()
-            local ok, err = pcall(function() live.tick(getPc(), current.worldAlias and byWorld[current.worldAlias] and current.worldAlias or nil) end)
+            local ok, err = pcall(function()
+                -- A troca pode ter começado depois que a chamada entrou na fila.
+                if worldAddress ~= scheduledWorld or not isCurrentWorldReady() then return end
+                local p = getPc()
+                if p and #tracker.contextSaves(p) == 0 then live.tick(p, current.worldAlias) end
+            end)
             if not ok then
                 liveErr = liveErr + 1
                 if liveErr <= 5 then log("ao vivo: erro: %s", tostring(err)) end

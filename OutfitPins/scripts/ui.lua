@@ -103,6 +103,13 @@ local function build(p)
     local vs, sc = wll:GetViewportSize(p), wll:GetViewportScale(p)
     K = (sc and sc > 0 and vs and vs.Y > 0) and (vs.Y / sc) / 1080 or 1
     local canvas = hudw.WidgetTree.RootWidget
+    -- O mesmo HUD pode sobreviver à troca de mapa. Retira apenas um painel nosso antigo.
+    for i = canvas:GetChildrenCount() - 1, 0, -1 do
+        local child = canvas:GetChildAt(i)
+        if child and child:IsValid() and child:GetFName():ToString():match("^OutfitPins_Root_") then
+            canvas:RemoveChildAt(i)
+        end
+    end
     local root = new("/Script/UMG.CanvasPanel", "Root")
     root:SetVisibility(3)
     local rs = canvas:AddChildToCanvas(root)
@@ -181,10 +188,11 @@ local function fmtDist(cm)
 end
 
 local function hideAll()
-    if W then show(W.root, false) end
+    if W and W.root.w:IsValid() then show(W.root, false) end
 end
 
 local function update()
+    if state.worldReady and not state.worldReady() then return end
     local list = state.enabled and state.currentMarkers() or nil
     if not list or #list == 0 then return hideAll() end
     local p = getPc()
@@ -331,6 +339,12 @@ function M.attach(p)
             p.Pawn:GetClass():GetFullName())
     end
     return false
+end
+
+function M.resetWorld()
+    hudw, hudClass, W, pc, hookFn, hookPath = nil, nil, nil, nil, nil, nil
+    nextFind, nextPc = 0, 0
+    _G.OUTFITPINS_UI_ROOT = nil
 end
 
 function M.hasTick() return hookFn ~= nil and hookFn:IsValid() end

@@ -18,10 +18,12 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
 
 - Loads `collect_db.lua`. If that fails, it loads `outfit_db.lua` so the mod keeps working, and
   logs it. The `carregado:` line names the database used. Markers are grouped by `world`.
-- Detects the current world on a 1 s `LoopAsync` + `ExecuteInGameThread` loop:
-  `PlayerController:GetWorld():GetFullName()` → path → `db.worlds[path]` alias.
-- **PlayerController:** cached. It comes from `RegisterInitGameStatePostHook` +
-  `GameplayStatics:GetPlayerController(gs, 0)`. `FindFirstOf` is a fallback at most every 60 s.
+- Detects the current world on a 1 s `LoopAsync` + `ExecuteInGameThread` loop from
+  the engine viewport. The world's address distinguishes new instances of the same map.
+  Its full name maps to a `db.worlds[path]` alias.
+- **PlayerController:** gets a fresh reference with
+  `GameplayStatics:GetPlayerController(viewport, 0)`. The engine instance is process-wide;
+  the viewport, world and controller references are read as needed.
 - **Save file** (main source of collected state, since 2026-12-06): `savefile.watcher` driven by
   a `LoopAsync(500)`. One step per call: a probe every 5 s, or the next step of a parse in
   progress. Results go to `tracker.applySave` and the log line `save no disco: +N novos [...]`.
@@ -40,8 +42,13 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
     `save: jogo livre (N s no mapa, ocupado por M s)`.
 - **Live detection** (since 2026-12-06): a `LoopAsync(100)` + `ExecuteInGameThread` calls
   `live.tick(pc, worldAlias)`. This also runs while the game is paused (reading a document).
-- Starting 3 s after entering a world, every second: `ui.attach(p)` and `mappins.attach(p)`. These
-  register the tick hooks once.
+- Starting 8 s after entering a world, with a pawn and inactive load/save contexts, the
+  world observer enables live reads and calls `ui.attach(p)` and `mappins.attach(p)`.
+  LoadMap pre suspends engine-facing work and clears actor and widget references. Queued
+  live reads recheck the world address and load/save contexts before using the actor
+  index. The current guard expects the post callback to resume the observer. In the
+  Terras Áridas Continue test the guard stayed latched, so resume is still unresolved
+  (HANDOFF, "World transition incident").
 - Keys:
   - **F6** toggles `shared.enabled`, which hides the compass and the map pins.
   - **F7** appends the player position, zone and world to `out/positions.txt`.
@@ -161,7 +168,8 @@ document stayed on the compass and the map until the next save).
 - An actor that becomes invalid within `GONE_RADIUS` (10 m) → `liveChange(alias, last, "Sumiu")`
   (a picked can disappears from the world). Farther away it just streamed out: the entry keeps
   its last state for when the actor comes back.
-- Starts `START_AFTER` (8) s after entering a world, because the game is still restoring states.
+- Starts after the world observer in `main.lua` confirms an idle world. Remote parameters
+  from actor enumeration are unwrapped in that call. The index retains the actor references.
 - For loose regular cans, index the loaded `BP_Item_Can_C` actors via `SBItem` once per second
   in worlds with regular cans. The actor's `Arguemnts` FName array gives the three-digit
   suffix of its `Can_*` alias. Within 5 m, an item that is hidden during its interaction

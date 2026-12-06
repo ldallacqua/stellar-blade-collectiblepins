@@ -58,8 +58,12 @@ measuring.
   after the map's Blueprint `IconHover` hook fired (that one was fine). No dump was written.
 - Hooks on **Blueprint** functions (script hooks) of the map worked: `WB_GameMenu_Map_C:IconHover`,
   `IconUnHover`, `IconHoveredEvent`, `IconUnhoveredEvent`, `PlayMoveSound`.
-- `RegisterInitGameStatePostHook(gs)` gives the GameState on each map load. Then
-  `GameplayStatics:GetPlayerController(gs, 0)` is a cheap way to get the PlayerController.
+- During world travel, a cached object's `IsValid()` call can itself fault inside UE4SS
+  if the object has already been released. The LoadMap pre hook clears Lua references
+  before travel. Its companion post callback did not release the guard when continuing
+  into Terras Áridas. See HANDOFF for the diagnostic. Keep the hook parameters unread
+  while investigating. Any resume path needs to establish that a new world has settled
+  before touching world-owned objects or widgets.
 
 ## 3. Object identity: never use `==`
 

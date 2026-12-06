@@ -14,7 +14,6 @@ local M = {}
 local REINDEX_EVERY = 5         -- s: atores entram e saem com o streaming do mundo
 local INDEX_PER_TICK = 30
 local WATCH_RADIUS = 40 * 100   -- 40 m, em unidades do jogo
-local START_AFTER = 8           -- s depois de entrar no mundo (o jogo ainda restaura estados)
 local GONE_RADIUS = 10 * 100    -- objeto que some com você a até 10 m: você pegou (latas somem)
 
 local CAN_SCAN_EVERY = 1
@@ -26,7 +25,7 @@ local log = function() end
 local index = {}                -- alias -> { actor, last, ms, x, y, z }
 local pending, pendingAt = nil, 1
 local lastIndex = -math.huge
-local world, enteredAt = nil, 0
+local world
 local stats = { changes = 0, indexed = 0 }
 
 local canWorlds, canActors, nextCanScan = {}, {}, -math.huge
@@ -51,10 +50,8 @@ end
 local function indexSome()
     local last = math.min(#pending, pendingAt + INDEX_PER_TICK - 1)
     for i = pendingAt, last do
-        local v = pending[i]
-        local okU, a = pcall(function() return v:get() end)
-        if not okU then a = v end
-        if a and a:IsValid() then
+        local a = pending[i]
+        if a:IsValid() then
             local alias = str(a.EnvSpawnAlias)
             local ms = alias and tracker.markersFor(alias)
             if ms then
@@ -136,16 +133,20 @@ local function checkLooseCans(p, playerPos, now)
     end
 end
 
--- worldAlias: mundo atual (nil fora de um mundo com marcadores); p: PlayerController.
+function M.reset()
+    world = nil
+    index, pending, lastIndex = {}, nil, -math.huge
+    canActors, nextCanScan = {}, -math.huge
+end
+
+-- main.lua só chama depois que o mapa carrega e o contexto fica livre.
 function M.tick(p, worldAlias)
     local now = os.clock()
     if worldAlias ~= world then
-        world, enteredAt = worldAlias, now
-        index, pending, lastIndex = {}, nil, -math.huge
-        canActors, nextCanScan = {}, -math.huge
-        return
+        M.reset()
+        world = worldAlias
     end
-    if not worldAlias or now - enteredAt < START_AFTER then return end
+    if not worldAlias then return end
     local pawn = p and p.Pawn
     if not (pawn and pawn:IsValid()) then return end
 
@@ -153,9 +154,16 @@ function M.tick(p, worldAlias)
         indexSome()
     elseif now - lastIndex >= REINDEX_EVERY then
         lastIndex = now
-        local acts = {}
-        GS:GetAllActorsOfClass(p, cls, acts)
-        pending, pendingAt = acts, 1
+        local actors = {}
+        GS:GetAllActorsOfClass(p, cls, actors)
+        pending, pendingAt = {}, 1
+        -- O parâmetro remoto pertence à chamada de GetAllActorsOfClass. Guardamos só
+        -- os atores para que o próximo tick não leia o parâmetro de uma chamada anterior.
+        for _, v in ipairs(actors) do
+            local ok, actor = pcall(function() return v:get() end)
+            if not ok then actor = v end
+            if actor then pending[#pending + 1] = actor end
+        end
     end
 
     local l = pawn:K2_GetActorLocation()

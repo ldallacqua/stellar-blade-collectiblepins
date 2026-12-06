@@ -349,7 +349,7 @@ end
 
 local recentBuilds, broken = {}, false
 local function update(map)
-    if broken then return end
+    if broken or not (map and map:IsValid()) then return end
     -- Cada leitura de um objeto do jogo vira um objeto Lua novo, então "==" entre eles dá
     -- sempre falso: compare pelo endereço.
     if not (c and c.addr == map:GetAddress() and c.ov:IsValid()) then
@@ -408,7 +408,9 @@ local function update(map)
 end
 
 local function onTick(ctx)
-    local ok, err = pcall(function() update(unwrap(ctx)) end)
+    local ok, err = pcall(function()
+        if not state.worldReady or state.worldReady() then update(unwrap(ctx)) end
+    end)
     if not ok then
         errCount = errCount + 1
         if errCount <= 5 then log("pins do mapa: erro: %s", tostring(err)) end
@@ -436,6 +438,10 @@ function M.attach(p)
     RegisterHook(MAP_TICK, function(ctx) local f = _G.OUTFITPINS_MAP_TICK; if f then f(ctx) end end)
     _G.OUTFITPINS_MAP_HOOKED = true
     log("pins do mapa: ligados")
+end
+
+function M.resetWorld()
+    c, lastFull, vols = nil, 0, {}
 end
 
 function M.install(sharedState)

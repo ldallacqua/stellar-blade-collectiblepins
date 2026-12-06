@@ -1,10 +1,27 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (live pickup fixes deployed, in-game verification in progress).
+Last updated: 2026-12-06. Active branch: `feat/all-collectibles`. The transition guard
+is deployed for diagnosis and still needs a resume signal that Stellar Blade reliably emits.
 
-Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
+## Read this first when resuming
 
-## Current test: Xion pickup trace
+1. **Fix the world-transition resume before adding features.** Two Xion → Terras Áridas
+   (Wasteland) trips crashed with earlier OutfitPins builds. With OutfitPins disabled,
+   the same trip succeeded and we saved a reusable Terras Áridas checkpoint. With the
+   current guard enabled, **Continue from that checkpoint reached Terras Áridas and the
+   process stayed responsive, but the compass never returned**. The guard was still latched
+   after loading. See "World transition incident" for the exact evidence and next test.
+2. **Finish validating live pickups.** Documents, loose Fada, gear box `048`, supply box
+   `046`, and a vending-machine can passed in Xion before the transition work. Recheck the
+   HUD and the map after the lifecycle fix. The locked Cyrus chest `132` correctly kept its
+   marker while the passcode panel was open. Its successful opening is still untested.
+3. **Resume weapon cores from bosses/elites and modules from Tumblers.** The source-table
+   exports and candidate spawns are available. Capture defeat, dropped reward and pickup
+   separately in Terras Áridas before enabling these pins.
+4. **Leave the hover sound for last.** Map hover labels already passed at all three zoom levels.
+   Use the notes in `docs/MAP-WIDGET.md`. Native sound hooks crashed the game and are forbidden.
+
+## Xion tests and results
 
 The first pickup test is instrumented via `devcmds/trace_pickups.lua`. The running test save
 already had Fada (`Xion_10_EnvS_103`), gear box `Xion_10_EnvS_048`, and puzzle chest
@@ -73,6 +90,46 @@ boxes. These are baseline observations.
   could not be located after the test restart. The corresponding collected cache
   still existed and the user was informed.
 
+## World transition incident
+
+| Test | Setup | Result |
+| --- | --- | --- |
+| Xion → Terras Áridas | OutfitPins enabled with the original mod configuration | Crash. Local UE4SS symbols point to remote object property access (`UObjectBase::IsA`). |
+| Xion → Terras Áridas | First OutfitPins guard. ConsoleEnablerMod and CheatManagerEnablerMod disabled | Crash. Local symbols point to `UObject::IsUnreachable` during a Lua `IsValid()` check. |
+| Xion → Terras Áridas | OutfitPins and both auxiliary mods disabled | Entered Terras Áridas. Saved and verified the reusable checkpoint. |
+| Continue → Terras Áridas | Current LoadMap guard. OutfitPins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
+
+Both crash stacks ran inside a Lua callback dispatched from ProcessEvent. The exact Lua call
+is unconfirmed. The current guard suspends world-dependent mod work at LoadMap pre, clears
+cached actor and widget references, and checks the world address again before queued work.
+After the last run, a read-only dev command inspected `shared.worldReady` with
+`debug.getupvalue`. It found `mapLoading=true`, `worldReady=false`,
+`worldAddress=nil`, both current world fields nil, and `shared.enabled=true`. The pre
+callback latched the guard, and the configured post callback did not clear it on this path.
+The latch blocks the world observer, compass, map pin updates and live actor reads.
+The save watcher can still read the disk.
+
+Next session:
+
+1. Start in `OutfitPins/scripts/main.lua`. Verify the order and delivery of LoadMap pre,
+   LoadMap post and InitGameState using bounded logs and scalar Lua state. Read no remote hook
+   parameters. Use positive evidence of a new, stable world before accessing actor references
+   or widgets again. A timeout alone can expire while the world is still loading.
+2. Before a restart, tell the player, get approval and verify the active save is idle. Start
+   with the current Terras Áridas checkpoint. Choose Continue and verify the log identifies
+   the new world, the HUD Tick attaches, the compass appears and the map draws the pins.
+3. Reproduce the original Xion → Terras Áridas route on the test base. Also check the return
+   to Xion if available. Keep the auxiliary mod config fixed during the comparison. Verify
+   the game stays responsive and the compass, map pins and live tracking recover after travel.
+   Confirm a pickup and the three hover zoom levels once the mod resumes normally.
+
+The active test save was left in Terras Áridas. Both repeatable test saves are held under
+`Mods/OutfitPins/out/test-base/` outside UE4SS's rotating `SaveBackup` folder.
+`StellarBladeSave00_0048.sav` is the Xion baseline. `StellarBladeSave00_TerrasAridas.sav`
+is the successful Terras Áridas checkpoint. Use the restore procedure in
+`docs/DEV-WORKFLOW.md`. The original mod configuration and crash evidence remain local.
+The current session has OutfitPins enabled and both auxiliary mods disabled.
+
 ## Enemy reward investigation
 
 `devcmds/dump_reward_sources.lua` reads selected columns of the loaded EventSpawnTable,
@@ -91,103 +148,17 @@ stay outside git. This yielded 3,608 event spawn rows, 644 character rows and 20
 - All sampled Xion characters reported zero for BroadcastSpawnInfo.EventSpawnId in the
   running game. The field is useful for investigating other spawns, but do not assume
   that it supplies a usable runtime ID in single player.
-- For the next test, copy the stable save when the user reports arriving in Terras Áridas
-  (`WasteLandA`) and put it beside the Xion reference, under `Mods/OutfitPins/out/test-base/`.
+- After the transition fix is verified, use the Terras Áridas checkpoint for the next test.
   Preserve both references. Capture an intact encounter, then the drop on the ground,
   then the pickup. WLA_10_E_CharS_137 and WLA_10_E_CharS_138 provide module examples.
   This is still under investigation and the mod has no new enemy reward pins deployed.
 
-## 0. TL;DR
+## Earlier implementation notes
 
-- **Working and deployed (on `feat/all-collectibles`):** all collectibles.
-  - Compass bar at the top of the HUD (`ui.lua`) and pins on the in-game world map
-    (`mappins.lua`), coloured per category.
-  - Collected state from the save file on disk (`savefile.lua`) plus live reads of nearby
-    objects' state (`live.lua`, since 2026-12-06; the old live hooks never fired).
-  - Data from `collect_db.lua` (696 markers in 13 worlds).
-  - Session 1 (outfits only): the user loved the map pins ("Exatamente isso que eu queria").
-- **Next, decided by the user on 2026-12-06** (verbatim: "use os icones do proprio game
-  primeiro, e depois vamos ver os chefes"):
-  1. ✅ **Icons from the game itself instead of drawn diamonds** (`icons.lua`, ARCHITECTURE,
-     ENGINE notes §8). On the map: hot-loaded and checked with screenshots (icons, legend
-     position). Compass: checked after a restart (log `ícones do jogo: ligados`, screenshot). Our
-     own PNGs only if the game's icons ever fail.
-  2. **User feedback on the icons, 2026-12-06** (verbatim, abridged): "tamanhos meio
-     inconsistentes ... a caixa de itens ficou bem pequenininha", "não gostei dessa borda preta
-     ... deixa só o ícone", "só mostrar o texto do coletável se eu passar o cursor em cima",
-     "peguei o foguete para colônia e não sumiu nem do mapa nem da bússola".
-     - ✅ No backing; every icon scaled to the same visible size (`icons.lua` FIT/scale). New
-       textures without the baked black square for can, exospine, gear and cores. Compass checked
-       with a screenshot after a restart.
-     - ✅ (deployed, **map not checked in game yet**) Map names only on hover, from
-       `PointerPosition` (MAP-WIDGET, "The map pointer and hover").
-     - ✅ (deployed, **not checked with a pickup yet**) Live detection: `live.lua` reads
-       `StateTagName` of nearby marker objects 10×/s. Cause of the bug: the RPC hooks never
-       fire, so a pickup showed up only at the next save (HISTORY 19).
-     - The investigation crashed the game once (native hooks on engine sound functions,
-       HISTORY 20). Never again: ENGINE notes §2.
-  - **Testing setup (2026-12-06, user request):** the save was restored to the test base (the
-    backup of the 00:48 save), so the failed pickups can be repeated on the same items. Repeat
-    this whenever needed: DEV-WORKFLOW, "Repeat tests with the same items". The user's real
-    progress before the restore is in `SaveBackup\*_antes-de-restaurar.*`. Restore it at the end,
-    after asking the user.
-  3. **Next steps, in this order** (user, 2026-12-06: "deixa esse do som pra depois ... depois do
-     resto que é mais importante"):
-     1. Check in game. User test results, 2026-12-06 (second round):
-        - A document disappeared at once ✅ (`Xion_10_EnvS_210 Off -> On (1 m)`).
-        - A gear box ("baú", `Xion_10_EnvS_048`) and a can did **not**: no state change was
-          logged; both showed up only at the next save. Likely causes, fixed and hot-loaded but
-          **not yet re-tested**: the can's actor is destroyed on pickup (now "Sumiu" within 10 m
-          counts as picked); the box's actor was (re)indexed already `Open`, so the baseline
-          was wrong (now the save's state is the baseline, and the reindex runs every 5 s).
-          If boxes still fail, log every `StateTagName` change of nearby boxes (any distance)
-          to see what a box goes through when opened.
-        - The first map hover fix still worked only at zoom 1. The corrected local-coordinate
-          comparison is now deployed and verified at all three zoom levels (MAP-WIDGET).
-        - Third round (after the hot-loaded fixes), user report and what the log/tracker showed:
-          - "a lata que eu peguei ainda tá mostrando, a fada": the can is `Xion_10_EnvS_103`
-            (`Can_003`). Right after, the tracker had `Can_003` owned and `isDone = true`, so
-            it should be hidden now (the save probably confirmed it after the user looked).
-            No `Sumiu` line was logged: the can's actor did not vanish within 10 m, or it had
-            not been indexed. **Open:** find what a can's actor does on pickup (log every
-            `StateTagName` change and `IsValid` of the nearest can each tick, any distance).
-          - "peguei um documento novo. Sumiu na hora" ✅ (documents work).
-          - "o baú que eu peguei antes dos seus fix ainda mostra": not investigated (the earlier
-            "baú" was the gear box `Xion_10_EnvS_048`, which is done; this may be another one).
-          - "peguei uma caixa de suprimentos. Não sumiu na hora": the only live change logged was
-            the puzzle chest `Xion_10_EnvS_132` (cat chest, `states = {Open}`):
-            `Close -> On -> Close -> WaitPuzzle` at 1 m. None of these is "Open", so nothing was
-            marked. Either the user opened a box whose actor was not indexed, or boxes do not
-            pass through `Open` while the player is near. **Open:** log all live changes of
-            boxes/chests (no radius, no done filter) while the user opens one, and check
-            `envactors.txt` (`devcmds/probe_envactors.lua`) before and after.
-          - The saves logged right after showed `+0 novos` (item=68, abertos=56): the save had
-            not caught the box yet either.
-     2. **Bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and probably
-        Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
-        `Map/Pin/Icon_Pin_Monster` (loaded).
-     3. **Later: the game's hover sound on our map pins.** Candidate: call `map:IconHover()` /
-        `map:IconUnHover()` from the map Tick (MAP-WIDGET). Do not hook engine sound functions.
-- **In progress:** extending everything to *all* collectibles.
-  - The data side is done. `node tools/build-collect-db.js` generates
-    `OutfitPins/scripts/collect_db.lua` with 696 markers across 13 worlds. Each marker has a
-    category, a position, a rule for when it counts as collected, and its Portuguese name.
-- **Done in session 2:**
-  1. ✅ Localized names. All 379 keys were read in game (`devcmds/names_collect.lua`), and the
-     builder now prints `name keys still needed: 0`.
-  2. ✅ `tracker.lua` generalized: records, states, disabled objects, reward switches, loose
-     pickups (step 2 below).
-  3. ✅ `main.lua` loads `collect_db.lua`, with `outfit_db.lua` as a fallback. The new module
-     `labels.lua` holds the names and colours per category (step 3 below).
-  4. ✅ Category colours in the compass and on the map. On the map, labels show only when zoomed,
-     boxes and chests are small and unlabeled, and a legend lists the counts. The
-     `mappins.lua:51` nullptr error is guarded (step 4 below).
-- **In progress:**
-  5. Test in game (steps 5, 5a, 5b below). Steps 1–4 are deployed and work. The in-memory save
-     read never found the full save, so `savefile.lua` now reads the save file on disk (5a,
-     deployed and verified). The Christmas drones and the Santa Dress box were fixed in 5b.
+The numbered sections below preserve completed work and the original implementation plan.
+Use the current status and next steps above for the active task.
 
-## 1. The user's latest request (verbatim, PT-BR)
+## 1. Original request for all collectibles (PT-BR)
 
 > infelizmente so mostrar onde ta as roupas não é suficiente pq tem varios items ou caixas que
 > desbloqueiam de outros lugares. Quero que vc adicione novos marcadores para essas outras coisas.
@@ -203,27 +174,19 @@ They attached a map legend (from a web map) with these categories:
 **Include** everything except what the game's own map already shows: camps, waypoints, NPC shops,
 and probably fishing spots, which are unclear but treated as excluded.
 
-## 2. State of the user's machine right now
+## 2. Local development setup
 
-- The repo is cloned at `C:\dev\stellar-blade-outfitpins`. Session 1 worked in a temporary app
-  folder; do not look for it.
-- The game is running in Xion with the step 1–4 code (deployed 2026-12-06 02:46 UTC). The
-  save-file code (step 5a) is not deployed yet.
-- Session 2 left these files in the mod's `out/` folder:
-  - `name_keys.tsv` and `names_collect.tsv`. `sync-raw.ps1` copies the second one into
-    `data/raw/`.
-  - `out/test/`: copies of the modules, `test_state.txt` and `copy.sav` (both are the user's
-    progress) for `devcmds/test_tracker.lua` and `test_savefile.lua`. Delete `out/test/`
-    when it is no longer needed.
-- **Dev mode is ON.** `Mods/OutfitPins/out/dev.txt` exists. Leave it on while developing. Turn it
-  off at the end by deleting `dev.txt` and tell the user.
-- Deployed `scripts/`: the step 1–4 versions. Not deployed yet: `savefile.lua` and the
-  `tracker.lua` / `main.lua` changes of step 5a.
-- The mod's `out/` folder in the game directory also holds every raw dump. Copy them into
-  `data/raw/` with `tools/sync-raw.ps1` before running the builders. This includes the new
-  `tbl_AlbumTable.tsv`, `tbl_AchievementTable.tsv` and the matching `rows_*.txt`.
+- Repo: `C:\dev\stellar-blade-outfitpins`.
+- Use `docs/DEV-WORKFLOW.md` for deploy, screenshots, the dev channel and safe save
+  restores. Dev mode was active in the session used to inspect the stuck guard.
+- The mod folder holds local exports of the game tables. Use `tools/sync-raw.ps1`
+  to sync them into ignored `data/raw/` when the builder needs them.
+- If resuming on the same machine and chat, local scratch files include
+  `work/encounter-sources.json` and `work/trace_rewards.lua`. The latter is an
+  untested probe, pending a review and a stable world lifecycle. The tracked
+  `devcmds/dump_reward_sources.lua` can regenerate the source tables.
 
-## 3. Exact next steps (do them in this order)
+## 3. Original implementation plan and results
 
 ### Step 1: extract the localized names ✅ DONE (2026-12-06)
 

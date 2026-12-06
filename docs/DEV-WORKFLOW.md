@@ -35,17 +35,20 @@ vezes os mesmos itens, fala isso pra próxima IA também". To test pickups again
    `Xion_10_EnvS_210`, puzzle chest `Xion_10_EnvS_132` and the supply box. The mod reads it
    as `item=66 reg=31 abertos=55 desativados=89`. Keep reference copies of important saves
    outside `ue4ss\SaveBackup\`: files in that folder can disappear across launches.
-   Confirm the reference copy before shutting down the game. The user intends to start
-   a new playthrough after these tests.
-2. Close the game. The user allows it, but first check that the save is not being written (its
-   date is not in the last few seconds).
+   `MOD\out\test-base\StellarBladeSave00_TerrasAridas.sav` is the separate checkpoint for
+   the Terras Áridas transition and enemy-reward tests. Confirm the required reference copy
+   before shutting down the game. The user intends to start a new playthrough after the tests.
+2. Tell the player and get approval before closing the game. Verify the save timestamp has
+   settled and that the game is no longer writing the save before closing it.
 3. Copy the backup over `%LOCALAPPDATA%\SB\Saved\SaveGames\<id>\StellarBladeSave00.sav` and set
    its date to now, so Steam Cloud treats the local file as the newest. Never print or commit the
    `<id>` folder name.
 4. Delete `Mods\OutfitPins\out\collected.txt`. The mod only ever *adds* collected facts, so
    without this the restored items would stay hidden. It is rebuilt from the save file on the
    first parse (log `save no disco: +N novos [...]`).
-5. Start the game. Check that the first parse shows the backup's counts.
+5. Start the game. Check that the first parse matches the chosen checkpoint. Confirm the
+   active world after Continue. For the current transition regression, use the checks in
+   HANDOFF under "World transition incident".
 
 ## The in-game dev channel
 

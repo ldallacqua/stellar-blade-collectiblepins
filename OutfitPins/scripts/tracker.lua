@@ -247,8 +247,8 @@ M.isOff = M.isBlocked -- nome antigo
 -- O PlayerController aponta para o save enquanto carrega (CurrentLoadContext) ou grava
 -- (CurrentSaveContext) e zera o ponteiro ao terminar. Só olhar o ponteiro é barato e seguro;
 -- ler o conteúdo enquanto o jogo mexe nele derruba o jogo.
-function M.contextSaves()
-    local p = getPc()
+function M.contextSaves(p)
+    p = p or getPc()
     if not p then return {} end
     local list = {}
     for _, field in ipairs({ "CurrentSaveContext", "CurrentLoadContext" }) do
