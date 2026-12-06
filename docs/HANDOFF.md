@@ -22,10 +22,21 @@ boxes. These are baseline observations.
   the puzzle chest, and open a regular supply box. For each one, note when the reward is
   granted and when the compass pin disappears. Compare the trace with the save-watcher
   log and capture another `probe_envactors.lua` snapshot after the box/chest actions.
-- Still pending: capture the interactions and use those results to fix `live.lua`. Verify
-  that the pins disappear on pickup and that an unopened puzzle chest keeps its pin.
-  Then check map hover at zoom 1.5 and 2.5, followed by bosses/elites and Tumblers, and
-  lastly the map hover sound. Ask the user before restoring real progress.
+- Recorded: the gear box `048` and the regular supply box `046` both stayed valid
+  and went from `Close` to `Open` during the interaction. The live detector missed both
+  because it gated the read on the database marker position (the gear marker was about
+  320 m from its actor). `live.lua` now caches the actor's actual world position at reindex.
+  Hot-loaded in the running game and verified: the still-unsaved `046` was picked up
+  by the detector on the first nearby scan. A fresh opening with the fix is still pending.
+- Opening and leaving the passcode panel on `096` went through `WaitPuzzle`, `On`, `Close`,
+  then `WaitPuzzle`. The player still saw its marker while the panel was open. The
+  requested `132` remains pending. Neither of these interactions is a confirmed opening.
+- Fada's marker actor stayed valid and `Off` throughout the pickup. The save subsequently
+  confirmed the can. A normal loose can has a separate `BP_Item_Can_C` pickup actor
+  (observed for Dionísio C); its known FName array `Arguemnts` supplies the three digits
+  of the item alias. Tracing that actor's actual pickup is next.
+- Check map hover at zoom 1.5 and 2.5 after the pickup fixes. Then bosses/elites and
+  Tumblers, and lastly the map hover sound. Ask the user before restoring real progress.
 
 ## 0. TL;DR
 

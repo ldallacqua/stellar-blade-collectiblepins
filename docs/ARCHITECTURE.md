@@ -152,8 +152,8 @@ document stayed on the compass and the map until the next save).
   actors that are markers (`tracker.markersFor`). Baseline state: the last state seen, else the
   save's state (`tracker.envStateOf`; an object can stream in already opened), else the current
   `StateTagName`.
-- Every tick: for each indexed marker that is not done and is within `WATCH_RADIUS` (40 m, from
-  the marker's position), read `StateTagName`. A change → `tracker.liveChange` and a log line
+- Every tick: for each indexed marker that is not done and whose actor is within `WATCH_RADIUS`
+  (40 m, using its world position at reindex), read `StateTagName`. A change → `tracker.liveChange` and a log line
   `objeto mudou (ao vivo): <alias> <old> -> <new> (N m)`.
 - An actor that becomes invalid within `GONE_RADIUS` (10 m) → `liveChange(alias, last, "Sumiu")`
   (a picked can disappears from the world). Farther away it just streamed out: the entry keeps

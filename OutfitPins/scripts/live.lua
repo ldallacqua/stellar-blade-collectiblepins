@@ -55,8 +55,11 @@ local function indexSome()
                 -- sido carregado perto de você já aberto); senão o atual.
                 local base = old and old.last
                 if not base and tracker.envStateOf then base = tracker.envStateOf(m.id) end
+                -- O marcador pode vir de coordenadas locais de outro nível. A distância da
+                -- interação vem do ator no mundo (a caixa 048 ficava 320 m fora do alcance).
+                local pos = a:K2_GetActorLocation()
                 index[alias] = {
-                    actor = a, ms = ms, x = m.x, y = m.y, z = m.z,
+                    actor = a, ms = ms, x = pos.X, y = pos.Y, z = pos.Z,
                     last = base or str(a.StateTagName),
                 }
             end
