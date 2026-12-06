@@ -18,7 +18,7 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
   primeiro, e depois vamos ver os chefes"):
   1. ✅ **Icons from the game itself instead of drawn diamonds** (`icons.lua`, ARCHITECTURE,
      ENGINE notes §8). On the map: hot-loaded and checked with screenshots (icons, legend
-     position). **The compass with icons is deployed but needs a game restart to show.** Our
+     position). Compass: checked after a restart (log `ícones do jogo: ligados`, screenshot). Our
      own PNGs only if the game's icons ever fail.
   2. **Then bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and
      probably Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
