@@ -59,7 +59,7 @@ end
 -- Persistência ----------------------------------------------------------------
 -- Linhas de out/collected.txt:
 --   I <item>  A <conquista>  E <objeto aberto>  S <objeto> <estado>  D <objeto desativado>
---   P <objeto> x y z (posição real vinda do save)
+--   P <objeto> x y z (posição real vinda do save, válida a partir de V 2)
 
 local function persist()
     if not dirty then return end
@@ -74,15 +74,17 @@ local function persist()
     end
     table.sort(lines)
     local f = io.open(outDir .. fileName, "w")
-    if f then f:write(table.concat(lines, "\n") .. "\n"); f:close(); dirty = false end
+    if f then f:write("V 2\n", table.concat(lines, "\n"), "\n"); f:close(); dirty = false end
 end
 
 local function loadPersisted()
     local f = io.open(outDir .. fileName, "r")
     if not f then return end
+    local currentPositions = false
     for line in f:lines() do
         local k, v = line:match("^(%a) (.+)$")
-        if k == "I" then obtained[v] = true
+        if k == "V" then currentPositions = v == "2"
+        elseif k == "I" then obtained[v] = true
         elseif k == "A" then if wantAch[v] then achDone[v] = true end
         elseif k == "E" then opened[v] = true
         elseif k == "D" then if markersById[v] then disabled[v] = true end
@@ -90,9 +92,15 @@ local function loadPersisted()
             local e, s = v:match("^(%S+) (%S+)$")
             if e and markersById[e] then envState[e] = s end
         elseif k == "P" then
-            local e, x, y, z = v:match("^(%S+) (%S+) (%S+) (%S+)$")
-            local m = e and markersById[e]
-            if m and tonumber(x) then m.x, m.y, m.z, m.fromSave = tonumber(x), tonumber(y), tonumber(z), true end
+            if currentPositions then
+                local e, x, y, z = v:match("^(%S+) (%S+) (%S+) (%S+)$")
+                local m = e and markersById[e]
+                x, y, z = tonumber(x), tonumber(y), tonumber(z)
+                if m and x and y and z then m.x, m.y, m.z, m.fromSave = x, y, z, true end
+            else
+                -- O formato anterior associava a posição do save com o objeto seguinte.
+                dirty = true
+            end
         end
     end
     f:close()

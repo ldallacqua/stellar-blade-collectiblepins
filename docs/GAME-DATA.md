@@ -194,7 +194,9 @@ Items spawned at a spawn point (`SpawnPointName` → `SP` rows in the harvest):
       are parked elsewhere).
   - Also present: `DataMap_SBQuest`, `DataMap_SBActor`, `DataMap_SBEffect`,
     `DataMap_SBAcquisitionSkill`.
-- **Serialized property order:** `EnvStateSlotTag` comes **before** `EnvAlias` in each entry.
-  `tools/debug/savescan.js` handles this.
+- **Serialized property order:** `EnvStateSlotTag` and `EnvActivate` come before `EnvAlias`.
+  `StateInfoList` and `ActorLocation` come after the alias, before the following environment
+  entry. `savefile.lua` and `tools/debug/savestate.js` associate the location with the preceding
+  alias. `tools/debug/savescan.js` reads the state and reward flag.
 - Achievement name variants seen: `Ach_Album_Unlock_Item_Records_X`, `_Maintain`, `_Used`,
   `_Popup`; `Acquire_Item_<alias>`; `Records_Passcode_*` quests.

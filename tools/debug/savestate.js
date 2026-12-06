@@ -5,6 +5,7 @@
 //   S <env> <state> current object state (EnvStateSlotTag)
 //   E <env>         a reward was dropped (bDropedReward in StateInfoList)
 //   D <env>         EnvActivate == ESBObject_Disable
+//   V 2             cache version with ActorLocation associated to its own entry
 //   P <env> x y z   ActorLocation, when the state is not Off and the location is not (0,0,0)
 // Stats go to stderr. Never run it on the original save: copy it first (DEV-WORKFLOW).
 // Usage: node tools/debug/savestate.js copy.sav > state.txt
@@ -27,7 +28,19 @@ for (let i = 0; i + 4 < b.length; i++) {
 const lines = new Set();
 const stats = { ach: 0, achDone: 0, acqPending: 0, album: 0, inv: 0, env: 0, activate: {}, states: {} };
 let ach = null;                 // current achievement entry
-let env = null, pendingState = null, pendingActivate = null, pendingLoc = null;
+const envs = new Map();
+let env = null, pendingState = null, pendingActivate = null;
+function finishEnv() {
+  if (!env) return;
+  const old = envs.get(env.alias);
+  if (old?.real && !env.real) {
+    old.dropped ||= env.dropped;
+  } else {
+    env.dropped ||= old?.dropped ?? false;
+    envs.set(env.alias, env);
+  }
+  env = null;
+}
 const boolAt = (t) => b[t.end + 8];
 for (let k = 0; k < toks.length; k++) {
   const t = toks[k], n = toks[k + 1];
@@ -45,33 +58,40 @@ for (let k = 0; k < toks.length; k++) {
     const a = toks[k + 2].s;
     if (a && a !== 'None') { lines.add(`I ${a}`); stats.inv++; }
   } else if (t.s === 'EnvStateSlotTag' && n.s === 'NameProperty') {
+    finishEnv();
     pendingState = toks[k + 2].s;
   } else if (t.s === 'EnvActivate' && (n.s === 'ByteProperty' || n.s === 'EnumProperty')) {
     // ByteProperty with enum type ESBObjectState: name, type, enum name, value.
     pendingActivate = toks[k + 3] ? toks[k + 3].s : null;
-  } else if (t.s === 'ActorLocation' && n.s === 'StructProperty' && toks[k + 2] && toks[k + 2].s === 'Vector') {
-    const p = toks[k + 2].end + 16 + 1;
-    pendingLoc = [b.readFloatLE(p), b.readFloatLE(p + 4), b.readFloatLE(p + 8)];
   } else if (t.s === 'EnvAlias' && n.s === 'NameProperty') {
-    // In the file EnvStateSlotTag/EnvActivate/ActorLocation may come before EnvAlias: attach the
-    // pending values to this entry (savescan.js does the same for the state).
-    env = toks[k + 2].s; stats.env++;
-    const st = pendingState || '';
-    stats.states[st] = (stats.states[st] || 0) + 1;
-    if (st) lines.add(`S ${env} ${st}`);
-    if (pendingActivate) {
-      stats.activate[pendingActivate] = (stats.activate[pendingActivate] || 0) + 1;
-      if (pendingActivate === 'ESBObject_Disable') lines.add(`D ${env}`);
-    }
-    if (pendingLoc && st !== 'Off' && (pendingLoc[0] || pendingLoc[1] || pendingLoc[2])) {
-      lines.add(`P ${env} ${pendingLoc.map((v) => v.toFixed(0)).join(' ')}`);
-    }
-    pendingState = pendingActivate = pendingLoc = null;
+    finishEnv();
+    const state = pendingState || '';
+    env = { alias: toks[k + 2].s, state, act: pendingActivate, dropped: false, real: false };
+    stats.env++;
+    stats.states[state] = (stats.states[state] || 0) + 1;
+    if (env.act) stats.activate[env.act] = (stats.activate[env.act] || 0) + 1;
+    pendingState = pendingActivate = null;
   } else if (t.s === 'bDropedReward' && n.s === 'BoolProperty' && env) {
-    if (boolAt(n)) lines.add(`E ${env}`);
+    if (boolAt(n)) env.dropped = true;
+  } else if (t.s === 'ActorLocation' && n.s === 'StructProperty' && env) {
+    // ActorLocation follows this entry's EnvAlias and StateInfoList.
+    if (toks[k + 2]?.s === 'Vector') {
+      const p = toks[k + 2].end + 16 + 1;
+      const loc = [b.readFloatLE(p), b.readFloatLE(p + 4), b.readFloatLE(p + 8)];
+      env.real = loc.some((value) => value !== 0);
+      if (env.real && env.state !== 'Off') env.loc = loc;
+    }
+    finishEnv();
   }
 }
-process.stdout.write([...lines].sort().join('\n') + '\n');
+finishEnv();
+for (const [alias, fact] of envs) {
+  if (fact.state) lines.add(`S ${alias} ${fact.state}`);
+  if (fact.act === 'ESBObject_Disable') lines.add(`D ${alias}`);
+  if (fact.dropped) lines.add(`E ${alias}`);
+  if (fact.loc) lines.add(`P ${alias} ${fact.loc.map((v) => v.toFixed(0)).join(' ')}`);
+}
+process.stdout.write('V 2\n' + [...lines].sort().join('\n') + '\n');
 const top = (o) => Object.entries(o).sort((a, c) => c[1] - a[1]).slice(0, 12).map(([k, v]) => `${k || '(none)'}=${v}`).join(' ');
 console.error(`achievements ${stats.ach} (completed ${stats.achDone}, album ${stats.album}, Acquire_Item not completed ${stats.acqPending})`);
 console.error(`inventory items ${stats.inv}, env entries ${stats.env}`);

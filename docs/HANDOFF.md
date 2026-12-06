@@ -26,7 +26,17 @@ boxes. These are baseline observations.
   because it gated the read on the database marker position (the gear marker was about
   320 m from its actor). `live.lua` now caches the actor's actual world position at reindex.
   Hot-loaded in the running game and verified: the still-unsaved `046` was picked up
-  by the detector on the first nearby scan. A fresh opening with the fix is still pending.
+  by the detector on the first nearby scan. Repeated after restarting from the test base:
+  the detector marked `046` open at the same moment as the trace, before the save watcher
+  applied new facts. The screenshot still showed a supply box at 1 m because a different
+  marker (`045`) occupied `046`'s coordinates.
+- Fixed the save parser: `EnvStateSlotTag` and `EnvActivate` precede `EnvAlias`, and
+  `ActorLocation` follows that alias and its reward state list. The old parser shifted
+  locations by one entry. The Lua and Node parsers agree on all 296 locations from the test
+  base, and the tracker reload test preserved existing collection facts while replacing
+  legacy locations. Applied corrected locations in the running game without another
+  restart. Checked with a screenshot at the opened box: the remaining nearest label is
+  the document roughly 3 m away.
 - Opening and leaving the passcode panel on `096` went through `WaitPuzzle`, `On`, `Close`,
   then `WaitPuzzle`. The player still saw its marker while the panel was open. The
   requested `132` remains pending. Neither of these interactions is a confirmed opening.
@@ -39,8 +49,15 @@ boxes. These are baseline observations.
   the save confirms it. Nine checks with simulated actors passed in the game's Lua runtime.
   Verified after restarting with the 00:48 test base: Fada vanished from the compass immediately,
   and the mod logged Can_003 as picked live before the save watcher reported a new write.
-- Check map hover at zoom 1.5 and 2.5 after the pickup fixes. Then bosses/elites and
-  Tumblers, and lastly the map hover sound. Ask the user before restoring real progress.
+- Still to test: the actual opening of `132` (the side-quest box for Cyrus) and check
+  the equipment box with the new build. Then check map hover at zoom 1.5 and 2.5, followed
+  by bosses/elites and Tumblers, and lastly the map hover sound.
+- The user decided to start a new playthrough. The repeatable 00:48 test base is
+  now stored as `Mods/OutfitPins/out/test-base/StellarBladeSave00_0048.sav`, outside
+  the game's rolling backup folder. Two surviving copies of the base matched byte
+  for byte before setting aside this reference. The original real-progress save
+  could not be located after the test restart. The corresponding collected cache
+  still existed and the user was informed.
 
 ## 0. TL;DR
 

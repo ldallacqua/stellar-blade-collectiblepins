@@ -110,7 +110,8 @@ rules in Node for offline checks; keep the two in sync.
   fire** (spy, 2026-12-06). Do not rely on them.
 - **Persistence:** `out/collected.txt`. Line types: `I <item>`, `A <achievement>`, `E <env>`,
   `S <env> <state>`, `D <env>`, `P <env> x y z`. The file is written every 5 s if dirty, and after
-  scans. It is loaded at start. Old files (I/E/S/P only) still load.
+  scans. Older files still load their collection facts. Only `V 2` caches supply positions,
+  because older versions could associate a position with the following object.
 - `isDone(m)` is true if any of these holds:
   0. it is live-done this session;
   1. all of the marker's records are read;

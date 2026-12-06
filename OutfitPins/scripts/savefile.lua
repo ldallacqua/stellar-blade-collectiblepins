@@ -156,7 +156,20 @@ function M.parse(d, yield)
 
     local items, ach, env = {}, {}, {}
     local st = { ach = 0, achDone = 0, acqPending = 0, album = 0, inv = 0, env = 0 }
-    local curAch, curEnv, pState, pAct, pLoc = nil, nil, nil, nil, nil
+    local curAch, curEnv, curName, pState, pAct
+    local function finishEnv()
+        if not curEnv then return end
+        -- Entradas com posição real vencem cópias vazias do mesmo objeto em outra zona.
+        -- Em empate, fica a última; a recompensa pode ter saído em qualquer entrada.
+        local old = env[curName]
+        if old and old.real and not curEnv.real then
+            old.dropped = old.dropped or curEnv.dropped
+        else
+            curEnv.dropped = curEnv.dropped or (old and old.dropped) or false
+            env[curName] = curEnv
+        end
+        curEnv, curName = nil, nil
+    end
     for i = 1, #events do
         local ev = events[i]
         local key, v = ev[2], ev[3]
@@ -174,35 +187,29 @@ function M.parse(d, yield)
             curAch = nil
         elseif key == "item" then
             if v and v ~= "None" then items[v] = true; st.inv = st.inv + 1 end
-        elseif key == "state" then pState = v
+        elseif key == "state" then
+            finishEnv()
+            pState = v
         elseif key == "act" then pAct = v
-        elseif key == "loc" then pLoc = v
         elseif key == "env" then
-            -- No arquivo, estado/ativação/posição vêm ANTES do EnvAlias da entrada.
-            -- O mesmo nome pode aparecer em mais de uma zona (41 nomes no save de teste; entre os
-            -- marcadores, DED20_EnvS_046: uma entrada com posição e outra em 0,0,0). Vale a
-            -- entrada com posição real; empate: a última, como na leitura em memória.
-            -- "Soltou a recompensa" vale se qualquer uma soltou.
+            finishEnv()
             if v then
-                local real = pLoc ~= nil and (pLoc[1] ~= 0 or pLoc[2] ~= 0 or pLoc[3] ~= 0)
-                local new = { state = pState or "", act = pAct, dropped = false, real = real }
-                if real and new.state ~= "Off" then new.loc = pLoc end
-                local old = env[v]
-                if old and old.real and not real then
-                    curEnv = old
-                else
-                    if old then new.dropped = old.dropped end
-                    env[v] = new
-                    curEnv = new
-                end
+                curName = v
+                curEnv = { state = pState or "", act = pAct, dropped = false, real = false }
                 st.env = st.env + 1
             end
-            pState, pAct, pLoc = nil, nil, nil
+            pState, pAct = nil, nil
         elseif key == "drop" then
-            -- bDropedReward (StateInfoList) vem DEPOIS do EnvAlias.
             if curEnv and v then curEnv.dropped = true end
+        elseif key == "loc" and curEnv then
+            -- A posição é o primeiro ActorLocation depois de EnvAlias e StateInfoList.
+            -- A entrada seguinte começa em EnvStateSlotTag.
+            curEnv.real = v ~= nil and (v[1] ~= 0 or v[2] ~= 0 or v[3] ~= 0)
+            if curEnv.real and curEnv.state ~= "Off" then curEnv.loc = v end
+            finishEnv()
         end
     end
+    finishEnv()
     pause()
     st.ms, st.longest = busy * 1000, longest * 1000
     st.events = #events

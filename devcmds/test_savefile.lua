@@ -40,7 +40,7 @@ for e, v in pairs(facts.env) do
     if v.loc then lines[#lines + 1] = string.format("P %s %.0f %.0f %.0f", e, v.loc[1], v.loc[2], v.loc[3]) end
 end
 table.sort(lines)
-writeFile("test\\savefile_state.txt", table.concat(lines, "\n") .. "\n")
+writeFile("test\\savefile_state.txt", "V 2\n" .. table.concat(lines, "\n") .. "\n")
 for k, c in pairs(acts) do out("  EnvActivate", k, c) end
 out("linhas", #lines)
 

@@ -30,15 +30,13 @@ Get-Process SB-Win64-Shipping, SB, crs-handler -ErrorAction SilentlyContinue | S
 User request, 2026-12-06: "fecha o jogo e restaura o backup ... aí conseguimos ir testando mais
 vezes os mesmos itens, fala isso pra próxima IA também". To test pickups again on the same items:
 
-1. Backups live in `ue4ss\SaveBackup\` (game folder, not the repo), named
-   `StellarBladeSave00_<copy time>.sav`; the file's own date is when the game wrote it.
-   - `StellarBladeSave00_20261206_005803.sav` (game save of 00:48 local) is the **test base**. It
-     is from before the can "Fada" (`Xion_10_EnvS_103`), the gear box `Xion_10_EnvS_048`,
-     document `Xion_10_EnvS_210`, the puzzle chest `Xion_10_EnvS_132` and the supply box of the
-     third test round. The mod reads it as `item=66 reg=31 abertos=55 desativados=89`.
-   - `..._antes-de-restaurar.sav` + `collected_..._antes-de-restaurar.txt` hold the user's real
-     progress just before the first restore (01:15). Restore them when testing is over, **after
-     asking the user**.
+1. The reference copy of the 00:48 test base is `MOD\out\test-base\StellarBladeSave00_0048.sav`.
+   It predates Fada (`Xion_10_EnvS_103`), the gear box `Xion_10_EnvS_048`, document
+   `Xion_10_EnvS_210`, puzzle chest `Xion_10_EnvS_132` and the supply box. The mod reads it
+   as `item=66 reg=31 abertos=55 desativados=89`. Keep reference copies of important saves
+   outside `ue4ss\SaveBackup\`: files in that folder can disappear across launches.
+   Confirm the reference copy before shutting down the game. The user intends to start
+   a new playthrough after these tests.
 2. Close the game. The user allows it, but first check that the save is not being written (its
    date is not in the last few seconds).
 3. Copy the backup over `%LOCALAPPDATA%\SB\Saved\SaveGames\<id>\StellarBladeSave00.sav` and set
