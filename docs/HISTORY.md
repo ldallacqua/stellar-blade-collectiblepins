@@ -23,4 +23,7 @@ In chronological order, from the first session (2026-12-05). Read this before ch
 | 17 | `save no disco: erro ao ler (... has no instance inside lua_instances unordered map)` after each save read (caught; facts were applied) | The watcher logged and applied from inside its own coroutine; UE4SS functions such as `print` fail there | Only parsing runs in the coroutine; validating, logging and applying run in `tick()` after it ends. The dev test now logs through the real `print` |
 | 18 | The 4 Christmas drone presents in Xion showed as unavailable | `reward = true` hid every reward switch while `Off`, but these are `Off` only until you get close | Switches started by a level sequence (`E_Seq_*`) are not `reward`; their reward tags count as done. The Santa Dress box also got its missing reward (`REWARD_OVERRIDE`) |
 
+| 19 | A picked document ("Foguete para a Colônia") stayed on the compass and the map | The live hooks (`ServerRequest_ZoneEnvChangeState`, `ServerRequest_ItemBucketItemAdd`) never fire; only the next save showed the pickup | `live.lua` reads `SBZoneEnvActor.StateTagName` of nearby markers 10×/s; a change near the player marks the marker until the save confirms |
+| 20 | **Crash** on the first hover over a game icon on the map, during an investigation | A dev spy had native hooks on `PlaySound2D`, `SpawnSound2D`, `UserWidget:PlaySound`, `AudioComponent:Play/SetSound` | Removed; ENGINE notes §2: never hook native engine sound functions. Blueprint hooks on the map were fine |
+
 Open: ~1 s hitch when closing menus (HANDOFF §4).

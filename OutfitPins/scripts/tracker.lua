@@ -27,6 +27,11 @@ local ESB_OBJECT_DISABLE = 2 -- ESBObjectState: None 0, Enable 1, Disable 2 (dev
 local PICKUP_RADIUS = 1500   -- 15 m em unidades do jogo
 
 local obtained, achDone, opened, envState, disabled = {}, {}, {}, {}, {}
+-- Pego ao vivo, provável (live.lua): vale só nesta sessão, não vai para o arquivo. O save do jogo
+-- confirma quando ele gravar; se o jogo fechar antes de gravar, o item volta (no jogo também).
+local liveDone = {}
+local LIVE_RADIUS = 10 -- m: mudança de estado com você a até isso conta como você pegou
+local LIVE_CATS = { document = true, memory = true, passcode = true, can = true }
 local log, outDir, fileName = print, ".\\", "collected.txt"
 local markersById = {} -- id -> marcador
 local byName = {}      -- qualquer nome do objeto (id + m.names) -> { marcadores }
@@ -161,12 +166,36 @@ function M.envChanged(name, tag)
     end
 end
 
+-- Mudança de estado vista ao vivo por live.lua (leitura do estado do objeto no mundo).
+-- Estado que é de "pego" (m.states, ou com open/complete): vale para sempre. Outra mudança num
+-- registro ou lata a até LIVE_RADIUS de você: pego nesta sessão (liveDone).
+function M.liveChange(name, old, new, dist)
+    local list = byName[name]
+    if not list then return end
+    log("objeto mudou (ao vivo): %s %s -> %s (%.0f m)", name, old, new, dist)
+    local t = new:lower()
+    for _, m in ipairs(list) do
+        setEnvState(m.id, new)
+        if disabled[m.id] then disabled[m.id] = nil; dirty = true end
+        if has(m.states, new) or t:find("open") or t:find("complete") then
+            M.markEnv(m.id, new)
+            if m.records then for _, r in ipairs(m.records) do M.markAch(r.ach, "ao vivo") end end
+        elseif dist <= LIVE_RADIUS and LIVE_CATS[m.cat] and not M.isDone(m) then
+            liveDone[m.id] = true
+            log("pego ao vivo: %s (vale até o jogo gravar)", m.id)
+        end
+    end
+end
+
+function M.markersFor(name) return byName[name] end
+
 -- Consultas ---------------------------------------------------------------------
 
 function M.has(alias) return alias ~= nil and obtained[alias] == true end
 function M.hasAch(ach) return ach ~= nil and achDone[ach] == true end
 
 function M.isDone(m)
+    if liveDone[m.id] then return true end
     local recs = m.records
     if recs and #recs > 0 then
         local all = true
@@ -368,6 +397,9 @@ function M.init(opts)
     loadPersisted()
 end
 
+-- Os dois ganchos abaixo registram sem erro, mas nunca dispararam em jogo (espião
+-- devcmds/spy_rpcs.lua, 2026-12-06: nem pegando um documento). Ficam por garantia; quem percebe
+-- ao vivo é live.lua, e o save no disco confirma.
 function M.install(opts)
     M.init(opts)
     local okA, errA = pcall(function()
@@ -387,7 +419,8 @@ end
 
 -- Para testes: o que o tracker sabe agora.
 function M.stats()
-    local n = { items = 0, ach = 0, opened = 0, states = 0, disabled = 0 }
+    local n = { items = 0, ach = 0, opened = 0, states = 0, disabled = 0, live = 0 }
+    for _ in pairs(liveDone) do n.live = n.live + 1 end
     for _ in pairs(obtained) do n.items = n.items + 1 end
     for _ in pairs(achDone) do n.ach = n.ach + 1 end
     for _ in pairs(opened) do n.opened = n.opened + 1 end

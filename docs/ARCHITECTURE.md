@@ -5,6 +5,7 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
    │                    labels.lua     names and colours per category
    │                    icons.lua      the game's own icon texture per category
    │                    tracker.lua    collected state
+   │                    live.lua       live state of nearby objects → tracker.liveChange
    │                    savefile.lua   reads the save file on disk → tracker.applySave
    │                    ui.lua         compass (HUD)
    │                    mappins.lua    map pins
@@ -37,6 +38,8 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
     the read.
   - Context transitions are logged: `save: jogo carregando/gravando (N s no mapa)` and
     `save: jogo livre (N s no mapa, ocupado por M s)`.
+- **Live detection** (since 2026-12-06): a `LoopAsync(100)` + `ExecuteInGameThread` calls
+  `live.tick(pc, worldAlias)`. This also runs while the game is paused (reading a document).
 - Starting 3 s after entering a world, every second: `ui.attach(p)` and `mappins.attach(p)`. These
   register the tick hooks once.
 - Keys:
@@ -44,7 +47,7 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
   - **F7** appends the player position, zone and world to `out/positions.txt`.
 - **Dev channel**, active only if `out/dev.txt` exists: every second, if `out/cmd.lua` exists, it
   is loaded, deleted, and run in the game thread with this env:
-  `{writeFile, log, db, tracker, ui, shared, current, scriptDir, outDir, getPc, out(...)}` plus
+  `{writeFile, log, db, tracker, ui, live, shared, current, scriptDir, outDir, getPc, out(...)}` plus
   globals. `out()` lines and errors go to `out/cmd_result.txt`, ending with `-- fim (Ns)`.
 - `shared.name(m)` = `labels.name(m, tracker)`.
 
@@ -94,17 +97,22 @@ rules in Node for offline checks; keep the two in sync.
   Items, records and opened objects are only added, so something picked up live and not yet
   saved stays. State, disabled and position follow the save. Returns the number of new facts and
   a report.
-- **Live hooks:**
-  - `ServerRequest_ItemBucketItemAdd` → `markItem`. If the item is a loose pickup within 15 m of
-    the player, that marker is opened too.
-  - `ServerRequest_ZoneEnvChangeState` → `envChanged`:
-    - sets the state and clears `disabled`;
-    - entering one of `m.states`, or a state containing open/complete, opens the marker and
-      completes its record achievements.
+- **Live changes** (`liveChange(name, old, new, dist)`, called by `live.lua`):
+  - sets the state and clears `disabled`;
+  - entering one of `m.states`, or a state containing open/complete, opens the marker and
+    completes its record achievements (persisted);
+  - any other change of a document, memory, passcode or can within `LIVE_RADIUS` (10 m) of the
+    player marks it **live-done for this session only** (`liveDone`, not written to the file).
+    The save confirms it when the game writes; if the game closes first, the item is back, as in
+    the game.
+- **Live hooks** `ServerRequest_ItemBucketItemAdd` → `markItem` and
+  `ServerRequest_ZoneEnvChangeState` → `envChanged` are still registered, but **they never
+  fire** (spy, 2026-12-06). Do not rely on them.
 - **Persistence:** `out/collected.txt`. Line types: `I <item>`, `A <achievement>`, `E <env>`,
   `S <env> <state>`, `D <env>`, `P <env> x y z`. The file is written every 5 s if dirty, and after
   scans. It is loaded at start. Old files (I/E/S/P only) still load.
 - `isDone(m)` is true if any of these holds:
+  0. it is live-done this session;
   1. all of the marker's records are read;
   2. the marker is opened;
   3. its state is in `m.states`;
@@ -134,20 +142,40 @@ ENGINE notes §7.
   `ok()` is true once a save was parsed.
 - Tested by `devcmds/test_savefile.lua`.
 
+## live.lua
+
+Notices pickups at once by reading the state of nearby objects (user report, 2026-12-06: a picked
+document stayed on the compass and the map until the next save).
+
+- Every `REINDEX_EVERY` (15) s: `GetAllActorsOfClass(SBZoneEnvActor)` (< 1 ms, ~180 actors in
+  Xion). Then, `INDEX_PER_TICK` (30) actors per tick, it reads `EnvSpawnAlias` and keeps the
+  actors that are markers (`tracker.markersFor`), with their `StateTagName` as a baseline.
+- Every tick: for each indexed marker that is not done and is within `WATCH_RADIUS` (40 m, from
+  the marker's position), read `StateTagName`. A change → `tracker.liveChange` and a log line
+  `objeto mudou (ao vivo): <alias> <old> -> <new> (N m)`.
+- Starts `START_AFTER` (8) s after entering a world, because the game is still restoring states.
+- Reads only. Logs `ao vivo: N marcadores com objeto carregado` when that number changes.
+
 ## icons.lua
 
 The game's own icons, per category (user decision, 2026-12-06: "use os icones do proprio game
-primeiro"). Only textures that stay loaded in a world (ENGINE notes §8).
+primeiro"). **Only the icon, no backing** (user request the same day). Only textures that stay
+loaded in a world (ENGINE notes §8).
 
-- `BY_CAT`: outfit = `Album/Icons/Icon_Character`; can, exospine, gear, cores = `Item/Scan/scan_*`;
-  memory, document, passcode = `Album/Icons/*`; box = `Map/Pin/Icon_Pin_Box`, chest =
-  `Map/Pin/Icon_Pin_Puzzle`. `TILE` = `HUD/WhiteRoundBox` (the backing).
-- `ready()`: looks up a sentinel (`scan_can`) once. If it is there, it resolves all paths and logs
-  `ícones do jogo: ligados`. If not, no icons, and it retries after 60 s, at most 3 times per
-  session, because each `StaticFindObject` miss freezes the game ~0.4 s. Every path is looked up
-  only once.
-- `texture(cat)`, `tile()`, `tint(cat, color)`. Box and chest are `NATIVE` (white tint, since
-  the pin textures are already blue).
+- `BY_CAT`: a list per category, first available wins:
+  - outfit, memory, document, passcode = `Album/Icons/*`;
+  - can = `Item/Icon_Can_s`; exospine = `Equip/ExospineFocus` (hexagon); gear =
+    `Equip/GearFocus` (pentagon); all cores = `WorkShop/DroneCore_Tree`;
+  - box = `Map/Pin/Icon_Pin_Box`, chest = `Map/Pin/Icon_Pin_Puzzle`;
+  - fallbacks: `Item/Scan/scan_*`, which have a baked opaque black square.
+- `FIT`: how much of the texture square the drawing fills (larger side), measured on
+  screenshots. `scale(cat)` = `VISIBLE` (0.68) / FIT, so every icon looks the same size.
+- `ready()`: looks up a sentinel (`Icon_Document`) once. If it is there, icons are on and it logs
+  `ícones do jogo: ligados` (plus any category without an icon or on a fallback). If not, no
+  icons, and it retries after 60 s, at most 3 times per session, because each `StaticFindObject`
+  miss freezes the game ~0.4 s. Every path is looked up only once.
+- `texture(cat)`, `scale(cat)`, `tint(cat, color)`. The map-pin textures are `NATIVE` (white
+  tint, since they are already blue).
 - Call only inside a Tick.
 
 ## ui.lua (compass)
@@ -155,8 +183,8 @@ primeiro"). Only textures that stay loaded in a world (ENGINE notes §8).
 - Finds the HUD (`WB_MainHUD_Master_C`) with `GetAllWidgetsOfClass`, caches it, and re-finds it
   at most every 10 s if it is gone.
 - Builds once: a full-screen CanvasPanel at ZOrder 1000, a background bar 560×20 at y = 92, a center
-  tick, 4 pins (the first is bigger: 26 vs 19), a label, and a header. All sizes are scaled by
-  `K`. Each pin is a dark backing plus an icon; pin 1 is added last, so it is on top.
+  tick, 4 pins (base size 32 for the nearest, 24 for the others), a label, and a header. All
+  sizes are scaled by `K`. Pin 1 is added last, so it is on top.
 - `update()`, per tick at 33 ms:
   1. filter not-done and not-blocked markers with a position;
   2. sort by distance;
@@ -164,9 +192,9 @@ primeiro"). Only textures that stay loaded in a world (ENGINE notes §8).
   4. map ±90° onto the bar (clamped, with `<`/`>` at the edges);
   5. set the label for the nearest marker;
   6. set the header `"Colecionáveis aqui: N  (+M indisponíveis)"`.
-- Each pin takes its marker's category icon and colour (`icons.texture(cat)`,
-  `icons.tint(cat, color)`). It calls the game only when that pin's category changes. Without
-  the game icons, a coloured square.
+- Each pin takes its marker's category icon, colour and size (`icons.texture/tint/scale`). It
+  calls the game only when that pin's category changes. Without the game icons, a coloured
+  square.
 - Tick attachment: the first loadable candidate among pawn `ReceiveTick`, PC `ReceiveTick`,
   CameraManager `ReceiveTick` and HUD `Tick`. One hook per function address. A
   `triedPath` cache avoids slow `StaticFindObject` misses.
@@ -182,14 +210,15 @@ primeiro"). Only textures that stay loaded in a world (ENGINE notes §8).
     - `iconHost(map)` first checks that `Overlay_Active` and its parent are valid. If not (the
       menu is opening or closing), nothing is built and the guard is not counted.
   - Every 0.2 s, recompute the list for this map page:
-    - each visible marker gets a dark backing + the game's icon (54 px) in its category colour,
-      and a white label (`TextBlock`, 26 pt, shadow). Without the game icons: a diamond (36 px,
-      45°);
-    - boxes and chests are smaller (`SMALL_ICON`: ×0.75 / ×0.85) and never get a label;
-    - labels show only when `CurrentSize >= LABEL_ZOOM` (1.4): zoom levels 1.5 and 2.5, not 1;
+    - each visible marker gets the game's icon (base 54 px × `icons.scale(cat)`) in its
+      category colour. Without the game icons: a diamond (36 px, 45°; boxes and chests smaller);
     - colour, scale and visibility are set only when they change.
-  - Between full updates, only the scale and label visibility change, during the zoom
-    animation.
+  - Between full updates, only the scale changes, during the zoom animation.
+  - **Name on hover only** (user request, 2026-12-06: too much text on screen): one label
+    (`TextBlock`, 26 pt, shadow) in its own Overlay added after the pins, so it is on top. Every
+    tick, `hover()` compares `map.PointerPosition` with each pin's screen position (MAP-WIDGET)
+    within `HOVER_SLACK` (1.25) × half the drawing. The nearest pin gets the label; with several
+    pins on the spot, the names of up to `HOVER_MAX_NAMES` (4), one per line.
   - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (icon + `"<word>  N"`)
     per category present on the page, in `CAT_ORDER`.
     - It is added to `map.WidgetTree.RootWidget`, only if that is a `CanvasPanel`, so it stays

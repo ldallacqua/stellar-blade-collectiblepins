@@ -33,17 +33,34 @@ Layout:
   its map position, and its render scale is `1/CurrentSize`, so it keeps the same size on screen.
 
 The mod adds its own `Overlay` to `Overlay_70` (the parent of `Overlay_Active`), fill-aligned:
-- **Markers** (since 2026-12-06): two center-aligned `Image`s per marker, a dark backing
-  (`HUD/WhiteRoundBox` tinted black, 54 px) and the game's icon for the category on top (86 %
-  of that), tinted with the category colour (`icons.lua`). Translation = map position, scale =
-  1/CurrentSize. They follow drag and zoom for free. Without the game icons: a diamond (36 px,
-  angle 45°).
-- **Labels:** `TextBlock`, left-aligned, pivot (0, 0.5). Translation X =
-  `halfW + tx + (ICON_SIZE*0.5 + 6)*k` (diamonds: `PIN_SIZE*0.75`), where `halfW = Image_ForSizeDummy.Brush.ImageSize.X / 2`
+- **Markers** (since 2026-12-06): one center-aligned `Image` per marker, the game's icon for the
+  category (`icons.lua`), no backing, tinted with the category colour. Brush 54 px, render scale
+  `icons.scale(cat)/CurrentSize` so every drawing looks the same size. Translation = map
+  position. They follow drag and zoom for free. Without the game icons: a diamond (36 px, angle
+  45°; boxes and chests ×0.65 / ×0.8).
+- **Label, on hover only:** one `TextBlock` in a second Overlay added after the pins' Overlay,
+  so it is drawn on top. Left-aligned, pivot (0, 0.5). Translation X =
+  `halfW + tx + (half drawing + 8)*k`, where `halfW = Image_ForSizeDummy.Brush.ImageSize.X / 2`
   (1820) and `k = 1/CurrentSize`.
-- Boxes and chests use the game's blue map-pin icons untinted, are smaller (render scale
-  `k * 0.75` / `k * 0.85`; diamonds `0.65` / `0.8`) and never have labels. Other labels show
-  only at `CurrentSize >= 1.4`.
+- Boxes and chests use the game's blue map-pin icons untinted.
+
+## The map pointer and hover
+
+- The map draws its own pointer, `WB_Map_Pointer` (`/Game/Art/UI/Widget/GameMenu/Map/WB_Map_Pointer.WB_Map_Pointer_C`),
+  a crosshair with a tooltip panel (`CanvasPanel_Detail`). Its render translation equals the
+  map's `PointerPosition` (Vector2D): **0 = screen center, 4K units**.
+- Screen position (same space) of a point `(tx, ty)` of the icon container:
+  `(CurrentPosX, CurrentPosY) + CurrentSize * boxScale * (tx, ty)`. `boxScale` is the ScaleBox
+  fitting the 3640×2048 container into 3840×2160: `min(1920/halfW, 1080/halfH)` ≈ 1.055,
+  checked against a screenshot (six outfit icons, within ~1 %).
+- Map BP functions seen (`devcmds/probe_map_hover.lua`): `IconHover()` and `IconUnHover()`
+  (no parameters), `IconHoveredEvent`, `IconUnhoveredEvent`, `PlayMoveSound`/`StopMoveSound`,
+  `SyncPointerWithCursor`, `CursorOn`/`CursorOff`. Properties: `IsIconHovered`, `IsCursorOn`,
+  `LastMouseCursorPosition`, `Movesound` (AudioComponent). The pointer has `OnFocus`/`OnDefocus`,
+  `UnHover`, `HideDetail`, and the animations `focus`, `Detail_In`, `Detail_out`.
+- Not done yet (next step, user decision 2026-12-06: "deixa esse do som pra depois"): the game's
+  hover sound on our pins. Candidate: call `map:IconHover()` when the pointer enters one of our
+  pins and `map:IconUnHover()` when it leaves, inside the map Tick. Test it carefully.
 - **Legend** (since 2026-12-06): widgets added to `WidgetTree.RootWidget`, which is a
   `CanvasPanel` (checked in game), so they do not pan or zoom. Anchored top-left at (110, 530),
   below the area name and its decorative line, rows 40 apart, a 30 px icon per row. Checked

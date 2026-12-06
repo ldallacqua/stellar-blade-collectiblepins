@@ -1,7 +1,8 @@
 -- OutfitPins ui: bússola de colecionáveis feita com widgets UMG dentro do HUD do próprio jogo
 -- (WB_MainHUD_Master_C). Some junto com o HUD em menus e cenas. Cada pino é o ícone do próprio
--- jogo para a categoria (icons.lua), na cor da categoria (labels.lua), sobre um fundo escuro
--- arredondado. Sem os ícones, um quadrado colorido.
+-- jogo para a categoria (icons.lua), na cor da categoria (labels.lua), só o ícone, sem fundo.
+-- Cada ícone é escalado para ter o mesmo tamanho visível (icons.scale). Sem os ícones, um
+-- quadrado colorido.
 -- Custo por atualização: algumas chamadas ao jogo, só quando algo mudou. Nada de varrer
 -- todos os objetos do jogo, a não ser para achar o HUD uma vez (e de novo se ele sumir).
 local M = {}
@@ -13,9 +14,9 @@ local DIM = { R = 0.85, G = 0.85, B = 0.9, A = 0.8 }
 local BG = { R = 0.02, G = 0.02, B = 0.05, A = 0.45 }
 
 local BAR_W, BAR_H, BAR_Y = 560, 20, 92
--- Pinos: lado do fundo (o mais perto e os outros) e o ícone em relação ao fundo.
-local PIN_NEAR, PIN_OTHER, GLYPH = 26, 19, 0.86
-local TILE_COLOR = { R = 0.0, G = 0.0, B = 0.02, A = 0.72 }
+-- Pinos: tamanho-base (o mais perto e os outros); o desenho ocupa icons.VISIBLE disso.
+local PIN_NEAR, PIN_OTHER = 32, 24
+local SQUARE = 0.6 -- quadrado colorido (sem ícones), em relação ao tamanho-base
 
 local state
 local hudw, W
@@ -75,32 +76,23 @@ local function setCat(e, cat)
     local c = state.color and state.color(cat)
     local icons = state.icons
     local tex = icons and icons.ready() and icons.texture(cat)
+    local size
     if tex then
-        if not e.tiled then
-            local tile = icons.tile()
-            if tile then e.tile.w:SetBrushFromTexture(tile, false) end
-            e.tiled = true
-        end
         e.w:SetBrushFromTexture(tex, false)
         e.w:SetColorAndOpacity(c and icons.tint(cat, c) or PINK)
+        size = e.base * icons.scale(cat)
     else
         e.w:SetColorAndOpacity(c and { R = c[1], G = c[2], B = c[3], A = 1.0 } or PINK)
+        size = e.base * SQUARE
     end
-    e.iconic = tex and true or false
+    if e.size ~= size then e.size = size; e.slot:SetSize({ X = size, Y = size }) end
 end
 
 local function setPos(e, x, y)
     if not e.x or math.abs(e.x - x) > 0.5 or math.abs(e.y - y) > 0.5 then
         e.x, e.y = x, y
         e.slot:SetPosition({ X = x, Y = y })
-        if e.tile then e.tile.slot:SetPosition({ X = x, Y = y }) end
     end
-end
-
--- Pino = fundo (só com ícone) + ícone.
-local function showPin(e, on)
-    show(e, on)
-    if e.tile then show(e.tile, on and e.iconic == true) end
 end
 
 -- Escala: os tamanhos acima são para 1080 de altura. A interface do jogo é feita para 4K
@@ -125,10 +117,8 @@ local function build(p)
     -- Do mais longe para o mais perto: o pino 1 (o mais perto, maior) fica por cima.
     for i = 4, 1, -1 do
         local s = ((i == 1) and PIN_NEAR or PIN_OTHER) * K
-        local tile = addBox(root, TILE_COLOR, s, s, 0.5)
-        local pin = addBox(root, PINK, s * GLYPH, s * GLYPH, 0.5)
-        pin.tile = tile
-        show(tile, false)
+        local pin = addBox(root, PINK, s * SQUARE, s * SQUARE, 0.5)
+        pin.base = s
         W.pins[i] = pin
     end
     W.label = addText(root, math.floor(18 * K), WHITE, 0.5, 0.5)
@@ -244,7 +234,7 @@ local function update()
             t = math.max(-1, math.min(1, t))
             setPos(pin, t * half, BAR_Y * K)
             setCat(pin, state.category and state.category(m) or "outfit")
-            showPin(pin, true)
+            show(pin, true)
             if i == 1 then
                 local label = state.name(m) .. "  " .. fmtDist(e.dist)
                 if edge == "<" then label = "< " .. label elseif edge == ">" then label = label .. " >" end
@@ -252,7 +242,7 @@ local function update()
                 show(W.label, true)
             end
         else
-            showPin(pin, false)
+            show(pin, false)
             if i == 1 then show(W.label, false) end
         end
     end

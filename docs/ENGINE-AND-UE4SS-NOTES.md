@@ -46,9 +46,18 @@ measuring.
 - The Lua `debug` library is available. `debug.getupvalue`/`setupvalue` on a module function can
   disable an old closure, e.g. replace its `onTick` upvalue with a no-op. This was used once to
   stop a leaking hot-loaded module.
-- Native RPCs hooked for live tracking. Both work fine as hooks:
-  - `/Script/SB.SBNetworkPlayerController:ServerRequest_ItemBucketItemAdd(inType, guid, alias)`
-  - `/Script/SB.SBNetworkPlayerController:ServerRequest_ZoneEnvChangeState(guid, envName, stateTag)`
+- **The PlayerController's network RPCs never fire as hooks.** Registering works, but
+  `ServerRequest_ZoneEnvChangeState`, `ClientBroadcast_ZoneEnvChangeState`,
+  `ServerRequest_ItemBucketItemAdd`, `ClientBroadcast_ItemBucketItemAdd`, the achievement RPCs
+  and `ServerRequest_ItemBucketRewardGroupDrop` logged nothing, even while a document was picked
+  up (`devcmds/spy_rpcs.lua`, 2026-12-06). The game must call them without going through the
+  hooked path. For live state, read `ASBZoneEnvActor.StateTagName` instead (§5, `live.lua`).
+- **Never hook native engine sound functions.** A spy with native hooks on
+  `GameplayStatics:PlaySound2D`, `SpawnSound2D`, `UserWidget:PlaySound` and
+  `AudioComponent:Play`/`SetSound` **crashed the game** (2026-12-06) on the first map hover, right
+  after the map's Blueprint `IconHover` hook fired (that one was fine). No dump was written.
+- Hooks on **Blueprint** functions (script hooks) of the map worked: `WB_GameMenu_Map_C:IconHover`,
+  `IconUnHover`, `IconHoveredEvent`, `IconUnhoveredEvent`, `PlayMoveSound`.
 - `RegisterInitGameStatePostHook(gs)` gives the GameState on each map load. Then
   `GameplayStatics:GetPlayerController(gs, 0)` is a cheap way to get the PlayerController.
 
@@ -69,7 +78,8 @@ rate limit.
 | `StaticFindObject(path)`, **path missing** | ~380 ms | Never probe blindly. Cache failures (`triedPath` in `ui.lua`). |
 | `StaticFindObject(path)`, found | ~0 | |
 | `WidgetBlueprintLibrary:GetAllWidgetsOfClass(pc, out, cls, true)` | ~0.1 ms | Top-level widgets only. Out items are `RemoteUnrealParam`. |
-| `GameplayStatics:GetAllActorsOfClass(pc, cls, out)` | ~0 ms | Used for `SBWorldMapVolume`. |
+| `GameplayStatics:GetAllActorsOfClass(pc, cls, out)` | ~0 ms | Used for `SBWorldMapVolume` and `SBZoneEnvActor` (180 actors in Xion, < 1 ms). |
+| Reading `EnvSpawnAlias` + `StateTagName` + location of 180 env actors | 13 ms | `live.lua` spreads the names over ticks and reads states only near the player. |
 | `actor:GetActorBounds(false, o, e, false)` | ~0 | Pass Lua tables as out params. |
 | `panel:RemoveChildAt(i)` from the end | ~0.1 ms each | 29k removals took about 2 s in batches. |
 | `DataTableFunctionLibrary:GetDataTableColumnAsString` (all columns) | 0.2–2 s per table | AchievementTable, 2751 rows, took 1.9 s. |
@@ -82,6 +92,11 @@ rate limit.
   `RenderTransform`, `FMargin`, `FVector`, `Brush.ImageSize`.
 - Iterate the properties of a class with `cls:ForEachProperty(function(p) ... end)` and check
   `p:GetClass():GetFName()` before reading.
+- **Live state of world objects:** `/Script/SB.SBZoneEnvActor` has `EnvSpawnAlias` (FName, the
+  ZoneEnvSpawn row = our marker id, e.g. `Xion_10_EnvS_206`) and `StateTagName` (FName, current
+  state). Both read fine. Seen in Xion (2026-12-06): uncollected documents `Off` (some start
+  `On`), read documents `On` (the record completes on `CallPuzzle`, which is transient), boxes
+  `Close`, a puzzle chest `WaitPuzzle`.
 - TArray: `arr:ForEach(function(i, e) local v = e:get() end)`. TMap in a save:
   `map:ForEach(function(k, v) v:get() ... end)`.
 - FText to string: `:ToString()`. FName from a string: `FName("x")`. Text from a Lua string:

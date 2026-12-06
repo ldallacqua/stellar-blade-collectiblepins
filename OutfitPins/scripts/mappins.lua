@@ -1,7 +1,8 @@
 -- OutfitPins mappins: marcadores no mapa do jogo (menu > Mapa) nos colecionáveis que faltam no
 -- mundo atual: o ícone do próprio jogo para a categoria (icons.lua), na cor da categoria
--- (labels.lua), sobre um fundo escuro, com o nome ao lado quando o mapa tem zoom. Sem os
--- ícones, losangos coloridos. Caixas e baús são os mais numerosos: marcador menor e sem nome.
+-- (labels.lua), só o ícone, todos do mesmo tamanho visível (icons.scale). O nome aparece só no
+-- ícone sob o ponteiro do mapa (pedido do usuário: texto demais na tela); com vários ícones no
+-- mesmo lugar, os nomes de todos. Sem os ícones, losangos coloridos (caixas e baús menores).
 -- Uma legenda no canto diz o que cada ícone é e quantos faltam nesta página do mapa.
 --
 -- Como o mapa do jogo funciona (WB_GameMenu_Map):
@@ -23,17 +24,15 @@ local PINK = { R = 1.0, G = 0.45, B = 0.78, A = 1.0 }
 local WHITE = { R = 1.0, G = 1.0, B = 1.0, A = 0.95 }
 local DIM = { R = 0.85, G = 0.85, B = 0.9, A = 0.9 }
 local PIN_SIZE = 36   -- losango (sem os ícones do jogo)
-local ICON_SIZE = 54  -- fundo do ícone; o ícone ocupa GLYPH dele
-local GLYPH = 0.86
+local ICON_SIZE = 54  -- tamanho-base do ícone; o desenho ocupa icons.VISIBLE dele
 local LABEL_SIZE = 26
 local FULL_UPDATE = 0.2 -- s entre recálculos da lista (o mapa é estático)
--- Zoom do mapa (CurrentSize): 1, 1.5 ou 2.5, animado entre eles. Com ~40 pins numa página,
--- os nomes só aparecem a partir do segundo nível de zoom.
-local LABEL_ZOOM = 1.4
--- Caixas e baús: marcador menor e nunca com nome (o nome seria só "Caixa de suprimentos").
+-- Hover: o ponteiro conta como em cima do ícone até HOVER_SLACK vezes a metade do desenho.
+local HOVER_SLACK = 1.25
+local HOVER_MAX_NAMES = 4
+-- Caixas e baús: losango menor (sem os ícones do jogo).
 local SMALL = { box = 0.65, chest = 0.8 }
-local SMALL_ICON = { box = 0.75, chest = 0.85 }
-local TILE_COLOR = { R = 0.0, G = 0.0, B = 0.02, A = 0.72 }
+local LEGEND_ICON = 36
 -- Legenda: na tela do mapa (unidades de 4K), canto superior esquerdo, abaixo das abas do menu.
 local LEGEND_X, LEGEND_Y, LEGEND_ROW, LEGEND_TEXT = 110, 530, 40, 24 -- abaixo do nome da área (XION) e da linha decorativa
 -- Ordem da legenda (a mesma prioridade do gerador do banco).
@@ -101,12 +100,33 @@ local function build(map, host)
     local slot = host:AddChildToOverlay(ov)
     slot:SetHorizontalAlignment(0)
     slot:SetVerticalAlignment(0)
+    -- O nome fica num Overlay próprio, adicionado depois, para ficar por cima de todos os ícones.
+    local lov = construct("/Script/UMG.Overlay", map.WidgetTree, "Labels")
+    lov:SetVisibility(3)
+    local ls = host:AddChildToOverlay(lov)
+    ls:SetHorizontalAlignment(0)
+    ls:SetVerticalAlignment(0)
+    local tb = construct("/Script/UMG.TextBlock", map.WidgetTree, "Label")
+    tb.Font.Size = LABEL_SIZE
+    tb:SetColorAndOpacity({ SpecifiedColor = WHITE, ColorUseRule = 0 })
+    tb:SetShadowOffset({ X = 2, Y = 2 })
+    tb:SetShadowColorAndOpacity({ R = 0, G = 0, B = 0, A = 0.9 })
+    tb:SetVisibility(1)
+    local s2 = lov:AddChildToOverlay(tb)
+    s2:SetHorizontalAlignment(1) -- esquerda
+    s2:SetVerticalAlignment(2)
+    tb:SetRenderTransformPivot({ X = 0, Y = 0.5 }) -- a escala de zoom encolhe a partir da esquerda
     -- O container tem o tamanho da imagem Image_ForSizeDummy; o centro dele é a origem das
-    -- posições. Os nomes ficam alinhados à esquerda (a largura do texto não é conhecida), então
-    -- precisam da metade da largura do container.
-    local halfW = 1820
-    pcall(function() local x = map.Image_ForSizeDummy.Brush.ImageSize.X; if x and x > 0 then halfW = x / 2 end end)
-    c = { map = map, addr = map:GetAddress(), ov = ov, pins = {}, alias = nil, halfW = halfW, legend = nil }
+    -- posições. O nome fica alinhado à esquerda (a largura do texto não é conhecida), então
+    -- precisa da metade da largura do container. O ScaleBox encaixa o container (3640×2048) na
+    -- tela de 4K (3840×2160): boxScale ~1,055, conferido em screenshot.
+    local halfW, halfH = 1820, 1024
+    pcall(function()
+        local sz = map.Image_ForSizeDummy.Brush.ImageSize
+        if sz.X and sz.X > 0 and sz.Y and sz.Y > 0 then halfW, halfH = sz.X / 2, sz.Y / 2 end
+    end)
+    c = { map = map, addr = map:GetAddress(), ov = ov, pins = {}, alias = nil, halfW = halfW, legend = nil,
+        label = { w = tb, shown = false }, boxScale = math.min(1920 / halfW, 1080 / halfH) }
 end
 
 -- Legenda: um texto de título e uma linha (losango + texto) por categoria presente, presos à
@@ -149,7 +169,7 @@ local function buildLegend()
         s:SetAlignment({ X = 0.5, Y = 0.5 })
         s:SetZOrder(1000)
         if iconsOn() then
-            s:SetSize({ X = 30, Y = 30 }) -- ícone do jogo (pintado em updateLegend)
+            s:SetSize({ X = LEGEND_ICON, Y = LEGEND_ICON }) -- ícone do jogo (pintado e escalado em updateLegend)
         else
             s:SetSize({ X = 18, Y = 18 })
             im:SetRenderTransformAngle(45)
@@ -158,7 +178,7 @@ local function buildLegend()
         s:SetPosition({ X = LEGEND_X + 12, Y = y })
         local t = text(LEGEND_TEXT - 2, DIM)
         t.slot:SetPosition({ X = LEGEND_X + 34, Y = y })
-        lg.rows[i] = { pin = { w = im, shown = false }, text = t }
+        lg.rows[i] = { pin = { w = im, slot = s, shown = false }, text = t }
     end
     c.legend = lg
 end
@@ -198,6 +218,8 @@ local function updateLegend(counts, total, blocked)
                 if tex then
                     r.pin.w:SetBrushFromTexture(tex, false)
                     r.pin.w:SetColorAndOpacity(state.icons.tint(cat, col))
+                    local sz = LEGEND_ICON * state.icons.scale(cat)
+                    r.pin.slot:SetSize({ X = sz, Y = sz })
                 else
                     r.pin.w:SetColorAndOpacity({ R = col[1], G = col[2], B = col[3], A = 1.0 })
                 end
@@ -218,46 +240,24 @@ local function centered(im, size)
     s:SetVerticalAlignment(2)
 end
 
--- Pino: fundo escuro + ícone do jogo, ou só um losango colorido sem os ícones. O fundo vem
--- antes no Overlay, então fica por baixo do ícone.
+-- Pino: o ícone do jogo, ou um losango colorido sem os ícones.
 local function newPin()
     local tree = c.map.WidgetTree
-    local iconic = iconsOn() and state.icons.tile() ~= nil
-    local tile = nil
-    if iconic then
-        tile = construct("/Script/UMG.Image", tree, "PinTile")
-        tile:SetBrushFromTexture(state.icons.tile(), false)
-        tile:SetColorAndOpacity(TILE_COLOR)
-        centered(tile, ICON_SIZE)
-    end
+    local iconic = iconsOn()
     local im = construct("/Script/UMG.Image", tree, "Pin")
     im:SetColorAndOpacity(PINK)
-    centered(im, iconic and ICON_SIZE * GLYPH or PIN_SIZE)
+    centered(im, iconic and ICON_SIZE or PIN_SIZE)
     if not iconic then im:SetRenderTransformAngle(45) end
-    local tb = construct("/Script/UMG.TextBlock", tree, "Label")
-    tb.Font.Size = LABEL_SIZE
-    tb:SetColorAndOpacity({ SpecifiedColor = WHITE, ColorUseRule = 0 })
-    tb:SetShadowOffset({ X = 2, Y = 2 })
-    tb:SetShadowColorAndOpacity({ R = 0, G = 0, B = 0, A = 0.9 })
-    tb:SetVisibility(3)
-    local s2 = c.ov:AddChildToOverlay(tb)
-    s2:SetHorizontalAlignment(1) -- esquerda
-    s2:SetVerticalAlignment(2)
-    tb:SetRenderTransformPivot({ X = 0, Y = 0.5 }) -- a escala de zoom encolhe a partir da esquerda
-    local pin = { im = im, tile = tile, iconic = iconic, tb = tb, shown = true, lshown = true }
+    local pin = { im = im, iconic = iconic, shown = true }
     c.pins[#c.pins + 1] = pin
     return pin
 end
 
--- Losango e nome têm visibilidade própria: o nome depende do zoom e da categoria.
-local function show(pin, on, label)
-    label = on and label or false
+local function show(pin, on)
     if pin.shown ~= on then
         pin.shown = on
         pin.im:SetVisibility(on and 3 or 1)
-        if pin.tile then pin.tile:SetVisibility(on and 3 or 1) end
     end
-    if pin.lshown ~= label then pin.lshown = label; pin.tb:SetVisibility(label and 3 or 1) end
 end
 
 -- Volume do mapa para esta área no mundo atual (barato: só os atores daquela classe).
@@ -283,7 +283,7 @@ end
 local ZMARGIN = 4000
 
 local function place(pin, tx, ty, k, text, cat)
-    if pin.text ~= text then pin.text = text; pin.tb:SetText(state.ktl:Conv_StringToText(text)) end
+    pin.name = text
     local catChanged = pin.cat ~= cat
     if catChanged then
         pin.cat = cat
@@ -298,17 +298,56 @@ local function place(pin, tx, ty, k, text, cat)
     end
     if catChanged or pin.tx ~= tx or pin.ty ~= ty or pin.k ~= k then
         pin.tx, pin.ty, pin.k = tx, ty, k
-        local f = (pin.iconic and SMALL_ICON[cat] or SMALL[cat]) or 1
+        local f = pin.iconic and state.icons.scale(cat) or SMALL[cat] or 1
         pin.im:SetRenderTranslation({ X = tx, Y = ty })
         pin.im:SetRenderScale({ X = k * f, Y = k * f })
-        if pin.tile then
-            pin.tile:SetRenderTranslation({ X = tx, Y = ty })
-            pin.tile:SetRenderScale({ X = k * f, Y = k * f })
-        end
-        local halfPin = pin.iconic and ICON_SIZE * 0.5 or PIN_SIZE * 0.75
-        pin.tb:SetRenderTranslation({ X = c.halfW + tx + (halfPin + 6) * k, Y = ty })
-        pin.tb:SetRenderScale({ X = k, Y = k })
     end
+end
+
+-- Metade do desenho do pino na tela (unidades de 4K): os pinos mantêm o tamanho com o zoom.
+local function halfOnScreen(pin)
+    if pin.iconic then return ICON_SIZE * state.icons.VISIBLE * 0.5 * c.boxScale end
+    return PIN_SIZE * 0.7 * (SMALL[pin.cat] or 1) * c.boxScale
+end
+
+-- Nome do ícone sob o ponteiro. PointerPosition é a translação do ponteiro do mapa (0 = centro
+-- da tela, unidades de 4K; confere com o ponteiro, espião de 2026-12-06). Um ponto (tx, ty) do
+-- container vai para a tela em pan + zoom * boxScale * (tx, ty), com pan = CurrentPosX/Y.
+local function hover(map, size, k)
+    local lb = c.label
+    local px, py
+    pcall(function() local v = map.PointerPosition; px, py = v.X, v.Y end)
+    local hits = {}
+    if px then
+        local panX, panY = map.CurrentPosX or 0, map.CurrentPosY or 0
+        local f = (size or 1) * c.boxScale
+        for _, pin in ipairs(c.pins) do
+            if pin.shown and pin.tx then
+                local dx, dy = panX + f * pin.tx - px, panY + f * pin.ty - py
+                local r = halfOnScreen(pin) * HOVER_SLACK
+                local d2 = dx * dx + dy * dy
+                if d2 <= r * r then hits[#hits + 1] = { pin = pin, d2 = d2 } end
+            end
+        end
+    end
+    if #hits == 0 then
+        if lb.shown then lb.shown = false; lb.w:SetVisibility(1) end
+        return
+    end
+    table.sort(hits, function(a, b) return a.d2 < b.d2 end)
+    local best = hits[1].pin
+    local names = {}
+    for i = 1, math.min(#hits, HOVER_MAX_NAMES) do names[#names + 1] = hits[i].pin.name or "?" end
+    if #hits > HOVER_MAX_NAMES then names[#names + 1] = string.format("(+%d)", #hits - HOVER_MAX_NAMES) end
+    local text = table.concat(names, "\n")
+    if lb.text ~= text then lb.text = text; lb.w:SetText(state.ktl:Conv_StringToText(text)) end
+    local x = c.halfW + best.tx + (halfOnScreen(best) / c.boxScale + 8) * k
+    if lb.x ~= x or lb.y ~= best.ty or lb.k ~= k then
+        lb.x, lb.y, lb.k = x, best.ty, k
+        lb.w:SetRenderTranslation({ X = x, Y = best.ty })
+        lb.w:SetRenderScale({ X = k, Y = k })
+    end
+    if not lb.shown then lb.shown = true; lb.w:SetVisibility(3) end
 end
 
 local recentBuilds, broken = {}, false
@@ -332,16 +371,13 @@ local function update(map)
     end
     local size = map.CurrentSize
     local k = (size and size > 0) and 1 / size or 1
-    local zoomLabels = size and size >= LABEL_ZOOM or false
     local now = os.clock()
     if now - lastFull < FULL_UPDATE then
         -- Só a escala (e, com ela, os nomes) muda entre recálculos (animação de zoom).
         for _, pin in ipairs(c.pins) do
-            if pin.shown and pin.tx then
-                if pin.k ~= k then place(pin, pin.tx, pin.ty, k, pin.text, pin.cat) end
-                show(pin, true, zoomLabels and not SMALL[pin.cat])
-            end
+            if pin.shown and pin.tx and pin.k ~= k then place(pin, pin.tx, pin.ty, k, pin.name, pin.cat) end
         end
+        hover(map, size, k)
         return
     end
     lastFull = now
@@ -364,12 +400,13 @@ local function update(map)
                     counts[cat] = (counts[cat] or 0) + 1
                     local pin = c.pins[n] or newPin()
                     place(pin, s * (m.y - vol.oy), -s * (m.x - vol.ox), k, state.name(m), cat)
-                    show(pin, true, zoomLabels and not SMALL[cat])
+                    show(pin, true)
                 end
             end
         end
     end
     for i = n + 1, #c.pins do show(c.pins[i], false) end
+    hover(map, size, k)
     if state.color and state.word then updateLegend(counts, n, blocked) end
 end
 

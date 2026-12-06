@@ -1,9 +1,12 @@
 -- OutfitPins icons: os ícones do próprio jogo para cada categoria (decisão do usuário,
--- 2026-12-06: "use os icones do proprio game primeiro").
+-- 2026-12-06: "use os icones do proprio game primeiro"). Só o ícone, sem fundo (pedido do
+-- usuário no mesmo dia), então só texturas de ícone branco sobre transparente (pintadas com a
+-- cor da categoria) ou os pinos azuis do próprio mapa (sem pintar). Os ícones scan_* têm um
+-- quadrado preto embutido e ficam só como reserva.
 --
--- Só texturas que o jogo mantém carregadas o tempo todo num mundo (ícones do scan, do álbum e dos
--- pinos do mapa; vistas com devcmds/probe_icons.lua sem o mapa ter sido aberto). Nada de
--- LoadAsset. StaticFindObject num caminho que não existe trava a tela ~0,4 s, então:
+-- Só texturas que o jogo mantém carregadas o tempo todo num mundo (vistas com
+-- devcmds/probe_icons.lua sem o mapa ter sido aberto). Nada de LoadAsset. StaticFindObject num
+-- caminho que não existe trava a tela ~0,4 s, então:
 --   * primeiro um caminho-sentinela; se ele faltar, nada de ícones (ficam os losangos) e só se
 --     tenta de novo daqui a RETRY_EVERY s, no máximo MAX_TRIES vezes por sessão;
 --   * cada caminho é procurado uma vez só (o resultado, achado ou não, fica guardado).
@@ -12,33 +15,51 @@
 local M = {}
 
 local BASE = "/Game/Art/UI/Texture/"
-local SENTINEL = "Item/Scan/scan_can"
+local SENTINEL = "Album/Icons/Icon_Document"
 local RETRY_EVERY, MAX_TRIES = 60, 3
 
--- Fundo de cada marcador: quadrado arredondado branco, pintado de escuro.
-M.TILE = "HUD/WhiteRoundBox"
-M.TILE_COLOR = { R = 0.0, G = 0.0, B = 0.02, A = 0.72 }
-
+-- Categoria -> texturas, na ordem de preferência (a segunda só se a primeira faltar).
 local BY_CAT = {
-    outfit = "Album/Icons/Icon_Character",
-    can = "Item/Scan/scan_can",
-    memory = "Album/Icons/Icon_Memory",
-    document = "Album/Icons/Icon_Document",
-    passcode = "Album/Icons/Icon_Passcode_Owend",
-    exospine = "Item/Scan/scan_exospine",
-    gear = "Item/Scan/scan_gear",
-    bodycore = "Item/Scan/scan_core",
-    betacore = "Item/Scan/scan_core",
-    weaponcore = "Item/Scan/scan_core",
-    dronecore = "Item/Scan/scan_core",
-    tumblercore = "Item/Scan/scan_core",
-    box = "Map/Pin/Icon_Pin_Box",
-    chest = "Map/Pin/Icon_Pin_Puzzle",
+    outfit = { "Album/Icons/Icon_Character" },
+    can = { "Item/Icon_Can_s", "Item/Scan/scan_can" },
+    memory = { "Album/Icons/Icon_Memory" },
+    document = { "Album/Icons/Icon_Document" },
+    passcode = { "Album/Icons/Icon_Passcode_Owend" },
+    exospine = { "Equip/ExospineFocus", "Item/Scan/scan_exospine" },
+    gear = { "Equip/GearFocus", "Item/Scan/scan_gear" },
+    bodycore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
+    betacore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
+    weaponcore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
+    dronecore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
+    tumblercore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
+    box = { "Map/Pin/Icon_Pin_Box" },
+    chest = { "Map/Pin/Icon_Pin_Puzzle" },
 }
 M.BY_CAT = BY_CAT
 
+-- Quanto do quadrado da textura o desenho ocupa (maior lado, 0..1), medido em screenshots com
+-- devcmds/preview_icons.lua (2026-12-06). Serve para todos ficarem do mesmo tamanho visível.
+local FIT = {
+    ["Album/Icons/Icon_Character"] = 0.63,
+    ["Item/Icon_Can_s"] = 0.70,
+    ["Album/Icons/Icon_Memory"] = 0.68,
+    ["Album/Icons/Icon_Document"] = 0.65,
+    ["Album/Icons/Icon_Passcode_Owend"] = 0.47,
+    ["Equip/ExospineFocus"] = 0.75,
+    ["Equip/GearFocus"] = 0.68,
+    ["WorkShop/DroneCore_Tree"] = 0.87,
+    ["Map/Pin/Icon_Pin_Box"] = 0.47,
+    ["Map/Pin/Icon_Pin_Puzzle"] = 0.42,
+    ["Item/Scan/scan_can"] = 1.0, -- os scan_* são um quadrado preto cheio
+    ["Item/Scan/scan_exospine"] = 1.0,
+    ["Item/Scan/scan_gear"] = 1.0,
+    ["Item/Scan/scan_core"] = 1.0,
+}
+-- Tamanho visível de todo ícone, como fração do tamanho-base do pino.
+M.VISIBLE = 0.68
+
 -- Estes já têm cor própria (azul dos pinos do mapa): pintar por cima mistura as cores.
-local NATIVE = { box = true, chest = true }
+local NATIVE = { ["Map/Pin/Icon_Pin_Box"] = true, ["Map/Pin/Icon_Pin_Puzzle"] = true }
 
 local cache = {}       -- caminho relativo -> textura | false
 local ok = nil         -- nil: ainda não tentou; true: ícones ligados; false: sem ícones
@@ -59,6 +80,15 @@ local function find(rel)
     return v or nil
 end
 
+-- Primeira textura disponível da categoria: (textura, caminho) ou nil.
+local function pick(cat)
+    for _, rel in ipairs(BY_CAT[cat] or BY_CAT.outfit) do
+        local t = find(rel)
+        if t then return t, rel end
+    end
+    return nil
+end
+
 -- true se os ícones podem ser usados agora. Barato depois da primeira vez.
 function M.ready()
     if ok then return true end
@@ -67,12 +97,16 @@ function M.ready()
     cache[SENTINEL] = nil
     if find(SENTINEL) then
         ok = true
-        local missing = {}
-        for _, rel in pairs(BY_CAT) do if not find(rel) and not missing[rel] then missing[rel] = true end end
-        if not find(M.TILE) then missing[M.TILE] = true end
-        local list = {}
-        for rel in pairs(missing) do list[#list + 1] = rel end
-        log("ícones do jogo: ligados%s", #list > 0 and (" (faltando: " .. table.concat(list, ", ") .. ")") or "")
+        local notes = {}
+        local cats = {}
+        for cat in pairs(BY_CAT) do cats[#cats + 1] = cat end
+        table.sort(cats)
+        for _, cat in ipairs(cats) do
+            local _, rel = pick(cat)
+            if not rel then notes[#notes + 1] = cat .. " sem ícone"
+            elseif rel ~= BY_CAT[cat][1] then notes[#notes + 1] = cat .. " usa " .. rel end
+        end
+        log("ícones do jogo: ligados%s", #notes > 0 and (" (" .. table.concat(notes, "; ") .. ")") or "")
     else
         ok = false
         log("ícones do jogo: não carregados (tentativa %d de %d), ficam os losangos", tries, MAX_TRIES)
@@ -83,18 +117,20 @@ end
 -- Textura da categoria, ou nil (aí vale o losango colorido).
 function M.texture(cat)
     if not ok then return nil end
-    local rel = BY_CAT[cat] or BY_CAT.outfit
-    return find(rel)
+    return (pick(cat))
 end
 
-function M.tile()
-    if not ok then return nil end
-    return find(M.TILE)
+-- Fator de tamanho do widget para que o desenho tenha VISIBLE do tamanho-base.
+function M.scale(cat)
+    if not ok then return 1 end
+    local _, rel = pick(cat)
+    return M.VISIBLE / (rel and FIT[rel] or 0.68)
 end
 
 -- Cor para pintar o ícone: a da categoria, ou branco para os que têm cor própria.
 function M.tint(cat, color)
-    if NATIVE[cat] then return { R = 1, G = 1, B = 1, A = 1 } end
+    local rel = ok and select(2, pick(cat))
+    if rel and NATIVE[rel] then return { R = 1, G = 1, B = 1, A = 1 } end
     return { R = color[1], G = color[2], B = color[3], A = 1 }
 end
 

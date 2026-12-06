@@ -47,6 +47,7 @@ local tracker = dofile(scriptDir .. "tracker.lua")
 local savefile = dofile(scriptDir .. "savefile.lua")
 local ui = dofile(scriptDir .. "ui.lua")
 local mappins = dofile(scriptDir .. "mappins.lua")
+local live = dofile(scriptDir .. "live.lua")
 
 -- Mundo atual -----------------------------------------------------------------
 
@@ -245,6 +246,27 @@ LoopAsync(1000, function()
     return false
 end)
 
+-- Ao vivo: estado dos objetos perto de você, 10 vezes por segundo, no game thread (anda também
+-- com o jogo pausado, lendo um documento). Só leituras (live.lua).
+local okL = live.init({ tracker = tracker, log = log })
+log("ao vivo: %s", okL and "ok" or "classe SBZoneEnvActor não encontrada")
+if okL then
+    local liveBusy, liveErr = false, 0
+    LoopAsync(100, function()
+        if liveBusy then return false end
+        liveBusy = true
+        ExecuteInGameThread(function()
+            local ok, err = pcall(function() live.tick(getPc(), current.worldAlias and byWorld[current.worldAlias] and current.worldAlias or nil) end)
+            if not ok then
+                liveErr = liveErr + 1
+                if liveErr <= 5 then log("ao vivo: erro: %s", tostring(err)) end
+            end
+            liveBusy = false
+        end)
+        return false
+    end)
+end
+
 RegisterKeyBind(Key.F6, function()
     shared.enabled = not shared.enabled
     log("bússola e pins: %s", shared.enabled and "ligados" or "desligados")
@@ -261,7 +283,7 @@ end)
 -- Ferramentas de desenvolvimento ------------------------------------------------
 
 if readFile("dev.txt") then
-    local env = setmetatable({ writeFile = writeFile, log = log, db = db, tracker = tracker, ui = ui, shared = shared, current = current, scriptDir = scriptDir, outDir = outDir, getPc = getPc }, { __index = _G })
+    local env = setmetatable({ writeFile = writeFile, log = log, db = db, tracker = tracker, ui = ui, live = live, shared = shared, current = current, scriptDir = scriptDir, outDir = outDir, getPc = getPc }, { __index = _G })
     local busy = false
     LoopAsync(1000, function()
         if busy then return false end

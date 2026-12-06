@@ -10,8 +10,8 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
 - **Working and deployed (on `feat/all-collectibles`):** all collectibles.
   - Compass bar at the top of the HUD (`ui.lua`) and pins on the in-game world map
     (`mappins.lua`), coloured per category.
-  - Collected state from the save file on disk (`savefile.lua`) plus live hooks
-    (`tracker.lua`).
+  - Collected state from the save file on disk (`savefile.lua`) plus live reads of nearby
+    objects' state (`live.lua`, since 2026-12-06; the old live hooks never fired).
   - Data from `collect_db.lua` (696 markers in 13 worlds).
   - Session 1 (outfits only): the user loved the map pins ("Exatamente isso que eu queria").
 - **Next, decided by the user on 2026-12-06** (verbatim: "use os icones do proprio game
@@ -20,9 +20,29 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
      ENGINE notes §8). On the map: hot-loaded and checked with screenshots (icons, legend
      position). Compass: checked after a restart (log `ícones do jogo: ligados`, screenshot). Our
      own PNGs only if the game's icons ever fail.
-  2. **Then bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and
-     probably Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
-     `Map/Pin/Icon_Pin_Monster` (loaded).
+  2. **User feedback on the icons, 2026-12-06** (verbatim, abridged): "tamanhos meio
+     inconsistentes ... a caixa de itens ficou bem pequenininha", "não gostei dessa borda preta
+     ... deixa só o ícone", "só mostrar o texto do coletável se eu passar o cursor em cima",
+     "peguei o foguete para colônia e não sumiu nem do mapa nem da bússola".
+     - ✅ No backing; every icon scaled to the same visible size (`icons.lua` FIT/scale). New
+       textures without the baked black square for can, exospine, gear and cores. Compass checked
+       with a screenshot after a restart.
+     - ✅ (deployed, **map not checked in game yet**) Map names only on hover, from
+       `PointerPosition` (MAP-WIDGET, "The map pointer and hover").
+     - ✅ (deployed, **not checked with a pickup yet**) Live detection: `live.lua` reads
+       `StateTagName` of nearby marker objects 10×/s. Cause of the bug: the RPC hooks never
+       fire, so a pickup showed up only at the next save (HISTORY 19).
+     - The investigation crashed the game once (native hooks on engine sound functions,
+       HISTORY 20). Never again: ENGINE notes §2.
+  3. **Next steps, in this order** (user, 2026-12-06: "deixa esse do som pra depois ... depois do
+     resto que é mais importante"):
+     1. Check in game: hover names on the map; a pickup disappearing at once (log
+        `objeto mudou (ao vivo)` / `pego ao vivo`).
+     2. **Bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and probably
+        Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
+        `Map/Pin/Icon_Pin_Monster` (loaded).
+     3. **Later: the game's hover sound on our map pins.** Candidate: call `map:IconHover()` /
+        `map:IconUnHover()` from the map Tick (MAP-WIDGET). Do not hook engine sound functions.
 - **In progress:** extending everything to *all* collectibles.
   - The data side is done. `node tools/build-collect-db.js` generates
     `OutfitPins/scripts/collect_db.lua` with 696 markers across 13 worlds. Each marker has a
