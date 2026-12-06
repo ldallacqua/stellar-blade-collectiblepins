@@ -1,8 +1,9 @@
 -- OutfitPins tracker: sabe o que você já pegou, o que está indisponível agora e onde cada
 -- objeto está de verdade.
---   * Lê o save que o jogo mantém em memória: conquistas (Acquire_Item_* = item obtido,
---     Ach_Album_Unlock_* = registro lido: documento, pen drive, senha), inventário e o estado
---     de cada objeto do mundo (aberto, fechado, desligado, desativado) com a posição real dele.
+--   * Lê o save: conquistas (Acquire_Item_* = item obtido, Ach_Album_Unlock_* = registro lido:
+--     documento, pen drive, senha), inventário e o estado de cada objeto do mundo (aberto,
+--     fechado, desligado, desativado) com a posição real dele. A fonte principal é o arquivo
+--     no disco (savefile.lua → applySave); a leitura em memória (scanList) é só reserva.
 --   * Ao vivo: intercepta as chamadas do jogo quando um item entra no inventário e quando um
 --     objeto do mundo muda de estado.
 --   * Guarda o que viu em out/collected.txt para não depender da memória: o save completo só
@@ -299,6 +300,45 @@ function M.scanList(list)
     end
     persist()
     return countFacts() - before, string.format("%s; %.0f ms", table.concat(report, "; "), (os.clock() - t0) * 1000), full
+end
+
+-- Save no disco ---------------------------------------------------------------------
+
+-- Fatos lidos do arquivo do save por savefile.lua (mesmas regras de scanOne). Itens, registros
+-- e objetos abertos só se acrescentam (o que foi pego ao vivo e ainda não gravado continua);
+-- estado, desativação e posição dos objetos seguem o save.
+function M.applySave(facts)
+    local before = countFacts()
+    local c = { item = 0, alb = 0, seen = 0, open = 0, off = 0 }
+    for a in pairs(facts.items) do M.markItem(a, "save"); c.item = c.item + 1 end
+    for a in pairs(facts.ach) do
+        if wantAch[a] then M.markAch(a, "save"); c.alb = c.alb + 1 end
+    end
+    for name, e in pairs(facts.env) do
+        local list = byName[name]
+        if list then
+            c.seen = c.seen + 1
+            local isOff = e.act == "ESBObject_Disable" or e.act == ESB_OBJECT_DISABLE
+            for _, m in ipairs(list) do
+                if e.state ~= "" then setEnvState(m.id, e.state) end
+                if e.dropped then c.open = c.open + 1; M.markEnv(m.id, "save") end
+                if e.act ~= nil and (disabled[m.id] == true) ~= isOff then
+                    disabled[m.id] = isOff or nil; dirty = true
+                end
+                if isOff then c.off = c.off + 1 end
+                local l = e.loc
+                if l and (m.x ~= l[1] or m.y ~= l[2] or m.z ~= l[3] or not m.fromSave) then
+                    m.x, m.y, m.z, m.fromSave = l[1], l[2], l[3], true
+                    dirty = true
+                end
+            end
+        end
+    end
+    persist()
+    local s = facts.stats or {}
+    return countFacts() - before, string.format(
+        "item=%d reg=%d env=%d marcadores=%d abertos=%d desativados=%d; análise %.0f ms",
+        c.item, c.alb, s.env or 0, c.seen, c.open, c.off, s.ms or 0)
 end
 
 -- Instalação ----------------------------------------------------------------------

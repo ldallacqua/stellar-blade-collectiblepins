@@ -118,14 +118,33 @@ rate limit.
   (`{SaveSlotName, SaveObjectType, SaveGameObject}`). Probed while idle in a world
   (`devcmds/probe_savemgr.lua`, 2026-12-06): the list was **empty**. The manager does not keep
   the save around and offers no way around the timing window.
-- An alternative not tried: parse the save **file** (`%LOCALAPPDATA%\SB\Saved\SaveGames\
-  <SteamID64>\StellarBladeSave00.sav`, ~3.4 MB GVAS) from Lua. It involves no engine objects
-  and no crash risk, and it is updated on every save. Open problems:
-  - finding the `<SteamID64>` folder without listing directories (`io.popen` would flash a
-    console window);
-  - parsing ~3.4 MB without holding the Lua lock for long, since hooks on the game thread wait
-    for it. Use `string.find` with plain search, or split the work across ticks.
-  - `tools/debug/savestate.js` shows what to extract.
+- **The in-memory read is unreliable** (2026-12-06, new code in game):
+  - after Continue from the Lobby, only the stub `SBSaveGame_2147482636` existed (`env=18`), at
+    12 s and again at ~40 s;
+  - the phone-call autosave was not seen by the 1 s context polling, so it is shorter than 1 s.
+- **Since 2026-12-06 the mod reads the save FILE** (`savefile.lua`). The in-memory read is only a
+  fallback, for when the file is not found.
+  - Path: `%LOCALAPPDATA%\SB\Saved\SaveGames\<SteamID64>\StellarBladeSave00.sav` (~3.4 MB). The
+    folder is found without listing directories: `SaveGames\steam_autocloud.vdf` holds
+    `"accountid" "<N>"`, and SteamID64 = 76561197960265728 + N. **Never log or commit the path
+    or the id.**
+  - The file starts with `EVAS`, then a normal `GVAS` header. `PlayTime` and `DateTime` are
+    about 200 KB before the end, so the last 256 KB change on every save.
+  - Parsing: `string.find(data, Name..Type, init, true)` for the exact FString pairs of the 8
+    properties that matter, then `string.unpack` right after them (value layouts in the comments
+    of `savefile.lua`, same as `savestate.js`). 6156 events, sorted by position, then a small
+    state machine. Measured in game: read 6–10 ms, parse 18 ms in total, longest step 10 ms.
+  - **Sharing risk:** UE4 opens the save for writing with share mode 0. If our handle is open at
+    that moment, the game's save fails. So the mod opens the file for only about 0.3 ms every
+    5 s (size + last 256 KB). It reads the whole file only after the size or tail changed and
+    then stayed the same for one more probe. While the game is writing, our open fails and we
+    retry later.
+  - The same object name can appear in several zones (41 names in the test save). Only one
+    marker is affected: `DED20_EnvS_046` has one entry with a position and one at 0,0,0. The
+    entry with a real position wins.
+  - Verified: `devcmds/test_savefile.lua` gives the same lines as `savestate.js`, except extra
+    positions of duplicate non-marker names. It also gives Xion 42 / 25 / 2, the same as
+    `donecheck.js`.
 
 ## 8. Widgets: construction recipes that work
 

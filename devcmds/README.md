@@ -15,6 +15,7 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `probe_savemgr.lua` | Lists `GameInstance.SaveObjectManager.SaveObjectList`. It was empty when idle (2026-12-06) | Safe; aborts during load/save |
 | `probe_enum.lua` | Numeric values of `ESBObjectState` (None 0, Enable 1, Disable 2) | Safe |
 | `test_labels.lua` | Pure-Lua test of `labels.lua`: a name for every marker, no tag or passcode leaks → `out\test\labels.tsv` | Safe |
+| `test_savefile.lua` | Pure-Lua test of `savefile.lua` on a copy of the save in `out\test\copy.sav`: same lines as `savestate.js` → `out\test\savefile_state.txt`, then watcher + `tracker.applySave` counts per world. Never prints the save path | Safe |
 | `test_tracker.lua` | Pure-Lua test of `tracker.lua` + `collect_db.lua` loaded from `out\test\`, with a state file. No hooks, no game objects | Safe |
 | `probe_text.lua` | Text and string-table experiments | Safe |
 | `probe_save.lua` | Reads the in-memory save step by step, logging each step to `out/probe.txt` first | Only in the save window (~9–20 s after entering a world) |

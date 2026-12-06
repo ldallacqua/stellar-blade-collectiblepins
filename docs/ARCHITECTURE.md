@@ -4,6 +4,7 @@
 main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   markers per world
    │                    labels.lua     names and colours per category
    │                    tracker.lua    collected state
+   │                    savefile.lua   reads the save file on disk → tracker.applySave
    │                    ui.lua         compass (HUD)
    │                    mappins.lua    map pins
    └── shared table: { enabled, maxShown, log, name(m), category(m), word(cat), color(cat),
@@ -19,7 +20,12 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
   `PlayerController:GetWorld():GetFullName()` → path → `db.worlds[path]` alias.
 - **PlayerController:** cached. It comes from `RegisterInitGameStatePostHook` +
   `GameplayStatics:GetPlayerController(gs, 0)`. `FindFirstOf` is a fallback at most every 60 s.
-- **Save read timing** (see ENGINE notes §7):
+- **Save file** (main source of collected state, since 2026-12-06): `savefile.watcher` driven by
+  a `LoopAsync(500)`. One step per call: a probe every 5 s, or the next step of a parse in
+  progress. Results go to `tracker.applySave` and the log line `save no disco: +N novos [...]`.
+  When a save/load context ends, `saveWatch.poke()` probes at once.
+- **In-memory save read**: only while the file has not been read (`saveWatch.ok()` is false),
+  e.g. when the file is not found. Its timing (see ENGINE notes §7):
   - `SCAN_AFTER = 9` s after entering a world, plus `IDLE_BEFORE_READ = 3` s with no load/save
     context.
   - Then `FindAllOf("SBSaveGame")` → `tracker.scanList`.
@@ -83,6 +89,10 @@ rules in Node for offline checks; keep the two in sync.
     - `bDropedReward` → opened;
     - `EnvActivate` (enum byte; 2 = Disable) → disabled;
     - `ActorLocation` → position, unless the state is `Off`.
+- **Save file facts** (`applySave(facts)`, from `savefile.lua`): the same rules as `scanOne`.
+  Items, records and opened objects are only added, so something picked up live and not yet
+  saved stays. State, disabled and position follow the save. Returns the number of new facts and
+  a report.
 - **Live hooks:**
   - `ServerRequest_ItemBucketItemAdd` → `markItem`. If the item is a loose pickup within 15 m of
     the player, that marker is opened too.
@@ -104,6 +114,24 @@ rules in Node for offline checks; keep the two in sync.
 - `init(opts)`: index and load, with no hooks. The dev test uses it with `opts.file`.
   `install(opts)` = `init` + hooks + the persist loop.
 - `contextSaves()`: the cheap check of the PC's load/save context pointers.
+
+## savefile.lua
+
+Reads `StellarBladeSave00.sav` from disk. It touches no game objects. Details and measurements:
+ENGINE notes §7.
+
+- `path()`: `%LOCALAPPDATA%\SB\Saved\SaveGames\` + SteamID64 from `steam_autocloud.vdf`. Never
+  log the path.
+- `probe(p)`: size and the last 256 KB, with the file open for about 0.3 ms.
+- `parse(d, yield)`: plain `string.find` for 8 exact Name+Type pairs, events sorted by position,
+  same state machine as `tools/debug/savestate.js`. Keep the two in sync. Calls `yield` between
+  steps. Returns `{ items, ach, env, stats }`.
+- `valid(d, facts)`: a `GVAS` header, > 100 achievements and > 100 env entries.
+- `watcher(opts)`: `tick()` does one step. Every 5 s it probes. When the size or tail has
+  changed and then stays the same for one more probe, it reads the file, and the parse runs as a
+  coroutine, one step per tick. Then `opts.apply(facts)`. `poke()` probes on the next tick.
+  `ok()` is true once a save was parsed.
+- Tested by `devcmds/test_savefile.lua`.
 
 ## ui.lua (compass)
 

@@ -42,6 +42,7 @@ if not (okDb and type(db) == "table" and type(db.markers) == "table") then
 end
 local labels = dofile(scriptDir .. "labels.lua")
 local tracker = dofile(scriptDir .. "tracker.lua")
+local savefile = dofile(scriptDir .. "savefile.lua")
 local ui = dofile(scriptDir .. "ui.lua")
 local mappins = dofile(scriptDir .. "mappins.lua")
 
@@ -111,6 +112,25 @@ local shared = {
 -- Inicialização ---------------------------------------------------------------
 
 tracker.install({ log = log, outDir = outDir, markers = db.markers, getPc = getPc })
+
+-- Fonte principal do que já foi pego: o arquivo do save no disco (savefile.lua). Uma etapa a
+-- cada meio segundo, fora do jogo: olhada a cada 5 s, leitura e análise só quando o arquivo
+-- mudou. Não toca em objetos do jogo.
+local SAVE_TICK = 0.5
+local saveWatch = savefile.watcher({
+    log = log,
+    tickSeconds = SAVE_TICK,
+    apply = function(facts)
+        local added, report = tracker.applySave(facts)
+        log("save no disco: +%d novos [%s, etapa mais longa %.0f ms]", added, report, facts.stats.longest or 0)
+    end,
+})
+local saveWatchErr = false
+LoopAsync(math.floor(SAVE_TICK * 1000), function()
+    local ok, err = pcall(saveWatch.tick)
+    if not ok and not saveWatchErr then saveWatchErr = true; log("save no disco: %s", tostring(err)) end
+    return false
+end)
 local okU, errU = pcall(function() ui.install(shared) end)
 log("bússola: %s", okU and "ok" or tostring(errU))
 local okM, errM = pcall(function() mappins.install(shared) end)
@@ -129,6 +149,8 @@ local function describePlayer()
     return string.format("%s %s zona=%s mundo=%s", tostring(current.worldPath), pos, zone, tostring(current.worldAlias))
 end
 
+-- Leitura do save em MEMÓRIA: só quando o arquivo do save não foi encontrado ou ainda não foi
+-- lido (saveWatch.ok()). Ela costuma achar só um esboço; o arquivo é o caminho principal.
 -- Quando ler o save. O save completo só existe por uns 20 s depois de entrar no mapa (o jogo
 -- o descarta na limpeza de memória seguinte: a 18-19 s ainda estava lá, a 22 s não), e lê-lo
 -- enquanto o jogo ainda mexe nele derruba o jogo (a 3 s do menu e a 6 s da entrada no mapa;
@@ -199,13 +221,14 @@ LoopAsync(1000, function()
                     log("save: jogo carregando/gravando (%d s no mapa)", os.time() - worldEnteredAt)
                 else
                     log("save: jogo livre (%d s no mapa, ocupado por %d s)", os.time() - worldEnteredAt, os.time() - ctxSince)
-                    if not fullSinceLobby and not armed then
+                    saveWatch.poke() -- o arquivo deve ter mudado: olha já
+                    if not fullSinceLobby and not armed and not saveWatch.ok() then
                         armed = true
                         log("save: nova tentativa de leitura depois da gravação")
                     end
                 end
             end
-            if not armed then return end
+            if not armed or saveWatch.ok() then return end
             if os.time() - worldEnteredAt < SCAN_AFTER then return end
             if busy then idleSince = nil; return end
             idleSince = idleSince or os.time()

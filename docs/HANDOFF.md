@@ -1,6 +1,7 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (second session, by Claude: steps 1–4 done; step 5 = in-game test is next).
+Last updated: 2026-12-06 (second session, by Claude: steps 1–4 done and deployed; step 5, the in-game
+test, is in progress; the save is now read from the file on disk).
 
 Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
@@ -27,9 +28,12 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
   4. ✅ Category colours in the compass and on the map. On the map, labels show only when zoomed,
      boxes and chests are small and unlabeled, and a legend lists the counts. The
      `mappins.lua:51` nullptr error is guarded. See step 4 below. Not deployed yet.
-- **Not done yet:**
-  5. Test in game. This needs a game restart: **ask the user first** and suggest saving at a
-     camp. Nothing from steps 2–4 runs until then.
+- **In progress:**
+  5. Test in game. Steps 1–4 are deployed and running. The compass and the map pins work with all
+     categories. Found in the test: the in-memory save read never finds the full save, so
+     quest-gated objects showed as available. **Fix: `savefile.lua` reads the save file on
+     disk** (step 5a below). Committed and tested through the dev channel; **not deployed yet**.
+     Deploying needs a game restart.
 
 ## 1. The user's latest request (verbatim, PT-BR)
 
@@ -51,19 +55,18 @@ and probably fishing spots, which are unclear but treated as excluded.
 
 - The repo is cloned at `C:\dev\stellar-blade-outfitpins`. Session 1 worked in a temporary app
   folder; do not look for it.
-- The game is running in Xion, still with the session-1 code (outfit-only, hot-loaded
-  `mappins.lua`).
+- The game is running in Xion with the step 1–4 code (deployed 2026-12-06 02:46 UTC). The
+  save-file code (step 5a) is not deployed yet.
 - Session 2 left these files in the mod's `out/` folder:
   - `name_keys.tsv` and `names_collect.tsv`. `sync-raw.ps1` copies the second one into
     `data/raw/`.
-  - `out/test/`: copies of the modules and `test_state.txt` (the user's progress) for
-    `devcmds/test_tracker.lua`. Delete `out/test/` when it is no longer needed.
+  - `out/test/`: copies of the modules, `test_state.txt` and `copy.sav` (both are the user's
+    progress) for `devcmds/test_tracker.lua` and `test_savefile.lua`. Delete `out/test/`
+    when it is no longer needed.
 - **Dev mode is ON.** `Mods/OutfitPins/out/dev.txt` exists. Leave it on while developing. Turn it
   off at the end by deleting `dev.txt` and tell the user.
-- Deployed `scripts/` are the session-1 versions. Not deployed yet:
-  - `collect_db.lua`;
-  - the new `tracker.lua`;
-  - the `main.lua` save-timing change.
+- Deployed `scripts/`: the step 1–4 versions. Not deployed yet: `savefile.lua` and the
+  `tracker.lua` / `main.lua` changes of step 5a.
 - The mod's `out/` folder in the game directory also holds every raw dump. Copy them into
   `data/raw/` with `tools/sync-raw.ps1` before running the builders. This includes the new
   `tbl_AlbumTable.tsv`, `tbl_AchievementTable.tsv` and the matching `rows_*.txt`.
@@ -288,7 +291,45 @@ The original plan follows for reference.
 - Optional, then ask the user: a key (e.g. F8) to hide plain boxes and chests, which are the most
   numerous.
 
-### Step 5: test in game
+### Step 5: test in game (in progress)
+
+Results so far (2026-12-06, Xion, step 1–4 code):
+- Log: `carregado: 696 marcadores em 13 mundos (collect_db.lua)`, `mundo: ... -> Xion (69
+  marcadores)`, `pins do mapa: ligados`. No `raiz do mapa é` line, so the legend was built. No
+  errors.
+- The user's screenshots: the compass shows category colours and names (e.g.
+  `Lata: O Americano Machinetta`), header `Colecionáveis aqui: 63 (+4 indisponíveis)`. The map
+  shows all pins in colour.
+- **Problem:** `save em memória (12 s no mapa): ... env=18 ... (sem save completo)`. After
+  Continue only the stub exists. A manual `FindAllOf` at ~40 s found only the stub too. The
+  phone-call autosave was not seen by the context polling. Without the save read, 21
+  quest-gated objects show as available, e.g. the 4 vending-machine cans
+  `Xion_10_EnvS_182..185`. They are at one spot, so their compass pins overlap, and the user
+  saw "only the can".
+- User feedback on the compass: pins appear and disappear while walking. Cause: it shows the 4
+  nearest collectibles, and that set changes as you move. Possible improvements, to discuss: merge
+  pins at the same spot, show more pins.
+
+#### Step 5a: read the save file ✅ written and tested, not deployed
+
+- `savefile.lua` (see ARCHITECTURE and ENGINE notes §7) + `tracker.applySave` + the watcher
+  loop in `main.lua`. The in-memory read now runs only if the file was not read.
+- `devcmds/test_savefile.lua`, on a copy of the 23:52 save, in the game's Lua:
+  - same lines as `savestate.js`, except extra positions of duplicate non-marker names;
+  - read 6–10 ms, parse 18 ms, longest step 10 ms; a truncated save is rejected;
+  - watcher + tracker from a clean state: Xion 42 missing / 25 unavailable / 2 done, the same as
+    `donecheck.js`.
+- **Next:** deploy (`tools/deploy.ps1`), restart the game (only right after the user saved), then
+  check:
+  - the log has `save no disco: encontrado` and `save no disco: +N novos [...]` a few seconds
+    after the mod loads, and no `save em memória` line;
+  - the compass header in Xion: `Colecionáveis aqui: 42 (+25 indisponíveis)`, if the user has
+    collected nothing new since 23:52;
+  - after a save at a camp, a new `save no disco` line.
+- Then the rest of step 5: a map screenshot for the legend, the user picks up a document or can,
+  and the compass feedback.
+
+Original checklist:
 
 The user is in **Xion**. The current database has there: about 30 documents, 8 cans, 5 memory
 sticks, 8 outfits, 6 gear, plus boxes and chests.
@@ -331,8 +372,9 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
       the context timings are now logged.
     - **In step 5, check the log lines `save: jogo carregando/gravando`, `save: jogo livre` and
       `save em memória (N s no mapa)`.**
-    - If reads keep missing, consider parsing the save file (ENGINE notes §7). Do not shorten
-      the idle wait without evidence: reading during a load/save crashed the game.
+    - Reads kept missing in step 5, so the mod now parses the save file (step 5a). Do not
+      shorten the idle wait of the memory fallback without evidence: reading during a
+      load/save crashed the game.
   - **`mappins.lua:51` error.** `Tried calling a member function but the UObject instance is
     nullptr`, in `build` → `AddChildToOverlay`, from the map tick. `pcall` caught it.
     Guarded in step 4 (`iconHost()`). Confirm in step 5 that it is gone.
