@@ -73,6 +73,30 @@ boxes. These are baseline observations.
   could not be located after the test restart. The corresponding collected cache
   still existed and the user was informed.
 
+## Enemy reward investigation
+
+`devcmds/dump_reward_sources.lua` reads selected columns of the loaded EventSpawnTable,
+CharacterTable and SpawnGroupRuleTable, one column per game-thread call. The raw tables
+stay outside git. This yielded 3,608 event spawn rows, 644 character rows and 20 group rules.
+
+- Join EventSpawnTable.CharacterAlias to CharacterTable.RewardGroupAlias when the spawn row
+  has no RewardGroup override. The stages use SpawnPointName in the level harvest and ZoneAlias
+  to find a world position. There are repeat/test spawns and duplicate encounter actors, so
+  use the concrete story spawn rather than treating every row as a separate reward.
+- The relevant drops are in the World bucket and have the Save override. A defeat and a
+  claimed item are distinct events. ZoneNpcStorageList in the save contains EventSpawnId,
+  CharacterDataAlias and LifeState. The WorldEventItemMap had only authored EventItemTable
+  pickups in the Xion test save, not enemy rewards. Investigate SpawnPocketArray in the
+  save and the actual SBItem actor before and after collecting the reward.
+- All sampled Xion characters reported zero for BroadcastSpawnInfo.EventSpawnId in the
+  running game. The field is useful for investigating other spawns, but do not assume
+  that it supplies a usable runtime ID in single player.
+- For the next test, copy the stable save when the user reports arriving in Terras Áridas
+  (`WasteLandA`) and put it beside the Xion reference, under `Mods/OutfitPins/out/test-base/`.
+  Preserve both references. Capture an intact encounter, then the drop on the ground,
+  then the pickup. WLA_10_E_CharS_137 and WLA_10_E_CharS_138 provide module examples.
+  This is still under investigation and the mod has no new enemy reward pins deployed.
+
 ## 0. TL;DR
 
 - **Working and deployed (on `feat/all-collectibles`):** all collectibles.

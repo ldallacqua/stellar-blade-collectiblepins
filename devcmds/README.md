@@ -8,6 +8,7 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | File | What it does | Safety |
 |---|---|---|
 | `dump_album.lua` | Dumps AlbumTable + AchievementTable (columns + row names). **Template for safe table dumps** (no LoadAsset). | Safe, ~2 s freeze |
+| `dump_reward_sources.lua` | Exports the selected spawn, character and spawn-group columns to `out/tbl_*.tsv` in small steps | Read-only; uses loaded tables in a stable world |
 | `dump_tables.lua` | Dumps the main tables | Has a `LoadAsset` fallback: use only in a world, idle, or remove the fallback |
 | `dump_more.lua` | More tables (quests, gifts, achievement…) | **Has LoadAsset**; never run while loading. Probably the probe that crashed once. |
 | `names.lua`, `names2.lua` | Item names from ItemStringTable, current language + English | Safe |
