@@ -48,6 +48,25 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
         - Hover names on the map work at zoom 1, but after a zoom change they followed the old
           positions. Fixed (formula from `ScaleBox_Marker.RenderTransform`, MAP-WIDGET) and
           hot-loaded, **not yet re-tested**.
+        - Third round (after the hot-loaded fixes), user report and what the log/tracker showed:
+          - "a lata que eu peguei ainda tá mostrando, a fada": the can is `Xion_10_EnvS_103`
+            (`Can_003`). Right after, the tracker had `Can_003` owned and `isDone = true`, so
+            it should be hidden now (the save probably confirmed it after the user looked).
+            No `Sumiu` line was logged: the can's actor did not vanish within 10 m, or it had
+            not been indexed. **Open:** find what a can's actor does on pickup (log every
+            `StateTagName` change and `IsValid` of the nearest can each tick, any distance).
+          - "peguei um documento novo. Sumiu na hora" ✅ (documents work).
+          - "o baú que eu peguei antes dos seus fix ainda mostra": not investigated (the earlier
+            "baú" was the gear box `Xion_10_EnvS_048`, which is done; this may be another one).
+          - "peguei uma caixa de suprimentos. Não sumiu na hora": the only live change logged was
+            the puzzle chest `Xion_10_EnvS_132` (cat chest, `states = {Open}`):
+            `Close -> On -> Close -> WaitPuzzle` at 1 m. None of these is "Open", so nothing was
+            marked. Either the user opened a box whose actor was not indexed, or boxes do not
+            pass through `Open` while the player is near. **Open:** log all live changes of
+            boxes/chests (no radius, no done filter) while the user opens one, and check
+            `envactors.txt` (`devcmds/probe_envactors.lua`) before and after.
+          - The saves logged right after showed `+0 novos` (item=68, abertos=56): the save had
+            not caught the box yet either.
      2. **Bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and probably
         Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
         `Map/Pin/Icon_Pin_Monster` (loaded).
