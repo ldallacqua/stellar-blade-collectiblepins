@@ -1,0 +1,123 @@
+# Development workflow
+
+Paths below use placeholders:
+- `GAME` = `<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64`;
+- `MOD` = `GAME\ue4ss\Mods\OutfitPins`.
+
+On the original machine `<SteamLibrary>` is `C:\Program Files (x86)\Steam`.
+
+## Deploy
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\deploy.ps1            # copies OutfitPins\scripts\*.lua to MOD\scripts
+powershell -ExecutionPolicy Bypass -File tools\deploy.ps1 -Game "D:\SteamLibrary\steamapps\common\StellarBlade\SB\Binaries\Win64"
+```
+
+- UE4SS loads mods at game start.
+- To pick up changes, either restart the game (ask the user first) or hot-load through the dev
+  channel.
+- `MOD\..\mods.txt` must contain `OutfitPins : 1`.
+
+Launch and kill. Kill only with the user's OK, since it loses unsaved progress:
+
+```powershell
+Start-Process "steam://rungameid/3489700"
+Get-Process SB-Win64-Shipping, SB, crs-handler -ErrorAction SilentlyContinue | Stop-Process -Force -Confirm:$false
+```
+
+## The in-game dev channel
+
+1. Create `MOD\out\dev.txt`, with any content, and (re)start the game. The log shows
+   `modo de desenvolvimento ligado`, and `out\cmd_ready.txt` is written.
+2. Write Lua to `MOD\out\cmd.lua`. Within about 1 s it is executed in the game thread and deleted.
+   Output goes to `MOD\out\cmd_result.txt`.
+3. Inside the command you have:
+   - `out(...)`, which writes a result line;
+   - `log(fmt, ...)`, which writes to UE4SS.log;
+   - `writeFile(name, text[, mode])`, relative to `out\`;
+   - `db`, `tracker`, `ui`, `shared`, `current`, `scriptDir`, `outDir`, `getPc()`;
+   - all UE4SS globals (`StaticFindObject`, `FindAllOf`, `RegisterHook`, `FName`…).
+4. Bash pattern:
+
+   ```bash
+   rm -f "$MOD/out/cmd_result.txt"; cp mycmd.lua "$MOD/out/cmd.lua"
+   for t in $(seq 1 30); do sleep 1; [ -f "$MOD/out/cmd_result.txt" ] && break; done; cat "$MOD/out/cmd_result.txt"
+   ```
+
+5. The command runs from `ExecuteInGameThread`, so **do not touch widgets in it**. It is fine to
+   register a hook that touches widgets in its tick.
+
+**Hot-loading a module:**
+
+```lua
+local m = loadfile(scriptDir .. "mappins.lua")()
+m.install(shared)
+m.attach(getPc())
+```
+
+- Hooks from previously loaded copies stay registered. Use the `_G` indirection pattern, or
+  neutralize the old copy with `debug.setupvalue`.
+- Widgets the old copy created stay in the tree. Remove them from the end with `RemoveChildAt`;
+  see `devcmds/clean_map_overlays.lua`.
+
+**Turn dev mode off** when finished: delete `MOD\out\dev.txt`.
+
+Ready-made commands are in `devcmds/`; see its README for which ones are safe.
+
+## Logs
+
+- `GAME\ue4ss\UE4SS.log` holds the mod's lines (`[OutfitPins] ...`), hook registrations, and Lua
+  errors.
+- Useful lines:
+  - `carregado: N marcadores em M mundos`;
+  - `mundo: <path> -> <alias> (N marcadores)`;
+  - `save em memória: +N itens [... env=E roupa=R aberta=O; X ms] (busca Y ms)`;
+  - `bússola atualizada pelo tick de ...`;
+  - `pins do mapa: ligados`;
+  - `item obtido: ...`, `caixa aberta: ...`.
+
+## Screenshots of the game window
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\debug\capwin.ps1 -Out C:\temp\shot.png
+```
+
+- Uses `PrintWindow` and works with the borderless DirectX window, even in the background.
+- Output is 3840×2160 on the original machine.
+
+## Crash analysis
+
+1. Watch for the game process to disappear, e.g. `tools/debug/crashwatch.sh`.
+2. Take the newest folder in `%LOCALAPPDATA%\SB\Saved\Crashes\` → `UE4Minidump.dmp`.
+3. `node tools/debug/dmp.js UE4Minidump.dmp` prints the exception code, address, module+offset,
+   and a heuristic stack.
+4. For exe offsets: `node tools/debug/natives.js "GAME\SB-Win64-Shipping.exe" <rva-hex>...` gives
+   `execXxx` names.
+5. Faults in `UE4SS.dll` = our Lua did something forbidden (ENGINE notes).
+
+## Reading the save offline
+
+Copy `%LOCALAPPDATA%\SB\Saved\SaveGames\<SteamID64>\StellarBladeSave00.sav` somewhere first.
+Never touch the original. Then:
+
+```bash
+node tools/debug/savescan.js copy.sav > envs.tsv        # alias \t state \t dropped
+node tools/analysis/statejoin.js . envs.tsv 'Corpse|Records|SupplyBox'
+```
+
+## Analysis scripts
+
+`tools/analysis/*.js` take the repo root as the first argument. They were used to discover the
+data rules:
+
+| Script | Purpose |
+|---|---|
+| `cats.js` | items by category |
+| `envtypes.js` | object types |
+| `events.js` | loose pickups |
+| `envrows.js` | sample rows of a type |
+| `coverage.js` | harvest coverage per world |
+| `album*.js` | records → achievements → objects |
+| `cans.js` | can mapping |
+| `boxcats.js` | box contents |
+| `statejoin.js` | save states per type |

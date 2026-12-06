@@ -1,0 +1,13 @@
+# Game data dumped from the user's copy of the game: never publish (see AGENTS.md rule 3).
+data/raw/*
+!data/raw/README.md
+# Personal data: saves and backups.
+backup-save/
+*.sav
+*.vdf
+# Local junk
+node_modules/
+*.dmp
+*.png
+.DS_Store
+Thumbs.db

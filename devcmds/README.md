@@ -1,0 +1,26 @@
+# devcmds: Lua run inside the game through the dev channel
+
+How to run one: copy it to `<game>\...\ue4ss\Mods\OutfitPins\out\cmd.lua` while
+`out\dev.txt` exists. The result appears in `out\cmd_result.txt`. See `docs/DEV-WORKFLOW.md`.
+
+Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a command.**
+
+| File | What it does | Safety |
+|---|---|---|
+| `dump_album.lua` | Dumps AlbumTable + AchievementTable (columns + row names). **Template for safe table dumps** (no LoadAsset). | Safe, ~2 s freeze |
+| `dump_tables.lua` | Dumps the main tables | Has a `LoadAsset` fallback: use only in a world, idle, or remove the fallback |
+| `dump_more.lua` | More tables (quests, gifts, achievement…) | **Has LoadAsset**; never run while loading. Probably the probe that crashed once. |
+| `names.lua`, `names2.lua` | Item names from ItemStringTable, current language + English | Safe |
+| `probe_text.lua` | Text and string-table experiments | Safe |
+| `probe_save.lua` | Reads the in-memory save step by step, logging each step to `out/probe.txt` first | Only in the save window (~9–20 s after entering a world) |
+| `probe_ctx.lua`, `probe_all.lua`, `probe_mgr.lua` | Save-context / manager probes | Mostly safe; `probe_all` uses FindAllOf (~0.4 s) |
+| `diag2.lua`, `diag_ingame.lua` | Status: world, zone, markers with done/blocked/distance | Safe |
+| `timing.lua` | Measures the cost of the calls the mod makes repeatedly | Safe |
+| `probe_tick.lua` | Lists per-frame BP events on the HUD | **Has LoadAsset** |
+| `hud_test.lua`, `umg_test.lua` | Early widget experiments | **Touch widgets from ExecuteInGameThread → can crash.** Reference only. |
+| `probe_map.lua`, `probe_map2.lua` | First map explorations | Reference |
+| `probe_map3.lua` | Generic property dump of the map widget | **CRASHED the game** (generic property reads). Do not run. |
+| `probe_map4.lua` | Map widget tree with safe reads only | Safe (menu → map open) |
+| `probe_map5.lua` | Map volumes + pan/zoom state + container transforms | Safe (map open); uses FindAllOf once |
+| `probe_map6.lua` | StaticFindObject experiment | Cost 378 ms (missing path); reference |
+| `clean_map_overlays.lua` | Removes leaked `OutfitPins*` overlays from the map icon container, from the end, in batches | Safe (map open) |

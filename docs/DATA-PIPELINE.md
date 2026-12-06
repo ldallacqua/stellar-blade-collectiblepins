@@ -1,0 +1,97 @@
+# Data pipeline: from the game to `collect_db.lua`
+
+```
+game (running, dev channel)                       repo
+──────────────────────────                        ────
+devcmds/dump_tables.lua, dump_album.lua  ──►  out/tbl_<T>.tsv + out/rows_<T>.txt ─┐
+tools/make-harvest-cmd.js → out/cmd.lua  ──►  out/harvest_<tag>.tsv               ├─► tools/sync-raw.ps1 ─► data/raw/
+devcmds/names2.lua (+ names for new keys) ──► out/names.tsv / names_collect.tsv   ┘
+                                                     │
+                     node tools/build-collect-db.js ─┴─► OutfitPins/scripts/collect_db.lua
+                                                         data/collect_markers.json, data/name_keys.tsv
+```
+
+`out/` is the mod's folder in the game directory,
+`<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\OutfitPins\out\`.
+
+`data/raw/` is git-ignored because it holds game data. It currently contains:
+
+| Kind | Files |
+|---|---|
+| Tables | `tbl_*.tsv` + `rows_*.txt` for ZoneEnvSpawnTable, ZoneEnvTable, RewardGroupTable, ItemTable, ItemSpawnTable, EventItemTable, CanTable, ShopTable, ShopItemTable, ZoneTable, WorldTable, WorldMapTable, ZoneCampTable, IsolatedAreaTable, AlbumTable, AchievementTable |
+| Harvests | `harvest_<tag>.tsv` for AltesLab, B07, E03, E04, E05, F01, F02, MatrixXI. AbyssLab, C05, Epilogue, G03 and Persistent came out empty. |
+| Names | `names.tsv`: cosmetics, current language + English |
+
+## 1. Dumping DataTables (in game)
+
+- `devcmds/dump_tables.lua`:
+  - For each table, read the row struct's properties with `RowStruct:ForEachProperty`, including
+    super structs.
+  - Read every column with
+    `DataTableFunctionLibrary:GetDataTableColumnAsString(dt, FName(col))`.
+  - Write `tbl_<T>.tsv`. Row 1 of each column may repeat the column name; it is skipped.
+- Row names come from `GetDataTableRowNames(dt, out)` → `rows_<T>.txt`.
+- **Use only tables already loaded** (`StaticFindObject`). `devcmds/dump_album.lua` is the safe
+  template; the original fell back to `LoadAsset`, which is dangerous.
+- Cost: up to ~2 s of freeze for the biggest tables. Warn the user.
+
+## 2. Harvesting object positions (in game)
+
+- `node tools/make-harvest-cmd.js <paklist.txt> <folderRegex> <tag> <out cmd.lua>` builds a
+  command that:
+  1. `LoadAsset`s every level-design sub-level of one world folder (`_LD`, `Respawn`, `_P`…);
+  2. walks `ForEachUObject` for actors in those levels that have `EnvActorName` or
+     `SpawnPointName`;
+  3. writes `kind key level x y z class` from `RootComponent.RelativeLocation`;
+  4. runs `obj gc`.
+- `paklist.txt` comes from `node tools/debug/list-paks.js "<game>\SB\Content\Paks" paklist.txt`,
+  which lists IoStore `.utoc` and v11 `.pak` paths.
+- This uses `LoadAsset`. **Run it only standing idle in a world, never during loading.** It worked
+  that way, but it is heavy, and the user should be told first.
+- Rows at (0, 0, 0) are template copies; the builder ignores them.
+
+## 3. Names (in game)
+
+- `devcmds/names2.lua`:
+  - `KismetTextLibrary:TextFromStringTable(FName("/Game/Local/Localize/ItemStringTable.ItemStringTable"), key)`
+    in the current language;
+  - then `KismetInternationalizationLibrary:SetCurrentCulture("en", false)` for English, which is
+    not saved;
+  - then the culture is restored.
+- The game language is Portuguese (Brazil).
+- **Pending:** names for `data/name_keys.tsv` (StringTable_Records + ItemStringTable). See
+  HANDOFF step 1.
+
+## 4. Building
+
+- `node tools/build-collect-db.js`: the current, all-collectibles builder. It documents its rules
+  at the top and prints counts per category and world.
+- `node tools/find-sources.js --json data/sources.json` and `node tools/build-db.js`: the legacy,
+  outfit-only pipeline that produced `outfit_db.lua`.
+
+Builder rules in short:
+- Records:
+  - `AlbumTable` → achievement → (ChangeState, ZoneEnvSpawnAlias, EnvState) → world object.
+  - Category = MemoryStick → `memory`, Document → `document`, PassCode → `passcode`.
+  - Done = all of the marker's record achievements.
+- Cans: `CanTable` → Acquire/Detect object. Done = item owned. NieR cans: state `On`/`GetCan`.
+- Boxes:
+  - Every `Env_SupplyBox*`, plus any object whose reward groups (resolved through nested groups)
+    contain a notable item.
+  - Category = best item: outfit > exospine > cores > gear > passcode > can > document > memory.
+    Otherwise `chest` for locked/puzzle/countdown boxes, or `box`.
+  - Done = `Open`/dropped, or all *direct, unique* items owned.
+- Angel remains: `bodycore`/`betacore`, done = state `On`.
+- Loose pickups (EventItemTable, SaveType Save): gear, exospine, cores. Done = picked near the
+  marker (live).
+- Skipped:
+  - test levels;
+  - worlds `None` and `SysTest_P`;
+  - corpses' skill-point rewards;
+  - boxes whose only notable content is a can that has its own marker.
+
+## 5. Re-checking against the real save
+
+- `node tools/debug/savescan.js <copy of save>.sav > envs.tsv` writes alias, state and dropped.
+- `node tools/analysis/statejoin.js . envs.tsv '<regex on env type>'` shows the state
+  distribution per object type.

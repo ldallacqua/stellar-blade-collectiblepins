@@ -1,0 +1,173 @@
+# Game data: tables, save format, achievements, object states
+
+All tables are UE DataTables under `/Game/Local/Data/<Name>.<Name>`. String tables are under
+`/Game/Local/Localize/<Name>.<Name>`.
+
+The tables were dumped from the running game into `data/raw/` (git-ignored); see DATA-PIPELINE.
+`tools/tables.js` loads them as `{ _row: <row name>, <column>: <string> }`.
+
+## Worlds and zones
+
+- `WorldTable`: world alias → `UMapPath`. The mod gets the current world from
+  `PlayerController:GetWorld():GetFullName()` (`World /Game/.../E04.E04` → path → alias).
+- `ZoneTable`: zone → `WorldAlias`. A world object's zone is `ZoneEnvSpawnTable.Zone`, or the
+  first entry of its `ZoneList`.
+
+| World alias | Map | Note |
+|---|---|---|
+| Xion | E04 | the city hub |
+| WasteLandA | E03_WasteLand_P | Wasteland |
+| WasteLandB | E05_GreatDesert_P | Great Desert |
+| DrownedEidosDistrict | F02 | Eidos 7 |
+| DEDA | F01 | |
+| DEDNight | F02_Night | |
+| SpaceElevator | B07 | Eidos 9 |
+| MatrixEleven | Matrix_XI | |
+| MENight | Matrix_XI_Night | |
+| WLANight | WasteLand_Night_P | |
+| AltesLab | AltesLab_P | |
+| AbyssLab | AbyssLab_P | |
+| Nest | C05 | |
+| Beach | G03 | |
+| Epilogue | Epilogue_P | |
+| LobbyWorld | Lobby | main menu |
+| DLCMatrix13 | MXIII_P | |
+
+There are also test worlds (`LV_Test*`, `SysTest*`, `CombatTest*`). Ignore them.
+
+## Items: `ItemTable`
+
+- Key columns: `Name` (string key in `ItemStringTable`), `Category`, `CategoryTag`, `SaveType`,
+  `EquipmentAlias`.
+- Categories that matter:
+
+| Category | Count | What |
+|---|---|---|
+| NanoSuit, EarRing, FaceAccessory, Hair, Drone, Adam, Lily | | Cosmetics. Recipe with tag CostumeDesign = outfit design. |
+| ExoSpine | 24 | Exospines. Unique. |
+| Gear | 156 | Gear. Unique per alias. |
+| Core | 7 | BodyCore, betacore, WeaponCore(_Damaged), DroneCore, TumblerCore, GearCore (Omnibolt). **Stackable**: owning one says nothing about a given box. |
+| Can | 49 | Collectible cans. Unique. Plus Money_Nier for NieR cans. |
+| Record | 40 | Only some records are items. Most records are not items (see Album). |
+
+## World objects: `ZoneEnvSpawnTable` (4431 rows) and `ZoneEnvTable` (154 types)
+
+- **Row name** = the object's spawn alias, e.g. `Xion_10_EnvS_240`. The save and the hooks use
+  this name. Some rows also have `EnvActorName`.
+- `EnvAlias` = the object type, e.g. `Env_SupplyBox_Normal01`, `Env_RecordsObject`,
+  `Env_Corpse_CallPuzzle`. `ZoneEnvTable[EnvAlias].EnvType` is the class (ESBENV_Switch, Camp,
+  Can, Progress…), and `StateTagNameList` gives its states.
+- `InitStateTag` (initial state), `InitActivate` (`ESBObject_Enable`/`Disable`).
+- `RewardTagNameN` / `State_RewardGroupN`, N = 1..10: entering state RewardTagNameN drops reward
+  group N.
+- `PuzzleInputText1`: for `Env_RecordsObject` it holds the record alias,
+  e.g. `Records_DED20_Memory_13`.
+- `SpawnPosition` is almost always (0, 0, 0). **Positions come from the level harvest**
+  (DATA-PIPELINE) or from the save's `ActorLocation`.
+- `Description` is a Korean designer note, e.g. `[서브시체]` = sub corpse, `[기록물] 단말기` =
+  records terminal.
+
+Collectible-relevant object types and their spawn counts (all worlds, test levels included):
+- **Supply boxes:**
+  - `Env_SupplyBox_Normal01` (137), `_Normal02` (86), `_Recipe01_Down` (42),
+    `_Exospine01_Down` (14), `_Can01` (21), `_Small01` (7);
+  - Display (locked) boxes: `_Display01/02_*` (Passcode, KeyPattern(Hard), Defrag);
+  - `_Countdown`, `_Lock`.
+- **Corpses** (memory sticks / passcodes): `Env_Corpse_CallPuzzle` (186), `Env_Corpse_SP` (74),
+  `Env_Corpse_Passcode_Hint` (12), `Env_Passcode_Hint` (3).
+- **Documents:** `Env_RecordsObject` (72), `Env_EnvState_CallPuzzle` (some),
+  `Env_VendingMachine_NewsPaper` (6), `Env_RobotObject`.
+- **Cores:** `Env_AngelRemains_BodyCore` (23), `Env_AngelRemains_BetaCore` (20).
+- **Cans:** `Env_Can` (40), `Env_Can_Item` (13), `Env_Can_Nier` (19), `Env_CanCollection` (2),
+  `Env_VendingMachine_Fake_Can` (12).
+- **Camps** (not wanted, already on the game map): `Env_Camp_*`, `Env_SaveCamp`.
+
+### Object states and what "collected" looks like
+
+Observed in the user's real save (`tools/debug/savescan.js` + `tools/analysis/statejoin.js`):
+
+| Object type | Initial state | After collecting |
+|---|---|---|
+| Supply boxes (all) | `Close` | `Open` + `bDropedReward` |
+| Locked boxes | `lock` | `Open` + `bDropedReward` |
+| Corpses (CallPuzzle / SP / Passcode_Hint) | `Off` | `On` + `bDropedReward` (skill points) |
+| Angel remains (body/beta core) | `Off` | `On` |
+| `Env_RecordsObject` (documents) | `Off` | **stays `Off`**: use the record achievement |
+| `Env_Can`, `Env_Can_Item`, Fake_Can | `Off` | no reliable change seen; use the can item / achievement |
+| `Env_Can_Nier` | `Off` | states `On` / `GetCan` |
+
+- The **transient state `CallPuzzle`** is entered while reading a record. The record achievement
+  fires on it.
+- A state of `Off` on an object whose initial state is not `Off` means "not available now" (event
+  disabled, not reached yet). Examples: Xion `Xion_10_EnvS_231..234` boxes, stored underground.
+
+## Rewards: `RewardGroupTable`
+
+- Rows grouped by `Group`. A row gives `ItemAlias`, or, if `ItemAlias == None`, refers to
+  sub-group `GroupAlias` (nested, e.g. `b_goldbox_Gear2` = random gear).
+- `DropType`: All, RandomEach, RandomWeight…
+- Group names hint at box type: `b_standard_*` = normal box, `b_goldbox_*` = gold box/chest.
+
+## Database records: `AlbumTable` (524 rows) + `AchievementTable` (2751 rows)
+
+- `AlbumTable` columns:
+  - `AlbumType`: MemoryStick (186), Document (114), PassCode (23), Character, Native, Fish, Nier,
+    PhotoChallenge, ETC;
+  - `GroupName`: region or document sub-category;
+  - `Name`: title key in `StringTable_Records`, e.g. `Records_DED10_Memory_11_Title`;
+  - `AchievementUnlocked`, e.g. `Ach_Album_Unlock_Item_Records_DED10_Memory_11`.
+- `AchievementTable[AchievementUnlocked]` says how it unlocks:
+  - **Most records:** `EventType = ChangeState`, `CategoryType = ZoneEnv`,
+    `ParamType1 = ZoneEnvSpawnAlias` (`ParamValue1` = the world object),
+    `ParamType2 = EnvState` (`ParamValue2`, usually `CallPuzzle`, sometimes `Open`).
+    → **That world object is the marker. The achievement tells when it was collected.**
+  - Some go `Complete Achievement X_Popup` → `Acquire Item <record item>`. Those items come from:
+    - tumbler drops (`e_tumbler_Data_*`);
+    - quests (`SQ_042_*` memory sticks from elite enemies);
+    - Xion NPCs.
+    They have no fixed world place, so they are not mapped.
+  - Two documents come from envs `WLB_30_EnvS_042/043`, state `A`, through reward groups.
+- Mapping results with the current data:
+  - 72 documents and 180 memory sticks map to world objects. 175 of the memory sticks are
+    `Env_Corpse_CallPuzzle`.
+  - 14 passcodes, some on the same corpse as a memory stick.
+- Cans: `Acquire_Item_Can_XXX` achievements. NieR: no per-can achievement.
+
+## Cans: `CanTable` (67 rows)
+
+- Columns: `ItemAlias`, `StringKeyTitle` (in `ItemStringTable`), `DetectEnvSpawnAlias` (the can
+  object), `AcquireEnvSpawnAlias` (where it is picked, if different), `AchievementAlias`.
+- Marker position = Acquire object if present, else Detect object.
+- Collected = the can item is owned (`Acquire_Item_Can_XXX`, inventory, or live item add).
+- `Can_Nier_1..17` all give `Money_Nier`, which is stackable and not saved. Collected = object
+  state `On`/`GetCan`.
+- `Env_SupplyBox_Can01` boxes release a can that already has its own marker. The builder skips
+  those boxes to avoid duplicates.
+
+## Loose pickups: `EventItemTable`
+
+Items spawned at a spawn point (`SpawnPointName` → `SP` rows in the harvest):
+- Mostly BetaCrystal, ammo and potions.
+- A few gear, exospines and cores with `SaveType = Save`. These are mapped as `pickup` markers.
+
+## The save file (GVAS)
+
+- Path: `%LOCALAPPDATA%\SB\Saved\SaveGames\<SteamID64>\StellarBladeSave00.sav`.
+- Uncompressed GVAS with an `EVAS` header. **Never write to it. Read copies only.**
+- In memory: class `SBSaveGame`. Fields used:
+  - `SBAchievement.AchievementList[]`: `{ AchievementAlias, ProgressValue, bCompleted, bRecievedReward }`.
+  - `DataMap_SBItem` (map) → `.Inventory[]`: `{ ItemAlias, ... }`.
+  - `DataMap_SBEnv` (map) → `.ZoneContainerList[]` → `.ZoneEnvStorageList[]`:
+    - `EnvStateSlotTag` (current state, FName);
+    - `EnvActivate` (`ESBObject_Enable`/`Disable`);
+    - `EnvActiveState`;
+    - `EnvAlias` (spawn alias);
+    - `StateInfoList[]`: `{ StateTagName, bDropedReward, CurrentProgressValue }`;
+    - `ActorLocation` (real world position; ignore when state `Off`, because disabled objects
+      are parked elsewhere).
+  - Also present: `DataMap_SBQuest`, `DataMap_SBActor`, `DataMap_SBEffect`,
+    `DataMap_SBAcquisitionSkill`.
+- **Serialized property order:** `EnvStateSlotTag` comes **before** `EnvAlias` in each entry.
+  `tools/debug/savescan.js` handles this.
+- Achievement name variants seen: `Ach_Album_Unlock_Item_Records_X`, `_Maintain`, `_Used`,
+  `_Popup`; `Acquire_Item_<alias>`; `Records_Passcode_*` quests.

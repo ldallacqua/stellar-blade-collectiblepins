@@ -1,0 +1,254 @@
+-- OutfitPins: mostra no topo da tela as roupas e acessórios que você ainda não pegou no
+-- mapa atual, com direção e distância, e um rótulo sobre a caixa quando ela está à vista.
+--   F6  liga/desliga a bússola de roupas
+--   F7  grava sua posição em out/positions.txt (útil para relatar um marcador errado)
+-- Desenvolvimento: se out/dev.txt existir, out/cmd.lua roda na thread do jogo e o
+-- resultado vai para out/cmd_result.txt.
+
+local TAG = "[OutfitPins]"
+local scriptDir = debug.getinfo(1, "S").source:match("^@?(.*[\\/])") or ".\\"
+local outDir = scriptDir .. "..\\out\\"
+
+local function log(fmt, ...)
+    print(string.format(TAG .. " " .. fmt .. "\n", ...))
+end
+
+local function writeFile(name, text, mode)
+    local f = io.open(outDir .. name, mode or "w")
+    if not f then return false end
+    f:write(text)
+    f:close()
+    return true
+end
+
+local function readFile(name)
+    local f = io.open(outDir .. name, "r")
+    if not f then return nil end
+    local t = f:read("a")
+    f:close()
+    return t
+end
+
+local db = dofile(scriptDir .. "outfit_db.lua")
+local tracker = dofile(scriptDir .. "tracker.lua")
+local ui = dofile(scriptDir .. "ui.lua")
+local mappins = dofile(scriptDir .. "mappins.lua")
+
+-- Mundo atual -----------------------------------------------------------------
+
+local byWorld = {}
+for _, m in ipairs(db.markers) do
+    byWorld[m.world] = byWorld[m.world] or {}
+    table.insert(byWorld[m.world], m)
+end
+
+local current = { worldPath = nil, worldAlias = nil }
+
+local function worldAliasFromName(fullName)
+    local path = fullName and fullName:match("^World%s+([^%.]+)")
+    return path, path and db.worlds[path] or nil
+end
+
+-- Procurar objetos varrendo o jogo inteiro (FindFirstOf/FindAllOf) custa ~400 ms de tela
+-- travada. O PlayerController vem do GameState de cada mapa (gancho de início de mapa, na
+-- thread do jogo) via GameplayStatics.GetPlayerController, que é barato. A busca só fica de
+-- reserva para quando o mod é carregado com um mapa já aberto, no máximo a cada 60 s.
+local GameplayStatics = StaticFindObject("/Script/Engine.Default__GameplayStatics")
+local pc, gameState, nextPcSearch = nil, nil, 0
+
+pcall(function()
+    RegisterInitGameStatePostHook(function(gs)
+        pcall(function() gameState = gs:get() end)
+        pc = nil
+    end)
+end)
+
+local function getPc()
+    if pc and pc:IsValid() then return pc end
+    pc = nil
+    if gameState and gameState:IsValid() then
+        local ok, p = pcall(function() return GameplayStatics:GetPlayerController(gameState, 0) end)
+        if ok and p and p:IsValid() then pc = p; return pc end
+        return nil
+    end
+    if os.time() < nextPcSearch then return nil end
+    nextPcSearch = os.time() + 60
+    local p = FindFirstOf("PlayerController")
+    if p and p:IsValid() then pc = p end
+    return pc
+end
+
+-- Nomes ----------------------------------------------------------------------
+-- Os nomes vêm prontos no outfit_db.lua (extraídos uma vez da StringTable do jogo, no
+-- idioma dele). Nada de chamar funções de texto do jogo durante o jogo.
+
+local function itemName(item)
+    local n = (item.name and item.name ~= "") and item.name or item.alias
+    if item.cat == "Recipe" then n = n:gsub("^[^:]+:%s*", "") end -- "Padrão de Design: X" -> "X"
+    return n
+end
+
+local function markerName(m)
+    local first
+    local extra = 0
+    for _, it in ipairs(m.items) do
+        if not (tracker.has(it.alias) or tracker.has(it.equip)) then
+            if not first then first = it else extra = extra + 1 end
+        end
+    end
+    first = first or m.items[1]
+    local n = itemName(first)
+    if extra > 0 then n = n .. string.format(" (+%d)", extra) end
+    return n
+end
+
+-- Estado compartilhado com a bússola ---------------------------------------------
+
+local shared = {
+    enabled = true,
+    maxShown = 4,
+    log = log,
+    name = markerName,
+    isDone = function(m) return tracker.isDone(m) end,
+    isBlocked = function(m) return tracker.isOff(m) end,
+    currentMarkers = function() return current.worldAlias and byWorld[current.worldAlias] or nil end,
+    worldPath = function() return current.worldPath end,
+    getPc = getPc,
+    ktl = StaticFindObject("/Script/Engine.Default__KismetTextLibrary"),
+}
+
+-- Inicialização ---------------------------------------------------------------
+
+tracker.install({ log = log, outDir = outDir, markers = db.markers, getPc = getPc })
+local okU, errU = pcall(function() ui.install(shared) end)
+log("bússola: %s", okU and "ok" or tostring(errU))
+local okM, errM = pcall(function() mappins.install(shared) end)
+if not okM then log("pins do mapa: %s", tostring(errM)) end
+
+local function describePlayer()
+    local p = getPc()
+    if not p then return "sem PlayerController" end
+    local pawn = p.Pawn
+    local pos, zone = "(sem pawn)", "?"
+    if pawn and pawn:IsValid() then
+        local l = pawn:K2_GetActorLocation()
+        pos = string.format("(%.0f, %.0f, %.0f)", l.X, l.Y, l.Z)
+        pcall(function() zone = pawn.CurrentZoneVolume.ZoneAlias:ToString() end)
+    end
+    return string.format("%s %s zona=%s mundo=%s", tostring(current.worldPath), pos, zone, tostring(current.worldAlias))
+end
+
+-- Quando ler o save. O save completo só existe por uns 20 s depois de entrar no mapa (o jogo
+-- o descarta na limpeza de memória seguinte: a 18-19 s ainda estava lá, a 22 s não), e lê-lo
+-- enquanto o jogo ainda mexe nele derruba o jogo (a 3 s do menu e a 6 s da entrada no mapa;
+-- a 11 s deu certo). Então lemos uma vez por carregamento, num mundo com marcadores, com a
+-- personagem no mapa, pelo menos 9 s depois de entrar e com o jogo parado de carregar/gravar
+-- há 3 s (o PlayerController aponta para o save só enquanto carrega ou grava): ~12 s.
+-- Achar o save exige uma busca geral (~0,4 s, uma vez). Se ele já tiver sumido, vale o que
+-- ficou gravado em out/collected.txt; viagens entre mapas não leem de novo, e os ganchos ao
+-- vivo do tracker acompanham itens e caixas.
+local SCAN_AFTER = 9
+local lastWorldName = nil
+local worldEnteredAt = 0
+local armed, fullSinceLobby, idleSince = false, false, nil
+local checking = false
+
+local function readSaves()
+    local t0 = os.clock()
+    local all = FindAllOf("SBSaveGame") or {}
+    local findMs = (os.clock() - t0) * 1000
+    local ok, added, report, full = pcall(tracker.scanList, all)
+    if ok and full then fullSinceLobby = true end
+    log("save em memória: %s (busca %.0f ms)%s", ok and string.format("+%d itens [%s]", added, report) or tostring(added),
+        findMs, (ok and not full) and " (sem save completo)" or "")
+end
+
+LoopAsync(1000, function()
+    if checking then return false end
+    checking = true
+    ExecuteInGameThread(function()
+        pcall(function()
+            local p = getPc()
+            if not p then return end
+            local w = p:GetWorld()
+            local name = w and w:IsValid() and w:GetFullName() or nil
+            if name ~= lastWorldName then
+                lastWorldName = name
+                current.worldPath, current.worldAlias = worldAliasFromName(name)
+                local n = current.worldAlias and byWorld[current.worldAlias] and #byWorld[current.worldAlias] or 0
+                log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
+                worldEnteredAt = os.time()
+                idleSince = nil
+                if current.worldPath and current.worldPath:find("Lobby") then fullSinceLobby = false end
+                armed = not fullSinceLobby
+            end
+            if not (current.worldAlias and byWorld[current.worldAlias]) then return end
+            local pawn = p.Pawn
+            if not (pawn and pawn:IsValid()) then idleSince = nil; return end
+            if os.time() - worldEnteredAt >= 3 then
+                ui.attach(p)
+                if okM then pcall(mappins.attach, p) end
+            end
+            if not armed then return end
+            if os.time() - worldEnteredAt < SCAN_AFTER then return end
+            if #tracker.contextSaves() > 0 then idleSince = nil; return end
+            idleSince = idleSince or os.time()
+            if os.time() - idleSince < 3 then return end
+            armed = false
+            -- Ler o save também no tick seguro, quando houver um.
+            if ui.hasTick() then shared.pendingJob = readSaves else readSaves() end
+        end)
+        checking = false
+    end)
+    return false
+end)
+
+RegisterKeyBind(Key.F6, function()
+    shared.enabled = not shared.enabled
+    log("bússola de roupas: %s", shared.enabled and "ligada" or "desligada")
+end)
+
+RegisterKeyBind(Key.F7, function()
+    ExecuteInGameThread(function()
+        local line = os.date() .. " " .. describePlayer() .. "\n"
+        writeFile("positions.txt", line, "a")
+        log("posição: %s", line)
+    end)
+end)
+
+-- Ferramentas de desenvolvimento ------------------------------------------------
+
+if readFile("dev.txt") then
+    local env = setmetatable({ writeFile = writeFile, log = log, db = db, tracker = tracker, ui = ui, shared = shared, current = current, scriptDir = scriptDir, outDir = outDir, getPc = getPc }, { __index = _G })
+    local busy = false
+    LoopAsync(1000, function()
+        if busy then return false end
+        local code = readFile("cmd.lua")
+        if not code then return false end
+        os.remove(outDir .. "cmd.lua")
+        busy = true
+        ExecuteInGameThread(function()
+            local buf = {}
+            env.out = function(...)
+                local parts = {}
+                for i = 1, select("#", ...) do parts[#parts + 1] = tostring((select(i, ...))) end
+                buf[#buf + 1] = table.concat(parts, "\t")
+            end
+            local t0 = os.clock()
+            local chunk, cerr = load(code, "cmd", "t", env)
+            if not chunk then buf[#buf + 1] = "ERRO de compilacao: " .. tostring(cerr)
+            else
+                local ok, err = pcall(chunk)
+                if not ok then buf[#buf + 1] = "ERRO: " .. tostring(err) end
+            end
+            buf[#buf + 1] = string.format("-- fim (%.2fs)", os.clock() - t0)
+            writeFile("cmd_result.txt", table.concat(buf, "\n") .. "\n")
+            busy = false
+        end)
+        return false
+    end)
+    writeFile("cmd_ready.txt", os.date() .. "\n")
+    log("modo de desenvolvimento ligado")
+end
+
+log("carregado: %d marcadores em %d mundos", #db.markers, (function() local c = 0 for _ in pairs(byWorld) do c = c + 1 end return c end)())

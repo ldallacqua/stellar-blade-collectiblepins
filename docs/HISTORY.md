@@ -1,0 +1,20 @@
+# History: bugs, crashes and their root causes
+
+In chronological order, from the first session (2026-12-05). Read this before changing similar code.
+
+| # | Symptom | Root cause | Fix |
+|---|---|---|---|
+| 1 | Compass never appeared | `GetAllWidgetsOfClass` out items are `RemoteUnrealParam`; the code used them directly | `unwrap(v)` tries `v:get()` first |
+| 2 | Collected boxes still shown | `SaveGameData` context pointers are null after loading, and the full save object is GC'd about 20 s after entering a world | One `FindAllOf("SBSaveGame")` in the right window, and persistence to `out/collected.txt` (states and positions included) |
+| 3 | **Crash** 6 s after entering a map (`UE4SS.dll+0x9b8605`, read 0xffff…) | Save read too early, while the game was still building it | Read at ≥ 9 s plus 3 s without load/save context (about 12 s). A version at ≥ 15 s missed the save, which is gone at 22 s. |
+| 4 | **Crash** after opening and closing the menu several times | Widget updates from `ExecuteInGameThread`, which runs inside arbitrary `ProcessEvent`. The dump showed `UCanvasPanelSlot::execSetPosition`. | All widget work moved into the player character's BP `ReceiveTick` hook; the save read is queued into it |
+| 5 | **Crash** on load (`UE4SS.dll+0xd57188`, read 0xf) | A dev probe called `LoadAsset` while the user was loading a save | Never `LoadAsset` during loads |
+| 6 | **Crash** with the map open (`UE4SS.dll+0x9d524f`, read 0x18) | A dev probe read generic property values of many types, plus `GetAllWidgetsOfClass(TopLevelOnly=false)` | Read only safe scalar types and known structs |
+| 7 | 380 ms freeze from a probe | `StaticFindObject` on a wrong path | Cache failed paths (`triedPath`); look up the map tick only once the menu is open |
+| 8 | Strong periodic stutter | A background watcher script polling too often | Keep watchers light |
+| 9 | Floating label "too much in the face" | User feedback | Removed the 3D floating label |
+| 10 | Map labels overlapped the diamonds | Labels were centered and offset by `GetDesiredSize`, which returned 0 | Left-aligned labels at `halfW + tx + offset`, pivot (0, 0.5) |
+| 11 | **29,000 widgets leaked** on the map (FPS 144 → 33) | `c.map == map` compared two different Lua wrappers of the same UObject, which is always false, so the overlay was rebuilt every frame | Compare `GetAddress()`. Added a rebuild guard. Removed the leaked widgets live with `RemoveChildAt` from the end. |
+| 12 | Save parser attributed states to the wrong object | In the GVAS file `EnvStateSlotTag` comes **before** `EnvAlias` | `savescan.js` keeps the pending state until the alias appears |
+
+Open: ~1 s hitch when closing menus (HANDOFF §4).

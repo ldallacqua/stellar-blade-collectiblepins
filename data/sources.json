@@ -1,0 +1,5994 @@
+[
+ {
+  "alias": "Earring_001",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_001_Name",
+  "equip": "Earring_001",
+  "boxes": [
+   {
+    "env": "DED20_EnvS_244",
+    "zone": "None",
+    "world": "?",
+    "group": "b_drown_Box45",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED20_EnvS_244",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "StudioTest_Earring_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "100 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_002",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_002_Name",
+  "equip": "Earring_002",
+  "boxes": [
+   {
+    "env": "ME_01_EnvS_073",
+    "zone": "None",
+    "world": "?",
+    "group": "b_matrix11_Box39",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "ME_01_EnvS_073",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_003",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_003_Name",
+  "equip": "Earring_003",
+  "boxes": [
+   {
+    "env": "SE_08_EnvS_089",
+    "zone": "None",
+    "world": "?",
+    "group": "b_elevator_Box37",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "SE_08_EnvS_089",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_004",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_004_Name",
+  "equip": "Earring_004",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_004_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_2",
+    "cond": "CG_Shop_Earring_004"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_005",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_005_Name",
+  "equip": "Earring_005",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_144",
+    "zone": "None",
+    "world": "?",
+    "group": "b_PreOrder_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_144",
+    "actor": "Xion_10_EnvS_144",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_PreOrder",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_005_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_3",
+    "cond": "CG_Shop_Earring_005"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_006",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_006_Name",
+  "equip": "Earring_006",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_006_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_2",
+    "cond": "CG_Shop_Earring_006"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_007",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_007_Name",
+  "equip": "Earring_007",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_007_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_2",
+    "cond": "CG_Shop_Earring_007"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_008",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_008_Name",
+  "equip": "Earring_008",
+  "boxes": [
+   {
+    "env": "DED30_EnvS_002",
+    "zone": "None",
+    "world": "?",
+    "group": "Quest_Request_015_InteractionReward",
+    "rewardTag": "On",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED30_EnvS_002",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_009",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_009_Name",
+  "equip": "Earring_009",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_009_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_3",
+    "cond": "CG_Shop_Earring_009"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_010",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_010_Name",
+  "equip": "Earring_010",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_010_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_3",
+    "cond": "CG_Shop_Earring_010"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_011",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_011_Name",
+  "equip": "Earring_011",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_143",
+    "zone": "None",
+    "world": "?",
+    "group": "b_DeluxeEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_143",
+    "actor": "Xion_10_EnvS_143",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_DeluxeEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_001_Var2",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_001_Var2_Name",
+  "equip": "Earring_001_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_002_Var2",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_002_Var2_Name",
+  "equip": "Earring_002_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_003_Var2",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_003_Var2_Name",
+  "equip": "Earring_003_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_008_Var2",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_008_Var2_Name",
+  "equip": "Earring_008_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_012",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_012_Name",
+  "equip": "Earring_012",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_013",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_013_Name",
+  "equip": "Earring_013",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_014",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_014_Name",
+  "equip": "Earring_014",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_015",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_015_Name",
+  "equip": "Earring_015",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_015_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_3",
+    "cond": "CG_Shop_Earring_015"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_016",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_016_Name",
+  "equip": "Earring_016",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_016_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_3",
+    "cond": "CG_Shop_Earring_016"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_017",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_017_Name",
+  "equip": "Earring_017",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Kaya_Earring_017_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_KayaShop_2",
+    "cond": "CG_Shop_Earring_017"
+   }
+  ]
+ },
+ {
+  "alias": "Earring_018",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_018_Name",
+  "equip": "Earring_018",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_Christmas_01",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_Christmas_01_Name",
+  "equip": "Earring_Christmas_01",
+  "boxes": [
+   {
+    "env": "LV_Test_Puzzle_01_EnvS_079",
+    "zone": "None",
+    "world": "?",
+    "group": "Christmas_Earring_01",
+    "rewardTag": "On",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "LV_Test_Puzzle_01_EnvS_079",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   },
+   {
+    "env": "Xion_10_EnvS_231",
+    "zone": "None",
+    "world": "?",
+    "group": "Christmas_Earring_01",
+    "rewardTag": "B",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "Xion_10_EnvS_231",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_Christmas_02",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_Christmas_02_Name",
+  "equip": "Earring_Christmas_02",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_232",
+    "zone": "None",
+    "world": "?",
+    "group": "Christmas_Earring_02",
+    "rewardTag": "B",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "Xion_10_EnvS_232",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_Bayonetta_001",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_Bayonetta_001_Name",
+  "equip": "Earring_Bayonetta_001",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "Earring_Bayonetta_003",
+  "category": "EarRing",
+  "nameKey": "Item_Earring_Bayonetta_003_Name",
+  "equip": "Earring_Bayonetta_003",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "FaceAccessory_001",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_001_Name",
+  "equip": "FaceAccessory_001",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "StudioTest_FaceAccessory_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "100 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   },
+   {
+    "row": "Digger_FaceAccessory_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "None",
+    "cond": "CG_Shop_FaceAccessory_001"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_002",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_002_Name",
+  "equip": "FaceAccessory_002",
+  "boxes": [
+   {
+    "env": "SE_07_EnvS_072",
+    "zone": "None",
+    "world": "?",
+    "group": "b_elevator_Box28",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "SE_07_EnvS_072",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "StudioTest_FaceAccessory_002_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "100 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_003",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_003_Name",
+  "equip": "FaceAccessory_003",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_144",
+    "zone": "None",
+    "world": "?",
+    "group": "b_PreOrder_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_144",
+    "actor": "Xion_10_EnvS_144",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_PreOrder",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_003_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_3",
+    "cond": "CG_Shop_FaceAccessory_003"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_004",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_004_Name",
+  "equip": "FaceAccessory_004",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_004_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_2",
+    "cond": "CG_Shop_FaceAccessory_004"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_005",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_005_Name",
+  "equip": "FaceAccessory_005",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_005_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "None",
+    "cond": "CG_Shop_FaceAccessory_005"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_006",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_006_Name",
+  "equip": "FaceAccessory_006",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_006_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "None",
+    "cond": "CG_Shop_FaceAccessory_006"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_007",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_007_Name",
+  "equip": "FaceAccessory_007",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_007_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_2",
+    "cond": "CG_Shop_FaceAccessory_007"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_008",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_008_Name",
+  "equip": "FaceAccessory_008",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_008_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_3",
+    "cond": "CG_Shop_FaceAccessory_008"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_009",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_009_Name",
+  "equip": "FaceAccessory_009",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_009_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_3",
+    "cond": "CG_Shop_FaceAccessory_009"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_010",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_010_Name",
+  "equip": "FaceAccessory_010",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_010_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_2",
+    "cond": "CG_Shop_FaceAccessory_010"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_011",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_011_Name",
+  "equip": "FaceAccessory_011",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_011_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_2",
+    "cond": "CG_Shop_FaceAccessory_011"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_012",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_012_Name",
+  "equip": "FaceAccessory_012",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_143",
+    "zone": "None",
+    "world": "?",
+    "group": "b_DeluxeEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_143",
+    "actor": "Xion_10_EnvS_143",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_DeluxeEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "FaceAccessory_013",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_013_Name",
+  "equip": "FaceAccessory_013",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_013_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_3",
+    "cond": "CG_Shop_FaceAccessory_013"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_002_Var2",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_002_Var2_Name",
+  "equip": "FaceAccessory_002_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "FaceAccessory_026",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_026_Name",
+  "equip": "FaceAccessory_026",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_026_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_2",
+    "cond": "CG_Shop_FaceAccessory_026"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_027",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_027_Name",
+  "equip": "FaceAccessory_027",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_027_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_3",
+    "cond": "CG_Shop_FaceAccessory_027"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_028",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_028_Name",
+  "equip": "FaceAccessory_028",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Digger_FaceAccessory_028_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_DiggerShop_3",
+    "cond": "CG_Shop_FaceAccessory_028"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_029",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_029_Name",
+  "equip": "FaceAccessory_029",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Clyde_FaceAccessory_029_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "750 FishingPoint",
+    "check": "None",
+    "cond": "CG_Shop_FaceAccessory_029"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_Christmas_01",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_Christmas_01_Name",
+  "equip": "FaceAccessory_Christmas_01",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_234",
+    "zone": "None",
+    "world": "?",
+    "group": "Christmas_FaceAccessory_01",
+    "rewardTag": "B",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "Xion_10_EnvS_234",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "FaceAccessory_Nier_001",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_Nier_001_Name",
+  "equip": "FaceAccessory_Nier_001",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Emil_FaceAccessory_Nier_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_FaceAccessory_Nier_001_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "FaceAccessory_Bayonetta_001",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_Bayonetta_001_Name",
+  "equip": "FaceAccessory_Bayonetta_001",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "FaceAccessory_Bayonetta_002",
+  "category": "FaceAccessory",
+  "nameKey": "Item_FaceAccessory_Bayonetta_002_Name",
+  "equip": "FaceAccessory_Bayonetta_002",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_001",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_001_Name",
+  "equip": "DroneSeal_001",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_002",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_003_Name",
+  "equip": "DroneSeal_002",
+  "boxes": [
+   {
+    "env": "DED20_EnvS_074",
+    "zone": "None",
+    "world": "?",
+    "group": "b_drown_Box19",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED20_EnvS_074",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_003",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_002_Name",
+  "equip": "DroneSeal_003",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_143",
+    "zone": "None",
+    "world": "?",
+    "group": "b_DeluxeEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_143",
+    "actor": "Xion_10_EnvS_143",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_DeluxeEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_004",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_004_Name",
+  "equip": "DroneSeal_004",
+  "boxes": [
+   {
+    "env": "SE_01_EnvS_035",
+    "zone": "None",
+    "world": "?",
+    "group": "b_elevator_Box1",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "SE_01_EnvS_035",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_002_Var2",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_002_Var2_Name",
+  "equip": "DroneSeal_002_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_004_Var2",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_004_Var2_Name",
+  "equip": "DroneSeal_004_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_005",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_005_Name",
+  "equip": "DroneSeal_005",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_240",
+    "zone": "None",
+    "world": "?",
+    "group": "b_CompleteEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_240",
+    "actor": "Xion_10_EnvS_240",
+    "bp": "BP_Env_SupplyBox06_CompleteEdition.BP_Env_SupplyBox06_CompleteEdition_C",
+    "condition": "CG_CompleteEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_Christmas_01",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_Christmas_01_Name",
+  "equip": "DroneSeal_Christmas_01",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_236",
+    "zone": "None",
+    "world": "?",
+    "group": "b_Xion_Box12",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_236",
+    "actor": "Xion_10_EnvS_236",
+    "bp": "BP_Env_SupplyBox06_3.BP_Env_SupplyBox06_3_C",
+    "condition": "CG_Christmas_BoxSpawn_DroneSeal",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DroneSeal_Nier_001",
+  "category": "Drone",
+  "nameKey": "Item_DroneSeal_Nier_001_Name",
+  "equip": "DroneSeal_Nier_001",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Emil_DroneSeal_Nier_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_DroneSeal_Nier_001_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "AdamCostume_001",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_001_Name",
+  "equip": "AdamCostume_001",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "StudioTest_AdamCostume_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "100 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "AdamCostume_002",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_002_Name",
+  "equip": "AdamCostume_002",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_143",
+    "zone": "None",
+    "world": "?",
+    "group": "b_DeluxeEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_143",
+    "actor": "Xion_10_EnvS_143",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_DeluxeEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "AdamCostume_003",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_003_Name",
+  "equip": "AdamCostume_003",
+  "boxes": [
+   {
+    "env": "WLA_10_EnvS_195",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box48",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_10_EnvS_195",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "AdamCostume_004",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_004_Name",
+  "equip": "AdamCostume_004",
+  "boxes": [
+   {
+    "env": "ME_03_EnvS_064",
+    "zone": "None",
+    "world": "?",
+    "group": "b_matrix11_Box40",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "ME_03_EnvS_064",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "AdamCostume_003_Var2",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_003_Var2_Name",
+  "equip": "AdamCostume_003_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "AdamCostume_004_Var2",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_004_Var2_Name",
+  "equip": "AdamCostume_004_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "AdamCostume_Christmas_01",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_Christmas_01_Name",
+  "equip": "AdamCostume_Christmas_01",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "AdamCostume_Nier_001",
+  "category": "Adam",
+  "nameKey": "Item_AdamCostume_Nier_001_Name",
+  "equip": "AdamCostume_Nier_001",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Emil_AdamCostume_Nier_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_AdamCostume_Nier_001_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "LilyCostume_001",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_001_Name",
+  "equip": "LilyCostume_001",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "LilyCostume_002",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_002_Name",
+  "equip": "LilyCostume_002",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_143",
+    "zone": "None",
+    "world": "?",
+    "group": "b_DeluxeEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_143",
+    "actor": "Xion_10_EnvS_143",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_DeluxeEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "LilyCostume_003",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_003_Name",
+  "equip": "LilyCostume_003",
+  "boxes": [
+   {
+    "env": "WLA_10_EnvS_159",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box41",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_10_EnvS_159",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "LilyCostume_004",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_004_Name",
+  "equip": "LilyCostume_004",
+  "boxes": [
+   {
+    "env": "WLB_20_EnvS_103",
+    "zone": "None",
+    "world": "?",
+    "group": "b_desert_Box33",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLB_20_EnvS_103",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "LilyCostume_003_Var2",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_003_Var2_Name",
+  "equip": "LilyCostume_003_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "LilyCostume_004_Var2",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_004_Var2_Name",
+  "equip": "LilyCostume_004_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "LilyCostume_Nier_001",
+  "category": "Lily",
+  "nameKey": "Item_LilyCostume_Nier_001_Name",
+  "equip": "LilyCostume_Nier_001",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Emil_LilyCostume_Nier_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_LilyCostume_Nier_001_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_000",
+  "category": "Hair",
+  "nameKey": "Item_Hair_000_Name",
+  "equip": "Hair_Default_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_000_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_001",
+  "category": "Hair",
+  "nameKey": "Item_Hair_001_Name",
+  "equip": "Hair_001_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_002",
+  "category": "Hair",
+  "nameKey": "Item_Hair_002_Name",
+  "equip": "Hair_002_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_002_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_003",
+  "category": "Hair",
+  "nameKey": "Item_Hair_003_Name",
+  "equip": "Hair_003_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_003_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_004",
+  "category": "Hair",
+  "nameKey": "Item_Hair_004_Name",
+  "equip": "Hair_004_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_004_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_005",
+  "category": "Hair",
+  "nameKey": "Item_Hair_005_Name",
+  "equip": "Hair_005_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_005_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_006",
+  "category": "Hair",
+  "nameKey": "Item_Hair_006_Name",
+  "equip": "Hair_006_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_006_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "45 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_007",
+  "category": "Hair",
+  "nameKey": "Item_Hair_007_Name",
+  "equip": "Hair_007_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_007_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_008",
+  "category": "Hair",
+  "nameKey": "Item_Hair_008_Name",
+  "equip": "Hair_008_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_008_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_009",
+  "category": "Hair",
+  "nameKey": "Item_Hair_009_Name",
+  "equip": "Hair_009_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_009_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_010",
+  "category": "Hair",
+  "nameKey": "Item_Hair_010_Name",
+  "equip": "Hair_010_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_010_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_011",
+  "category": "Hair",
+  "nameKey": "Item_Hair_011_Name",
+  "equip": "Hair_011_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_011_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_012",
+  "category": "Hair",
+  "nameKey": "Item_Hair_012_Name",
+  "equip": "Hair_012_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_012_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Christmas_01",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Christmas_01_Name",
+  "equip": "Hair_Christmas_01_Part1",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_233",
+    "zone": "None",
+    "world": "?",
+    "group": "Christmas_Hair_01",
+    "rewardTag": "B",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "Xion_10_EnvS_233",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Christmas_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Christmas_01",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nier_001",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nier_001_Name",
+  "equip": "Hair_Nier_001_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nier_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nier_001",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_Hair_Nier_001_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_Hair_Nier_001_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nier_002",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nier_002_Name",
+  "equip": "Hair_Nier_002_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nier_002_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nier_002",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_Hair_Nier_002_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_Hair_Nier_002_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nier_003",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nier_003_Name",
+  "equip": "Hair_Nier_003_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nier_003_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nier_003",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_Hair_Nier_003_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nier",
+    "check": "None",
+    "cond": "CG_Hair_Nier_003_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nikke_01",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nikke_01_Name",
+  "equip": "Hair_Nikke_01_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nikke_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nikke_01",
+    "cond": "CG_NikkeDLC_Item"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nikke_02",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nikke_02_Name",
+  "equip": "Hair_Nikke_02_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nikke_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nikke_02",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_Hair_Nikke_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_Hair_Nikke_02_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nikke_03",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nikke_03_Name",
+  "equip": "Hair_Nikke_03_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nikke_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nikke_03",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_Hair_Nikke_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_Hair_Nikke_03_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nikke_04",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nikke_04_Name",
+  "equip": "Hair_Nikke_04_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nikke_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nikke_04",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_Hair_Nikke_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_Hair_Nikke_04_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nikke_05",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nikke_05_Name",
+  "equip": "Hair_Nikke_05_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nikke_05_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nikke_05",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_Hair_Nikke_05_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_Hair_Nikke_05_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "Hair_Nikke_06",
+  "category": "Hair",
+  "nameKey": "Item_Hair_Nikke_06_Name",
+  "equip": "Hair_Nikke_06_Part1",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "HairSalon_Hair_Nikke_06_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_Hair_Nikke_06",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_Hair_Nikke_06_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_Hair_Nikke_06_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_102",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_102_Name",
+  "equip": "BS_102",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_09_2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_09_2_Name",
+  "equip": "BS_09_2",
+  "boxes": [
+   {
+    "env": "DED20_EnvS_009",
+    "zone": "None",
+    "world": "?",
+    "group": "b_drown_Box14",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED20_EnvS_009",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_09_2_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_09_2_Var2_Name",
+  "equip": "BS_09_2_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_05",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_05_Name",
+  "equip": "BS_05",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_05_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_05_Var2_Name",
+  "equip": "BS_05_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_01_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_01_Var2_Name",
+  "equip": "BS_01_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_01",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_01_Name",
+  "equip": "BS_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "8 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_01"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_01_Var3",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_01_Var3_Name",
+  "equip": "BS_01_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_01_Var3_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "28 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_01_Var3"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_Raven",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Raven_Name",
+  "equip": "BS_Raven",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Bear",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Bear_Name",
+  "equip": "BS_Bear",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Bear_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Bear_Var2_Name",
+  "equip": "BS_Bear_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_30",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_30_Name",
+  "equip": "BS_30",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_30_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_30_Var2_Name",
+  "equip": "BS_30_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_37",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_37_Name",
+  "equip": "BS_37",
+  "boxes": [
+   {
+    "env": "SE_06_EnvS_024",
+    "zone": "None",
+    "world": "?",
+    "group": "b_elevator_Box21",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "SE_06_EnvS_024",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_37_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_37_Var2_Name",
+  "equip": "BS_37_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_37_Var3",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_37_Var3_Name",
+  "equip": "BS_37_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_20",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_20_Name",
+  "equip": "BS_20",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_20_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_20_Var2_Name",
+  "equip": "BS_20_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_19",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_19_Name",
+  "equip": "BS_19",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_19_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_19_Var2_Name",
+  "equip": "BS_19_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_19_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "6 ETC_Item_VendingMachineCoin",
+    "check": "None",
+    "cond": "CG_Shop_DesignPattern_BS_19_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_22",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_22_Name",
+  "equip": "BS_22",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_22_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_22_Var2_Name",
+  "equip": "BS_22_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Default_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_Default_Name",
+  "equip": "BS_Default_Var2",
+  "boxes": [
+   {
+    "env": "DED40_EnvS_088",
+    "zone": "None",
+    "world": "?",
+    "group": "b_Eidos9_Box5",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED40_EnvS_088",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Default",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Default_Var2_Name",
+  "equip": "BS_Default",
+  "boxes": [
+   {
+    "env": "DED40_EnvS_088",
+    "zone": "None",
+    "world": "?",
+    "group": "b_Eidos9_Box5",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED40_EnvS_088",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Default_Var3",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Default_Var3_Name",
+  "equip": "BS_Default_Var3",
+  "boxes": [
+   {
+    "env": "DED40_EnvS_088",
+    "zone": "None",
+    "world": "?",
+    "group": "b_Eidos9_Box5",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED40_EnvS_088",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Blue_Suit",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_Blue_Suit_Name",
+  "equip": "BS_Blue_Suit",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Yellow_Suit_Jacket",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_12_Name",
+  "equip": "BS_Yellow_Suit_Jacket",
+  "boxes": [
+   {
+    "env": "AYL_02_EnvS_011",
+    "zone": "None",
+    "world": "?",
+    "group": "b_abysslabor_Box1",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "AYL_02_EnvS_011",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Yellow_Suit_Jacket_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Yellow_Suit_Jacket_Var2_Name",
+  "equip": "BS_Yellow_Suit_Jacket_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Yellow_Suit",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Yellow_Suit_Name",
+  "equip": "BS_Yellow_Suit",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_Yellow_Suit_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "6 ETC_Item_VendingMachineCoin",
+    "check": "Ach_UnlockShopItem_BS_Yellow_Suit",
+    "cond": "CG_Shop_DesignPattern_BS_Yellow_Suit"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_Yellow_Suit_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Yellow_Suit_Var2_Name",
+  "equip": "BS_Yellow_Suit_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_Yellow_Suit_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "21 ETC_Item_VendingMachineCoin",
+    "check": "Ach_UnlockShopItem_BS_Yellow_Suit_Var2",
+    "cond": "CG_Shop_DesignPattern_BS_Yellow_Suit_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_02",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_02_Name",
+  "equip": "BS_02",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "3 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_02"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_02_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_02_Var2_Name",
+  "equip": "BS_02_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_02_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "11 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_02_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_99",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_99_Name",
+  "equip": "BS_99",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_53",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_53_Name",
+  "equip": "BS_53",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_53_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_53_Var2_Name",
+  "equip": "BS_53_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_50",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_50_Name",
+  "equip": "BS_50",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_50_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_50_Var2_Name",
+  "equip": "BS_50_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_54",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_54_Name",
+  "equip": "BS_54",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_47",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_47_Name",
+  "equip": "BS_47",
+  "boxes": [
+   {
+    "env": "SE_08_EnvS_098",
+    "zone": "None",
+    "world": "?",
+    "group": "b_elevator_Box40",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "SE_08_EnvS_098",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_47_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_47_Var2_Name",
+  "equip": "BS_47_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_13",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_13_Name",
+  "equip": "BS_13",
+  "boxes": [
+   {
+    "env": "ME_04_EnvS_128",
+    "zone": "None",
+    "world": "?",
+    "group": "b_matrix11_Box38",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "ME_04_EnvS_128",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_13_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_13_Var2_Name",
+  "equip": "BS_13_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_31",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_31_Name",
+  "equip": "BS_31",
+  "boxes": [
+   {
+    "env": "ME_04_EnvS_121",
+    "zone": "None",
+    "world": "?",
+    "group": "b_matrix11_Box24",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "ME_04_EnvS_121",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_31_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_31_Var2_Name",
+  "equip": "BS_31_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Leather_Jean",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_Leather_Jean_Name",
+  "equip": "BS_Leather_Jean",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_Leather_Jean_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_Leather_Jean"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_Leather_Jean_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Leather_Jean_Var2_Name",
+  "equip": "BS_Leather_Jean_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_Leather_Jean_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_Leather_Jean_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_Sailor_Jean",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_Sailor_Jean_Name",
+  "equip": "BS_Sailor_Jean",
+  "boxes": [
+   {
+    "env": "WLB_30_EnvS_063",
+    "zone": "None",
+    "world": "?",
+    "group": "b_desert_Box41",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLB_30_EnvS_063",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Sailor_Jean_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Sailor_Jean_Var2_Name",
+  "equip": "BS_Sailor_Jean_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_EVE_04",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_EVE_04_Name",
+  "equip": "BS_EVE_04",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_EVE_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_EVE_04"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_EVE_04_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_EVE_04_Var2_Name",
+  "equip": "BS_EVE_04_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_EVE_04_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_EVE_04_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_32",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_32_Name",
+  "equip": "BS_32",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_32_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_32"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_26",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_26_Name",
+  "equip": "BS_26",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_26_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_26_Var2_Name",
+  "equip": "BS_26_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_33",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_33_Name",
+  "equip": "BS_33",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_24",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_24_Name",
+  "equip": "BS_24",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_56",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_56_Name",
+  "equip": "BS_56",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_56_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_56"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_57",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_57_Name",
+  "equip": "BS_57",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_57_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_57"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_08",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_08_Name",
+  "equip": "BS_08",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_08_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_08_Var2_Name",
+  "equip": "BS_08_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_SilverKunoichi",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_SilverKunoichi_Name",
+  "equip": "BS_SilverKunoichi",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_SilverKunoichi_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_SilverKunoichi_Var2_Name",
+  "equip": "BS_SilverKunoichi_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_14",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_14_Name",
+  "equip": "BS_14",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_14_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_14_Var2_Name",
+  "equip": "BS_14_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_15",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_15_Name",
+  "equip": "BS_15",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_15_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_15"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_15_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_15_Var2_Name",
+  "equip": "BS_15_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_40",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_40_Name",
+  "equip": "BS_40",
+  "boxes": [
+   {
+    "env": "WLB_10_EnvS_077",
+    "zone": "None",
+    "world": "?",
+    "group": "b_desert_Box28",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLB_10_EnvS_077",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_40_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_40_Var2_Name",
+  "equip": "BS_40_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_40_Var3",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_40_Var3_Name",
+  "equip": "BS_40_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_45",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_45_Name",
+  "equip": "BS_45",
+  "boxes": [
+   {
+    "env": "WLA_10_EnvS_071",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box2",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_10_EnvS_071",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_45_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_45_Var2_Name",
+  "equip": "BS_45_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_16",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_16_Name",
+  "equip": "BS_16",
+  "boxes": [
+   {
+    "env": "WLA_40_EnvS_174",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box49",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_40_EnvS_174",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_16_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_16_Var2_Name",
+  "equip": "BS_16_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Black_Leather_bikini",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_Black_Leather_bikini_Name",
+  "equip": "BS_Black_Leather_bikini",
+  "boxes": [
+   {
+    "env": "WLB_20_EnvS_042",
+    "zone": "None",
+    "world": "?",
+    "group": "b_desert_Box19",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLB_20_EnvS_042",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_Black_Leather_bikini_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_Black_Leather_bikini_Var2_Name",
+  "equip": "BS_Black_Leather_bikini_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_44",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_44_Name",
+  "equip": "BS_44",
+  "boxes": [
+   {
+    "env": "WLA_40_EnvS_081",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box36",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_40_EnvS_081",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_44_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_44_Var2_Name",
+  "equip": "BS_44_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_44_Var3",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_44_Var3_Name",
+  "equip": "BS_44_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_03",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_03_Name",
+  "equip": "BS_03",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "8 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_03"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_03_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_03_Var2_Name",
+  "equip": "BS_03_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_03_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "28 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_03_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_42",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_42_Name",
+  "equip": "BS_42",
+  "boxes": [
+   {
+    "env": "DED40_EnvS_012",
+    "zone": "None",
+    "world": "?",
+    "group": "b_Eidos9_Box23",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED40_EnvS_012",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_42_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_42_Var2_Name",
+  "equip": "BS_42_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_55",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_55_Name",
+  "equip": "BS_55",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_55_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_55_Var2_Name",
+  "equip": "BS_55_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_17",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_17_Name",
+  "equip": "BS_17",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_17_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "3 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_17"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_21",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_21_Name",
+  "equip": "BS_21",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_21_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_21_Var2_Name",
+  "equip": "BS_21_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_43",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_43_Name",
+  "equip": "BS_43",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_43_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_43_Var2_Name",
+  "equip": "BS_43_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_White_Jean",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_White_Jean_Name",
+  "equip": "BS_White_Jean",
+  "boxes": [
+   {
+    "env": "DED40_EnvS_135",
+    "zone": "None",
+    "world": "?",
+    "group": "b_Eidos9_Box24",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED40_EnvS_135",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_White_Jean_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_White_Jean_Var2_Name",
+  "equip": "BS_White_Jean_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_48",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_48_Name",
+  "equip": "BS_48",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_48_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "6 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_48"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_48_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_48_Var2_Name",
+  "equip": "BS_48_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_48_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "21 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_48_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_07",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_07_Name",
+  "equip": "BS_07",
+  "boxes": [
+   {
+    "env": "SE_05_EnvS_093",
+    "zone": "None",
+    "world": "?",
+    "group": "b_elevator_Box10",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "SE_05_EnvS_093",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_07_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_07_Var2_Name",
+  "equip": "BS_07_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_41",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_41_Name",
+  "equip": "BS_41",
+  "boxes": [
+   {
+    "env": "DED20_EnvS_219",
+    "zone": "None",
+    "world": "?",
+    "group": "b_drown_Box39",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED20_EnvS_219",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_41_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_41_Var2_Name",
+  "equip": "BS_41_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_38",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_38_Name",
+  "equip": "BS_38",
+  "boxes": [
+   {
+    "env": "DED20_EnvS_168",
+    "zone": "None",
+    "world": "?",
+    "group": "b_drown_Box29",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "DED20_EnvS_168",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_38_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_38_Var2_Name",
+  "equip": "BS_38_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_34",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_34_Name",
+  "equip": "BS_34",
+  "boxes": [
+   {
+    "env": "WLA_40_EnvS_030",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box23",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_40_EnvS_030",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_34_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_34_Var2_Name",
+  "equip": "BS_34_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_24_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_24_Var2_Name",
+  "equip": "BS_24_Var2",
+  "boxes": [
+   {
+    "env": "WLA_30_EnvS_120",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box51",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "WLA_30_EnvS_120",
+    "actor": "WLA_30_EnvS_120",
+    "bp": "BP_Env_SupplyBox06.BP_Env_SupplyBox06_C",
+    "condition": "CG_IsNewGamePlus",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_23",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_23_Name",
+  "equip": "BS_23",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_23_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_23"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_23_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_23_Var2_Name",
+  "equip": "BS_23_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_23_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_23_Var2"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_11",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_11_Name",
+  "equip": "BS_11",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_11_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_11"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_10",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_10_Name",
+  "equip": "BS_10",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_10_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_10"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_04",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_04_Name",
+  "equip": "BS_04",
+  "boxes": [
+   {
+    "env": "ME_01_EnvS_029",
+    "zone": "None",
+    "world": "?",
+    "group": "b_matrix11_Box5",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "ME_01_EnvS_029",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_04_Var2",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_04_Var2_Name",
+  "equip": "BS_04_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "DesignPattern_BS_58",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_58_Name",
+  "equip": "BS_58",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Clyde_DesignPattern_BS_58_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1500 FishingPoint",
+    "check": "None",
+    "cond": "CG_Shop_DesignPattern_BS_58"
+   }
+  ]
+ },
+ {
+  "alias": "DesignPattern_BS_60",
+  "category": "Recipe",
+  "nameKey": "Item_DesignPattern_BS_60_Name",
+  "equip": "BS_60",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Clyde_DesignPattern_BS_60_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1500 FishingPoint",
+    "check": "None",
+    "cond": "CG_Shop_DesignPattern_BS_60"
+   }
+  ]
+ },
+ {
+  "alias": "BS_102",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_102_Name",
+  "equip": "BS_102",
+  "boxes": [],
+  "events": [],
+  "shop": []
+ },
+ {
+  "alias": "BS_Green_Suit",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Green_Suit_Name",
+  "equip": "BS_Green_Suit",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Green_Suit_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "100 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_09_2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_09_2_Name",
+  "equip": "BS_09_2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_09_2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "45 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_09_2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_09_2_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_09_2_Var2_Name",
+  "equip": "BS_09_2_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_09_2_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "45 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_09_2_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_05_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_05_Name",
+  "equip": "BS_05",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_05_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_05",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_05_Var2_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_05_Var2_Name",
+  "equip": "BS_05_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_05_Var2_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_05_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_01_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_01_Var2_Name",
+  "equip": "BS_01_Var2",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_143",
+    "zone": "None",
+    "world": "?",
+    "group": "b_DeluxeEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_143",
+    "actor": "Xion_10_EnvS_143",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_DeluxeEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_01_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "CG_HaveDeluxeNanoSuit"
+   }
+  ]
+ },
+ {
+  "alias": "BS_01",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_01_Name",
+  "equip": "BS_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "8 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_01"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_01",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_01_Var3",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_01_Var3_Name",
+  "equip": "BS_01_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_01_Var3_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "28 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_01_Var3"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_01_Var3_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_01_Var3",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Raven",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Raven_Name",
+  "equip": "BS_Raven",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Raven_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_Raven",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Bear",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Bear_Name",
+  "equip": "BS_Bear",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Bear_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_Bear",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Bear_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Bear_Var2_Name",
+  "equip": "BS_Bear_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Bear_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_Bear_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_30",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_30_Name",
+  "equip": "BS_30",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_30_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_30",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_30_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_30_Var2_Name",
+  "equip": "BS_30_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_30_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_30_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_37",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_37_Name",
+  "equip": "BS_37",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_37_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_37",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_37_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_37_Var2_Name",
+  "equip": "BS_37_Var2",
+  "boxes": [
+   {
+    "env": "WLA_10_EnvS_187",
+    "zone": "None",
+    "world": "?",
+    "group": "b_wasteland_Box42",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLA_10_EnvS_187",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_37_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_37_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_37_Var3",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_37_Var3_Name",
+  "equip": "BS_37_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_37_Var3_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_37_Var3",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_20",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_20_Name",
+  "equip": "BS_20",
+  "boxes": [
+   {
+    "env": "WLB_20_EnvS_089",
+    "zone": "None",
+    "world": "?",
+    "group": "b_desert_Box_RQ13",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "WLB_20_EnvS_089",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_20_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_20",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_20_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_20_Var2_Name",
+  "equip": "BS_20_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_20_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_20_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_19",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_19_Name",
+  "equip": "BS_19",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_19_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_19",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_19_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_19_Var2_Name",
+  "equip": "BS_19_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_19_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "6 ETC_Item_VendingMachineCoin",
+    "check": "None",
+    "cond": "CG_Shop_DesignPattern_BS_19_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_19_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_19_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_22",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_22_Name",
+  "equip": "BS_22",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_22_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_22",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_22_Var2_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_22_Var2_Name",
+  "equip": "BS_22_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_22_Var2_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_22_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Default_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Default_Name",
+  "equip": "BS_Default_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Default_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "OR_TDPv1_TDPv2"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Default",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Default_Var2_Name",
+  "equip": "BS_Default",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Default_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Default",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Default_Var3",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Default_Var3_Name",
+  "equip": "BS_Default_Var3",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_144",
+    "zone": "None",
+    "world": "?",
+    "group": "b_PreOrder_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_144",
+    "actor": "Xion_10_EnvS_144",
+    "bp": "BP_Env_SupplyBox06_2.BP_Env_SupplyBox06_2_C",
+    "condition": "CG_PreOrder",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Default_Var3_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "None",
+    "cond": "OR_TDPv3_TNSv3"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Blue_Suit_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Blue_Suit_Name",
+  "equip": "BS_Blue_Suit",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Blue_Suit_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Blue_Suit",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Yellow_Suit_Jacket",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Yellow_Suit_Jacket_Name",
+  "equip": "BS_Yellow_Suit_Jacket",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "StudioTest_BS_Yellow_Suit_Jacket_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "100 BetaCrystal",
+    "check": "None",
+    "cond": "None"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_Yellow_Suit_Jacket_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Yellow_Suit_Jacket",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Yellow_Suit_Jacket_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Yellow_Suit_Jacket_Var2_Name",
+  "equip": "BS_Yellow_Suit_Jacket_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Yellow_Suit_Jacket_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Yellow_Suit_Jacket_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Yellow_Suit",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Yellow_Suit_Name",
+  "equip": "BS_Yellow_Suit",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_Yellow_Suit_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "6 ETC_Item_VendingMachineCoin",
+    "check": "Ach_UnlockShopItem_BS_Yellow_Suit",
+    "cond": "CG_Shop_DesignPattern_BS_Yellow_Suit"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_Yellow_Suit_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Yellow_Suit",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Yellow_Suit_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Yellow_Suit_Var2_Name",
+  "equip": "BS_Yellow_Suit_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_Yellow_Suit_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "21 ETC_Item_VendingMachineCoin",
+    "check": "Ach_UnlockShopItem_BS_Yellow_Suit_Var2",
+    "cond": "CG_Shop_DesignPattern_BS_Yellow_Suit_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_Yellow_Suit_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Yellow_Suit_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_02",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_02_Name",
+  "equip": "BS_02",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "3 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_02"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_02",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_02_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_02_Var2_Name",
+  "equip": "BS_02_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_02_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "11 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_02_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_02_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_02_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_99",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_99_Name",
+  "equip": "BS_99",
+  "boxes": [
+   {
+    "env": "Xion_10_EnvS_240",
+    "zone": "None",
+    "world": "?",
+    "group": "b_CompleteEdition_Box",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "Xion_10_EnvS_240",
+    "actor": "Xion_10_EnvS_240",
+    "bp": "BP_Env_SupplyBox06_CompleteEdition.BP_Env_SupplyBox06_CompleteEdition_C",
+    "condition": "CG_CompleteEdition",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_99_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_99",
+    "cond": "CG_CompleteEdition_Entitlement"
+   }
+  ]
+ },
+ {
+  "alias": "BS_52",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_52_Name",
+  "equip": "BS_52",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_52_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_52",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_53",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_53_Name",
+  "equip": "BS_53",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_53_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_53",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_53_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_53_Var2_Name",
+  "equip": "BS_53_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_53_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_53_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_RoyalGuard_01",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_RoyalGuard_01_Name",
+  "equip": "BS_RoyalGuard_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_RoyalGuard_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_RoyalGuard_01",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_50",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_50_Name",
+  "equip": "BS_50",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_50_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_50",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_50_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_50_Var2_Name",
+  "equip": "BS_50_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_50_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_50_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_54",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_54_Name",
+  "equip": "BS_54",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_54_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_54",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_47",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_47_Name",
+  "equip": "BS_47",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_47_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_47",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_47_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_47_Var2_Name",
+  "equip": "BS_47_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_47_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_47_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_13",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_13_Name",
+  "equip": "BS_13",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_13_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_13",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_13_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_13_Var2_Name",
+  "equip": "BS_13_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_13_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_13_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_31",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_31_Name",
+  "equip": "BS_31",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_31_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_31",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_31_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_31_Var2_Name",
+  "equip": "BS_31_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_31_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_31_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Leather_Jean",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Leather_Jean_Name",
+  "equip": "BS_Leather_Jean",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_Leather_Jean_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_Leather_Jean"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_Leather_Jean_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Leather_Jean",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Leather_Jean_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Leather_Jean_Var2_Name",
+  "equip": "BS_Leather_Jean_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_Leather_Jean_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_Leather_Jean_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_Leather_Jean_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Leather_Jean_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Sailor_Jean",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Sailor_Jean_Name",
+  "equip": "BS_Sailor_Jean",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Sailor_Jean_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Sailor_Jean",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Sailor_Jean_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Sailor_Jean_Var2_Name",
+  "equip": "BS_Sailor_Jean_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Sailor_Jean_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Sailor_Jean_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_EVE_04",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_EVE_04_Name",
+  "equip": "BS_EVE_04",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_EVE_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_EVE_04"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_EVE_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_EVE_04",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_EVE_04_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_EVE_04_Var2_Name",
+  "equip": "BS_EVE_04_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_EVE_04_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_EVE_04_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_EVE_04_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_EVE_04_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_32",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_32_Name",
+  "equip": "BS_32",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_32_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_32"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_32_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_32",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_26",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_26_Name",
+  "equip": "BS_26",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_26_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_26",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_26_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_26_Var2_Name",
+  "equip": "BS_26_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_26_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_26_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_33",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_33_Name",
+  "equip": "BS_33",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_33_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_33",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_33_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_33_Var2_Name",
+  "equip": "BS_33_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_33_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_33_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_24_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_24_Name",
+  "equip": "BS_24",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_24_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_24",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_56",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_56_Name",
+  "equip": "BS_56",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_56_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_56"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_56_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_56",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_57",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_57_Name",
+  "equip": "BS_57",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_57_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_57"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_57_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_57",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_08",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_08_Name",
+  "equip": "BS_08",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_08_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_08",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_08_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_08_Var2_Name",
+  "equip": "BS_08_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_08_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_08_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_SilverKunoichi",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_SilverKunoichi_Name",
+  "equip": "BS_SilverKunoichi",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_SilverKunoichi_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_SilverKunoichi",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_SilverKunoichi_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_SilverKunoichi_Var2_Name",
+  "equip": "BS_SilverKunoichi_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_SilverKunoichi_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_SilverKunoichi_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_14_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_14_Name",
+  "equip": "BS_14",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_14_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_14",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_14_Var2_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_14_Var2_Name",
+  "equip": "BS_14_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_14_Var2_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_14_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_15",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_15_Name",
+  "equip": "BS_15",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_15_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "10 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_15"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_15_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_15",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_15_Var2_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_15_Var2_Name",
+  "equip": "BS_15_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_15_Var2_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_15_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_40",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_40_Name",
+  "equip": "BS_40",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_40_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_40",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_40_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_40_Var2_Name",
+  "equip": "BS_40_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_40_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_40_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_40_Var3",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_40_Var3_Name",
+  "equip": "BS_40_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_40_Var3_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_40_Var3",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_45",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_45_Name",
+  "equip": "BS_45",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_45_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_45",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_45_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_45_Var2_Name",
+  "equip": "BS_45_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_45_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_45_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_16",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_16_Name",
+  "equip": "BS_16",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_16_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_16",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_16_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_16_Var2_Name",
+  "equip": "BS_16_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_16_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_16_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Black_Leather_bikini",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Black_Leather_bikini_Name",
+  "equip": "BS_Black_Leather_bikini",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Black_Leather_bikini_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Black_Leather_bikini",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Black_Leather_bikini_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Black_Leather_bikini_Var2_Name",
+  "equip": "BS_Black_Leather_bikini_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Black_Leather_bikini_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_Black_Leather_bikini_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_44",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_44_Name",
+  "equip": "BS_44",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_44_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_44",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_44_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_44_Var2_Name",
+  "equip": "BS_44_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_44_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_44_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_44_Var3_E",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_44_Var3_Name",
+  "equip": "BS_44_Var3",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_44_Var3_E_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_44_Var3",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_03",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_03_Name",
+  "equip": "BS_03",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "8 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_03"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_03",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_03_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_03_Var2_Name",
+  "equip": "BS_03_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_03_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "28 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_03_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_03_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_03_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_42",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_42_Name",
+  "equip": "BS_42",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_42_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_42",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_42_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_42_Var2_Name",
+  "equip": "BS_42_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_42_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_42_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_55",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_55_Name",
+  "equip": "BS_55",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_55_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_55",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_55_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_55_Var2_Name",
+  "equip": "BS_55_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_55_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_55_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_17",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_17_Name",
+  "equip": "BS_17",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_17_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "3 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_17"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_17_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_17",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_21",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_21_Name",
+  "equip": "BS_21",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_21_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_21",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_21_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_21_Var2_Name",
+  "equip": "BS_21_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_21_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_21_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_43",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_43_Name",
+  "equip": "BS_43",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_43_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_43",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_43_Var2",
+  "category": "NanoSuit",
+  "nameKey": "BS_43_Var2_Name",
+  "equip": "BS_43_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_43_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_43_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_OneMillion_01",
+  "category": "NanoSuit",
+  "nameKey": "BS_OneMillion_01_Name",
+  "equip": "BS_OneMillion_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_OneMillion_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_OneMillion_01",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_18",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_18_Name",
+  "equip": "BS_18",
+  "boxes": [
+   {
+    "env": "ME_04_EnvS_135",
+    "zone": "None",
+    "world": "?",
+    "group": "b_matrix11_Box42",
+    "rewardTag": "Open",
+    "pos": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "spawnPoint": "None",
+    "actor": "ME_04_EnvS_135",
+    "bp": "",
+    "condition": "None",
+    "ngPlus": "False"
+   }
+  ],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_18_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_18",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_White_Jean",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_White_Jean_Name",
+  "equip": "BS_White_Jean",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_White_Jean_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_White_Jean",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_White_Jean_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_White_Jean_Var2_Name",
+  "equip": "BS_White_Jean_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_White_Jean_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_White_Jean_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_48",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_48_Name",
+  "equip": "BS_48",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_48_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "6 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_48"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_48_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_48",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_48_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_48_Var2_Name",
+  "equip": "BS_48_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Roxane_DesignPattern_BS_48_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "21 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_RoxaneShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_48_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_48_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_48_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_07",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_07_Name",
+  "equip": "BS_07",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_07_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_07",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_07_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_07_Var2_Name",
+  "equip": "BS_07_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_07_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_07_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_41",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_41_Name",
+  "equip": "BS_41",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_41_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_41",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_41_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_41_Var2_Name",
+  "equip": "BS_41_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_41_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_41_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_38",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_38_Name",
+  "equip": "BS_38",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_38_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_38",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_38_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_38_Var2_Name",
+  "equip": "BS_38_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_38_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_38_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_34",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_34_Name",
+  "equip": "BS_34",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_34_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_34",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_34_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_34_Var2_Name",
+  "equip": "BS_34_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_34_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_34_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_24_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_24_Var2_Name",
+  "equip": "BS_24_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_24_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_24_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_23",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_23_Name",
+  "equip": "BS_23",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_23_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_23"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_23_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_23",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_23_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_23_Var2_Name",
+  "equip": "BS_23_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_23_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_3",
+    "cond": "CG_Shop_DesignPattern_BS_23_Var2"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_23_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_23_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_11",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_11_Name",
+  "equip": "BS_11",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_11_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "4 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_11"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_11_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_11",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_10",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_10_Name",
+  "equip": "BS_10",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Lyle_DesignPattern_BS_10_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "14 ETC_Item_VendingMachineCoin",
+    "check": "Ach_Friendship_LyleShop_2",
+    "cond": "CG_Shop_DesignPattern_BS_10"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_10_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_10",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_04",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_04_Name",
+  "equip": "BS_04",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_04",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_04_Var2",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_04_Var2_Name",
+  "equip": "BS_04_Var2",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_04_Var2_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_04_Var2",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_58",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_58_Name",
+  "equip": "BS_58",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Clyde_DesignPattern_BS_58_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1500 FishingPoint",
+    "check": "None",
+    "cond": "CG_Shop_DesignPattern_BS_58"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_58_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_58",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_60",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_60_Name",
+  "equip": "BS_60",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "Clyde_DesignPattern_BS_60_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1500 FishingPoint",
+    "check": "None",
+    "cond": "CG_Shop_DesignPattern_BS_60"
+   },
+   {
+    "row": "NanosuitMaking_1_BS_60_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Ach_Shop_ItemAlias_DesignPattern_BS_60",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Christmas_01",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Christmas_01_Name",
+  "equip": "BS_Christmas_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Christmas_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "75 ElastomerFiber",
+    "check": "Acquire_Item_BS_Christmas_01",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nier_01",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nier_01_Name",
+  "equip": "BS_Nier_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nier_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nier_01",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_BS_Nier_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_01_NoHave"
+   },
+   {
+    "row": "Emil_BS_Nier_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_01_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nier_02",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nier_02_Name",
+  "equip": "BS_Nier_02",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nier_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nier_02",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_BS_Nier_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_02_NoHave"
+   },
+   {
+    "row": "Emil_BS_Nier_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_02_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nier_03",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nier_03_Name",
+  "equip": "BS_Nier_03",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nier_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nier_03",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_BS_Nier_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_03_NoHave"
+   },
+   {
+    "row": "Emil_BS_Nier_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_03_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nier_04",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nier_04_Name",
+  "equip": "BS_Nier_04",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nier_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nier_04",
+    "cond": "CG_NierDLC_Item"
+   },
+   {
+    "row": "Emil_BS_Nier_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_04_NoHave"
+   },
+   {
+    "row": "Emil_BS_Nier_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "2 Money_Nier",
+    "check": "None",
+    "cond": "CG_BS_Nier_04_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nikke_01",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nikke_01_Name",
+  "equip": "BS_Nikke_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nikke_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nikke_01",
+    "cond": "CG_NikkeDLC_Item"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nikke_02",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nikke_02_Name",
+  "equip": "BS_Nikke_02",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nikke_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nikke_02",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_BS_Nikke_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_BS_Nikke_02_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nikke_03",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nikke_03_Name",
+  "equip": "BS_Nikke_03",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nikke_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nikke_03",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_BS_Nikke_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_BS_Nikke_03_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nikke_04",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nikke_04_Name",
+  "equip": "BS_Nikke_04",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nikke_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nikke_04",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_BS_Nikke_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_BS_Nikke_04_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nikke_05",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nikke_05_Name",
+  "equip": "BS_Nikke_05",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nikke_05_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nikke_05",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_BS_Nikke_05_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_BS_Nikke_05_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Nikke_06",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Nikke_06_Name",
+  "equip": "BS_Nikke_06",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Nikke_06_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Nikke_06",
+    "cond": "CG_NikkeDLC_Item"
+   },
+   {
+    "row": "Bolt_BS_Nikke_06_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "1 Money_Nikke",
+    "check": "None",
+    "cond": "CG_BS_Nikke_06_NoHave"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Bayonetta_01",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Bayonetta_01_Name",
+  "equip": "BS_Bayonetta_01",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Bayonetta_01_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Bayonetta_01",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Bayonetta_02",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Bayonetta_02_Name",
+  "equip": "BS_Bayonetta_02",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Bayonetta_02_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Bayonetta_02",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Bayonetta_03",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Bayonetta_03_Name",
+  "equip": "BS_Bayonetta_03",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Bayonetta_03_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Bayonetta_03",
+    "cond": "None"
+   }
+  ]
+ },
+ {
+  "alias": "BS_Bayonetta_04",
+  "category": "NanoSuit",
+  "nameKey": "Item_BS_Bayonetta_04_Name",
+  "equip": "BS_Bayonetta_04",
+  "boxes": [],
+  "events": [],
+  "shop": [
+   {
+    "row": "NanosuitMaking_1_BS_Bayonetta_04_x1_Buy",
+    "shop": "ESBShopType_Buy",
+    "price": "0 None",
+    "check": "Acquire_Item_BS_Bayonetta_04",
+    "cond": "None"
+   }
+  ]
+ }
+]

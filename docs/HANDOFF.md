@@ -1,0 +1,254 @@
+# HANDOFF: exactly where work stopped
+
+Last updated: 2026-12-05 (end of the first working session, written by Claude).
+
+## 0. TL;DR
+
+- **Working and deployed:** outfits only.
+  - Compass bar at the top of the HUD (`ui.lua`).
+  - Pins on the in-game world map (`mappins.lua`).
+  - Collected-state tracking (`tracker.lua`).
+  - Data comes from `outfit_db.lua` (43 outfit boxes).
+  - The user tested it and loved the map pins ("Exatamente isso que eu queria").
+- **In progress:** extending everything to *all* collectibles.
+  - The data side is done. `node tools/build-collect-db.js` generates
+    `OutfitPins/scripts/collect_db.lua` with about 750 markers across 13 worlds, each with a
+    category, position, and a rule for when it counts as collected.
+- **Not done yet:**
+  1. Extract the localized names for the new markers. There are 379 string keys in
+     `data/name_keys.tsv`.
+  2. Generalize `tracker.lua` to the new marker schema.
+  3. Wire `collect_db.lua` into `main.lua` in place of `outfit_db.lua`.
+  4. Give each category its own color and label in `ui.lua` and `mappins.lua`, and reduce clutter
+     on the map.
+  5. Test in game.
+
+## 1. The user's latest request (verbatim, PT-BR)
+
+> infelizmente so mostrar onde ta as roupas não é suficiente pq tem varios items ou caixas que
+> desbloqueiam de outros lugares. Quero que vc adicione novos marcadores para essas outras coisas.
+> Mas so dos colecionáveis. Coisas que ja mostram no mapa não vejo sentido. Então coisas tipo, cans,
+> memorysticks, documents, exteriors (roupas), tudo isso tem que mostrar. Agora waypoints, npc
+> shops, camps, etc, essas coisas não precisa
+
+They attached a map legend (from a web map) with these categories:
+- Cans, Memorysticks, Documents, Passcodes, Exteriors, Exospine, Gears.
+- Body Cores, Beta Cores, Weapon Cores, Drone Modules, Tumbler Modules.
+- Camps, Waypoints, NPC Shops, Fishing Spots, Supply Boxes, Chests.
+
+**Include** everything except what the game's own map already shows: camps, waypoints, NPC shops,
+and probably fishing spots, which are unclear but treated as excluded.
+
+## 2. State of the user's machine right now
+
+- The game was running at the end of the session. The previous `mappins.lua` was hot-loaded through
+  the dev channel, and an older copy of it was disabled with `debug.setupvalue`. All of this
+  disappears on the next game start.
+- **Dev mode is ON.** `Mods/OutfitPins/out/dev.txt` exists. Leave it on while developing. Turn it
+  off at the end by deleting `dev.txt` and tell the user.
+- Deployed `scripts/` match the repo's `OutfitPins/scripts/`, except `collect_db.lua`, which is new
+  and not deployed or loaded.
+- The mod's `out/` folder in the game directory also holds every raw dump. Copy them into
+  `data/raw/` with `tools/sync-raw.ps1` before running the builders. This includes the new
+  `tbl_AlbumTable.tsv`, `tbl_AchievementTable.tsv` and the matching `rows_*.txt`.
+
+## 3. Exact next steps (do them in this order)
+
+### Step 1: extract the localized names
+
+`data/name_keys.tsv` lists `<StringTable>\t<key>` for everything `collect_db.lua` still lacks:
+- 276 × `StringTable_Records` (record titles, e.g. `Records_DED10_Memory_11_Title`);
+- 103 × `ItemStringTable` (cans, gear, exospines, cores).
+
+1. Write a dev command modeled on `devcmds/names2.lua`:
+   - For each key, call
+     `ktl:TextFromStringTable(FName("/Game/Local/Localize/<Table>.<Table>"), key):ToString()`.
+   - Write `out/names_collect.tsv` with lines `key\ttext`.
+2. If the result equals the key itself, the string table is not loaded. Ask the user to open the
+   in-game "Banco de Dados" (Database) menu once, then retry.
+   - **Never `LoadAsset` while a map is loading.** That crashed the game.
+3. Embed the key list in the command, or have the command read a file you put in `out/`. The
+   command runs with `io` available.
+4. `tools/sync-raw.ps1`, then `node tools/build-collect-db.js` again. The "name keys still needed"
+   count should drop to ~0.
+
+### Step 2: generalize `tracker.lua`
+
+The new marker schema, from `collect_db.lua`:
+
+```lua
+{ id = "DED20_EnvS_197",          -- env spawn row (ZoneEnvSpawnTable) or spawn point name
+  world = "DrownedEidosDistrict", cat = "document",
+  x = 35169, y = -17331, z = 16349, -- may be nil: then fill from the save (ActorLocation)
+  init = "Off",                     -- InitStateTag of the object
+  records = { { kind = "document", ach = "Ach_Album_Unlock_Item_Records_DED20_Memory_13", title = "..." } },
+  states = { "CallPuzzle" },        -- object states that mean "collected"
+  names = { "DED20_EnvS_197_alt" }, -- other names the save/hooks may use for the same object
+  pickup = "BodyCore",              -- loose pickup: done when that item is added near the marker
+  nier = true,                      -- NieR can (shared currency item → state-based only)
+  items = { { alias = "Gear_X", unique = true, equip = "", name = "..." } } }
+```
+
+Done logic. A marker is collected if **any** of these hold:
+1. It has `records` and **every** `records[i].ach` is completed.
+   - From the save: `SBAchievement.AchievementList` entries with `bCompleted == true`.
+   - Live: the env-state hook. When the object enters one of `m.states`, mark all of its record
+     achievements done.
+2. `opened[m.id]`, meaning either:
+   - the save's `StateInfoList[].bDropedReward` is true; or
+   - a live state change into one of `m.states`, or into a state containing "open"/"complete"
+     (this is the current behavior).
+3. `envState[m.id]` is one of `m.states`. Examples: boxes `Open`, angel remains `On`, NieR cans
+   `On`/`GetCan`.
+4. All `items` with `unique = true` are owned, if there is at least one.
+   - "Owned" means it is in the inventory, has a completed `Acquire_Item_<alias>` achievement, or
+     was added live.
+   - `equip` is an alternative alias, used for outfit recipes.
+5. `pickup`: the live `ServerRequest_ItemBucketItemAdd` reports that alias while the player is
+   within ~15 m of the marker. Then set `opened[m.id]`.
+
+Blocked ("indisponível", counted but hidden) if either:
+- `envState[m.id] == "Off"` and `m.init ~= "Off"`; this is the current rule, generalized;
+- the save says `EnvActivate == "ESBObject_Disable"` for that object (new; read it in `scanOne`).
+
+Do **not** block on the table's `InitActivate` alone. Activation can change mid-session and
+nothing hooks it.
+
+Implementation notes:
+- `markersById` must index every name in `m.names` as well, for both the save and the hooks.
+- Persist the new facts in `out/collected.txt`:
+  - add `A <achievement>` lines;
+  - keep `I` (items), `E` (opened), `S` (env state) and `P` (position from save);
+  - optionally add `D <env>` for disabled envs.
+- In `scanOne`, also read `Ach_Album_Unlock_*` achievements and `bCompleted`.
+  - Today it reads only `Acquire_Item_*` and ignores `bCompleted`.
+  - Read `e.EnvActivate` with a safe ToString on the enum. If that is risky, read it as a byte
+    and compare.
+- `scanOne` currently counts `roupa=` for marker envs seen. Rename it to something generic.
+- Keep the scan cheap. It runs once per load on about 700 env entries.
+- `ServerRequest_ZoneEnvChangeState` gives `(guid, envName, stateTag)`. Look up `envName` in
+  `markersById` through all of its names.
+
+### Step 3: `main.lua`
+
+- `dofile(scriptDir .. "collect_db.lua")` instead of `outfit_db.lua`. Keep the old file until the
+  new one is verified, then delete `outfit_db.lua` and `tools/build-db.js`.
+- `markerName(m)` by category:
+  - Records: `"<Kind>: <title>"`, plus `" (+N)"` when the marker has several records.
+  - Item-based (outfit, gear, exospine, can, cores): the first not-yet-owned unique item name,
+    plus `(+N)`, exactly as today. Cans get the prefix `"Lata: "`.
+  - Plain boxes: `"Caixa de suprimentos"`. Chests: `"Baú"`.
+  - If a name is empty, fall back to the category word.
+- Portuguese category words, agreed implicitly in the session and adjustable:
+
+  | cat | word |
+  |---|---|
+  | outfit | Roupa |
+  | can | Lata |
+  | memory | Pen drive |
+  | document | Documento |
+  | passcode | Senha |
+  | exospine | Exospine |
+  | gear | Equipamento |
+  | bodycore | Núcleo corporal |
+  | betacore | Núcleo beta |
+  | weaponcore | Núcleo de arma |
+  | dronecore | Módulo de drone |
+  | tumblercore | Módulo tumbler |
+  | chest | Baú |
+  | box | Caixa de suprimentos |
+
+- Expose `shared.category(m)` and `shared.color(cat)` for `ui.lua` and `mappins.lua`.
+
+### Step 4: `ui.lua` (compass) and `mappins.lua` (map)
+
+- Proposed colors, close to the legend the user sent:
+
+  | cat | color |
+  |---|---|
+  | outfit | pink 1,.45,.78 (the user already likes it) |
+  | can | red .95,.25,.25 |
+  | memory | blue .3,.5,1 |
+  | document | green .35,.9,.45 |
+  | passcode | magenta .95,.3,.95 |
+  | exospine | purple .65,.4,1 |
+  | gear | gold 1,.8,.2 |
+  | bodycore | orange 1,.55,.15 |
+  | betacore | teal .2,.75,.8 |
+  | weaponcore | light pink 1,.7,.8 |
+  | dronecore | yellow 1,.95,.3 |
+  | tumblercore | salmon 1,.6,.55 |
+  | chest | turquoise .25,.85,.7 |
+  | box | brown .8,.45,.3 |
+
+- **Compass:**
+  - Color each of the 4 pins by its marker's category. Call `SetColorAndOpacity` only when the
+    color changes.
+  - Header: `"Colecionáveis aqui: N  (+M indisponíveis)"` instead of `"Roupas aqui"`.
+- **Map:**
+  - Color each diamond by category.
+  - Xion alone will have about 70 pins, so show labels only when zoomed in. `map.CurrentSize` is
+    1, 1.5 or 2.5; show labels at ≥ 1.5 or only at 2.5, then test.
+  - Consider a small legend/count line on the map. It must be created and updated only inside the
+    map Tick hook.
+  - The overlay rebuild guard (`recentBuilds`) and the address comparison **must stay**.
+- Optional, then ask the user: a key (e.g. F8) to hide plain boxes and chests, which are the most
+  numerous.
+
+### Step 5: test in game
+
+The user is in **Xion**. The current database has there: about 30 documents, 8 cans, 5 memory
+sticks, 8 outfits, 6 gear, plus boxes and chests.
+
+1. Deploy with `tools/deploy.ps1`.
+2. Ask the user before restarting the game, or hot-load through the dev channel. Hot-loading needs
+   care: the hooks of already-loaded modules stay registered (see DEV-WORKFLOW).
+3. In the log, check:
+   - `carregado: N marcadores em M mundos`;
+   - `mundo: ... -> Xion (N marcadores)`;
+   - `save em memória: ...` about 12 s after entering;
+   - `pins do mapa: ligados` when the menu opens.
+4. Take a screenshot of the HUD and of the map with `tools/debug/capwin.ps1`. Compare pin positions
+   against the game's own icons.
+5. Ask the user to pick up a document or can and check that it disappears.
+6. Watch for crashes (see `tools/debug/crashwatch.sh`).
+
+## 4. Open questions and pending items for the user
+
+- **1 s hitch when closing a menu.** The user asked whether the mod causes it. It is not the old
+  map-widget leak, which came later. F6 is *not* a valid test because the hooks still run. Test by
+  setting `OutfitPins : 0` in `mods.txt` and comparing. Not done yet.
+- Whether plain supply boxes and chests should show by default. They are the bulk: about 260
+  boxes/chests vs about 490 real collectibles.
+- Fishing spots: probably not wanted, since the game map shows them. Confirm.
+- Known gaps:
+  - Records unlocked by items with no fixed place (tumbler drops, quest rewards, Xion NPCs) are
+    intentionally not mapped.
+  - Outfits given as quest rewards are not mapped.
+  - NG+ variants are not modeled.
+  - About 73 markers have no harvested position. They appear once the save gives an
+    `ActorLocation`. Most are night-variant worlds (DEDNight, WLANight, MENight) and AbyssLab.
+
+## 5. Numbers from the last build (for sanity checks)
+
+`node tools/build-collect-db.js` printed, per category:
+
+| category | count |
+|---|---|
+| memory | 171 |
+| document | 84 |
+| can | 64 |
+| outfit | 43 |
+| gear | 35 |
+| betacore | 20 |
+| bodycore | 19 |
+| passcode | 14 |
+| exospine | 12 |
+| dronecore | 1 |
+| box | about 200 |
+| chest | about 57 |
+
+Worlds covered: Xion, WasteLandA, WasteLandB, DrownedEidosDistrict, DEDA, SpaceElevator,
+MatrixEleven, AltesLab, AbyssLab, DLCMatrix13, ForbiddenAreas_01, DEDNight, WLANight.
+
+There are 379 name keys still to extract.

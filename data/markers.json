@@ -1,0 +1,1033 @@
+{
+ "markers": [
+  {
+   "id": "AYL_02_EnvS_011",
+   "kind": "box",
+   "world": "AbyssLab",
+   "zone": "Zone_AYL_02",
+   "actor": "AYL_02_EnvS_011",
+   "x": null,
+   "y": null,
+   "z": null,
+   "cls": null,
+   "level": null,
+   "items": [
+    {
+     "alias": "DesignPattern_BS_Yellow_Suit_Jacket",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_12_Name",
+     "equip": "BS_Yellow_Suit_Jacket",
+     "name": "Padrão de Design: Traje de Mergulho Planetário (3º)",
+     "en": "Design Pattern: Planet Diving Suit (3rd)"
+    }
+   ]
+  },
+  {
+   "id": "DED40_EnvS_012",
+   "kind": "box",
+   "world": "DEDA",
+   "zone": "Zone_DED40",
+   "actor": "DED40_EnvS_012",
+   "x": 23449,
+   "y": -112114,
+   "z": 12263,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F01_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_42",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_42_Name",
+     "equip": "BS_42",
+     "name": "Padrão de Design: Motivação",
+     "en": "Design Pattern: Motivation"
+    }
+   ]
+  },
+  {
+   "id": "DED40_EnvS_088",
+   "kind": "box",
+   "world": "DEDA",
+   "zone": "Zone_DED40",
+   "actor": "DED40_EnvS_088",
+   "x": -14778,
+   "y": -73434,
+   "z": 13509,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F01_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_Default_Var2",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_Default_Name",
+     "equip": "BS_Default_Var2",
+     "name": "Padrão de Design: Traje de Mergulho Planetário (6º)",
+     "en": "Design Pattern: Planet Diving Suit (6th)"
+    },
+    {
+     "alias": "DesignPattern_BS_Default",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_Default_Var2_Name",
+     "equip": "BS_Default",
+     "name": "Padrão de Design: Traje de Mergulho Planetário (6º) V2",
+     "en": "Design Pattern: Planet Diving Suit (6th) V2"
+    },
+    {
+     "alias": "DesignPattern_BS_Default_Var3",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_Default_Var3_Name",
+     "equip": "BS_Default_Var3",
+     "name": "Padrão de Design: Traje de Mergulho Planetário (6º) V3",
+     "en": "Design Pattern: Planet Diving Suit (6th) V3"
+    }
+   ]
+  },
+  {
+   "id": "DED40_EnvS_135",
+   "kind": "box",
+   "world": "DEDA",
+   "zone": "Zone_DED40",
+   "actor": "DED40_EnvS_135",
+   "x": -19507,
+   "y": -99801,
+   "z": 11806,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F01_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_White_Jean",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_White_Jean_Name",
+     "equip": "BS_White_Jean",
+     "name": "Padrão de Design: Top Punk",
+     "en": "Design Pattern: Punk Top"
+    }
+   ]
+  },
+  {
+   "id": "DED20_EnvS_009",
+   "kind": "box",
+   "world": "DrownedEidosDistrict",
+   "zone": "Zone_DED20",
+   "actor": "DED20_EnvS_009",
+   "x": 31457,
+   "y": -18944,
+   "z": 20629,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F02_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_09_2",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_09_2_Name",
+     "equip": "BS_09_2",
+     "name": "Padrão de Design: Traje de Mergulho Planetário (7º) V2",
+     "en": "Design Pattern: Planet Diving Suit (7th) V2"
+    }
+   ]
+  },
+  {
+   "id": "DED20_EnvS_074",
+   "kind": "box",
+   "world": "DrownedEidosDistrict",
+   "zone": "Zone_DED20",
+   "actor": "DED20_EnvS_074",
+   "x": 21866,
+   "y": -16365,
+   "z": 20745,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F02_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DroneSeal_002",
+     "category": "Drone",
+     "nameKey": "Item_DroneSeal_003_Name",
+     "equip": "DroneSeal_002",
+     "name": "Pacote de Blindagem",
+     "en": "Armored Pack"
+    }
+   ]
+  },
+  {
+   "id": "DED20_EnvS_168",
+   "kind": "box",
+   "world": "DrownedEidosDistrict",
+   "zone": "Zone_DED20",
+   "actor": "DED20_EnvS_168",
+   "x": 1448,
+   "y": -19888,
+   "z": 19650,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F02_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_38",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_38_Name",
+     "equip": "BS_38",
+     "name": "Padrão de Design: Paixão Vermelha",
+     "en": "Design Pattern: Red Passion"
+    }
+   ]
+  },
+  {
+   "id": "DED20_EnvS_219",
+   "kind": "box",
+   "world": "DrownedEidosDistrict",
+   "zone": "Zone_DED20",
+   "actor": "DED20_EnvS_219",
+   "x": 30596,
+   "y": -17271,
+   "z": 16292,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F02_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_41",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_41_Name",
+     "equip": "BS_41",
+     "name": "Padrão de Design: Aventura nas Terras Áridas",
+     "en": "Design Pattern: Wasteland Adventurer"
+    }
+   ]
+  },
+  {
+   "id": "DED20_EnvS_244",
+   "kind": "box",
+   "world": "DrownedEidosDistrict",
+   "zone": "Zone_DED20",
+   "actor": "DED20_EnvS_244",
+   "x": 3991,
+   "y": -12161,
+   "z": 20416,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "F02_Area02_LD_Unload",
+   "items": [
+    {
+     "alias": "Earring_001",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_001_Name",
+     "equip": "Earring_001",
+     "name": "Lágrima Carmesim",
+     "en": "Crimson Tear"
+    }
+   ]
+  },
+  {
+   "id": "DED30_EnvS_002",
+   "kind": "box",
+   "world": "DrownedEidosDistrict",
+   "zone": "Zone_DED30",
+   "actor": "DED30_EnvS_002",
+   "x": -5961,
+   "y": -43196,
+   "z": 15803,
+   "cls": "Env_DropPodSwitch_C",
+   "level": "F02_Area03_LD_Unload",
+   "items": [
+    {
+     "alias": "Earring_008",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_008_Name",
+     "equip": "Earring_008",
+     "name": "Lembrança Duradoura",
+     "en": "Hanging Memory"
+    }
+   ]
+  },
+  {
+   "id": "ME_01_EnvS_029",
+   "kind": "box",
+   "world": "MatrixEleven",
+   "zone": "Zone_ME_01",
+   "actor": "ME_01_EnvS_029",
+   "x": 36327,
+   "y": 25475,
+   "z": -1260,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "Matrix_XI_Area01_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_04",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_04_Name",
+     "equip": "BS_04",
+     "name": "Padrão de Design: Vestido de Tricô do Dia a Dia",
+     "en": "Design Pattern: Daily Knitted Dress"
+    }
+   ]
+  },
+  {
+   "id": "ME_01_EnvS_073",
+   "kind": "box",
+   "world": "MatrixEleven",
+   "zone": "Zone_ME_01",
+   "actor": "ME_01_EnvS_073",
+   "x": 37625,
+   "y": 40751,
+   "z": -1258,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "Matrix_XI_Area01_LD_Unload",
+   "items": [
+    {
+     "alias": "Earring_002",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_002_Name",
+     "equip": "Earring_002",
+     "name": "Ponto Azul",
+     "en": "Blue Point"
+    }
+   ]
+  },
+  {
+   "id": "ME_03_EnvS_064",
+   "kind": "box",
+   "world": "MatrixEleven",
+   "zone": "Zone_ME_03",
+   "actor": "ME_03_EnvS_064",
+   "x": 26957,
+   "y": -32298,
+   "z": 4284,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "Matrix_XI_Area03_LD_Unload",
+   "items": [
+    {
+     "alias": "AdamCostume_004",
+     "category": "Adam",
+     "nameKey": "Item_AdamCostume_004_Name",
+     "equip": "AdamCostume_004",
+     "name": "Camaleão",
+     "en": "Chameleon"
+    }
+   ]
+  },
+  {
+   "id": "ME_04_EnvS_121",
+   "kind": "box",
+   "world": "MatrixEleven",
+   "zone": "Zone_ME_04",
+   "actor": "ME_04_EnvS_121",
+   "x": 56755,
+   "y": -83054,
+   "z": 2024,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "Matrix_XI_Area04_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_31",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_31_Name",
+     "equip": "BS_31",
+     "name": "Padrão de Design: Força do Dia a Dia",
+     "en": "Design Pattern: Daily Force"
+    }
+   ]
+  },
+  {
+   "id": "ME_04_EnvS_128",
+   "kind": "box",
+   "world": "MatrixEleven",
+   "zone": "Zone_ME_04",
+   "actor": "ME_04_EnvS_128",
+   "x": 39066,
+   "y": -76808,
+   "z": 2302,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "Matrix_XI_Area04_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_13",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_13_Name",
+     "equip": "BS_13",
+     "name": "Padrão de Design: Mascote do Dia a Dia",
+     "en": "Design Pattern: Daily Mascot"
+    }
+   ]
+  },
+  {
+   "id": "ME_04_EnvS_135",
+   "kind": "box",
+   "world": "MatrixEleven",
+   "zone": "Zone_ME_04",
+   "actor": "ME_04_EnvS_135",
+   "x": 58657,
+   "y": -78551,
+   "z": 1076,
+   "cls": "BP_Env_SupplyBox02_2_C",
+   "level": "Matrix_XI_Area04_LD_Unload",
+   "items": [
+    {
+     "alias": "BS_18",
+     "category": "NanoSuit",
+     "nameKey": "Item_BS_18_Name",
+     "equip": "BS_18",
+     "name": "Fio do Oceano",
+     "en": "Ocean String"
+    }
+   ]
+  },
+  {
+   "id": "SE_01_EnvS_035",
+   "kind": "box",
+   "world": "SpaceElevator",
+   "zone": "Zone_SE_01",
+   "actor": "SE_01_EnvS_035",
+   "x": 10907,
+   "y": -7896,
+   "z": 386,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "B07_Area01_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DroneSeal_004",
+     "category": "Drone",
+     "nameKey": "Item_DroneSeal_004_Name",
+     "equip": "DroneSeal_004",
+     "name": "Pacote Coelhinho Orelhudo",
+     "en": "Lop Bunny Pack"
+    }
+   ]
+  },
+  {
+   "id": "SE_05_EnvS_093",
+   "kind": "box",
+   "world": "SpaceElevator",
+   "zone": "Zone_SE_05",
+   "actor": "SE_05_EnvS_093",
+   "x": 208737,
+   "y": -222480,
+   "z": 95,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "B07_Area05_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_07",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_07_Name",
+     "equip": "BS_07",
+     "name": "Padrão de Design: Engenheira da Orca",
+     "en": "Design Pattern: Orca Engineer"
+    }
+   ]
+  },
+  {
+   "id": "SE_06_EnvS_024",
+   "kind": "box",
+   "world": "SpaceElevator",
+   "zone": "Zone_SE_06",
+   "actor": "SE_06_EnvS_024",
+   "x": 246654,
+   "y": -212910,
+   "z": 76,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "B07_Area06_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_37",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_37_Name",
+     "equip": "BS_37",
+     "name": "Padrão de Design: Rosa Negra",
+     "en": "Design Pattern: Black Rose"
+    }
+   ]
+  },
+  {
+   "id": "SE_07_EnvS_072",
+   "kind": "box",
+   "world": "SpaceElevator",
+   "zone": "Zone_SE_07",
+   "actor": "SE_07_EnvS_072",
+   "x": 262931,
+   "y": -219209,
+   "z": 3341,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "B07_Area07_LD_Unload",
+   "items": [
+    {
+     "alias": "FaceAccessory_002",
+     "category": "FaceAccessory",
+     "nameKey": "Item_FaceAccessory_002_Name",
+     "equip": "FaceAccessory_002",
+     "name": "Óculos Redondos Grandes",
+     "en": "Large Round Glasses"
+    }
+   ]
+  },
+  {
+   "id": "SE_08_EnvS_089",
+   "kind": "box",
+   "world": "SpaceElevator",
+   "zone": "Zone_SE_08",
+   "actor": "SE_08_EnvS_089",
+   "x": 276931,
+   "y": -136163,
+   "z": 145750,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "B07_Area08_LD_Unload",
+   "items": [
+    {
+     "alias": "Earring_003",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_003_Name",
+     "equip": "Earring_003",
+     "name": "Dente de Prata",
+     "en": "Silver Tooth"
+    }
+   ]
+  },
+  {
+   "id": "SE_08_EnvS_098",
+   "kind": "box",
+   "world": "SpaceElevator",
+   "zone": "Zone_SE_08",
+   "actor": "SE_08_EnvS_098",
+   "x": 273450,
+   "y": -144892,
+   "z": 145740,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "B07_Area08_LD_Unload",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_47",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_47_Name",
+     "equip": "BS_47",
+     "name": "Padrão de Design: Fotogênico",
+     "en": "Design Pattern: Photogenic"
+    }
+   ]
+  },
+  {
+   "id": "WLA_10_EnvS_071",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_10",
+   "actor": "WLA_10_EnvS_071",
+   "x": 1845,
+   "y": -24043,
+   "z": 2746,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E03_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_45",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_45_Name",
+     "equip": "BS_45",
+     "name": "Padrão de Design: Emoção de Competidor",
+     "en": "Design Pattern: Racer's High"
+    }
+   ]
+  },
+  {
+   "id": "WLA_10_EnvS_159",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_10",
+   "actor": "WLA_10_EnvS_159",
+   "x": 11575,
+   "y": -29701,
+   "z": 291,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E03_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "LilyCostume_003",
+     "category": "Lily",
+     "nameKey": "Item_LilyCostume_003_Name",
+     "equip": "LilyCostume_003",
+     "name": "Dia Chuvoso",
+     "en": "Rainy Day"
+    }
+   ]
+  },
+  {
+   "id": "WLA_10_EnvS_187",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_10",
+   "actor": "WLA_10_EnvS_187",
+   "x": -27817,
+   "y": -32344,
+   "z": 59,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E03_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "BS_37_Var2",
+     "category": "NanoSuit",
+     "nameKey": "Item_BS_37_Var2_Name",
+     "equip": "BS_37_Var2",
+     "name": "La Vie en Rose",
+     "en": "La Vie en Rose"
+    }
+   ]
+  },
+  {
+   "id": "WLA_10_EnvS_195",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_10",
+   "actor": "WLA_10_EnvS_195",
+   "x": -24860,
+   "y": -11922,
+   "z": 627,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E03_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "AdamCostume_003",
+     "category": "Adam",
+     "nameKey": "Item_AdamCostume_003_Name",
+     "equip": "AdamCostume_003",
+     "name": "Sucateiro",
+     "en": "Junkman"
+    }
+   ]
+  },
+  {
+   "id": "WLA_30_EnvS_120",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_30",
+   "actor": "WLA_30_EnvS_120",
+   "x": -31457,
+   "y": 16927,
+   "z": -5603,
+   "cls": "SBSpawnPoint",
+   "level": "E03_Area06_A_LD_Load",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_24_Var2",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_24_Var2_Name",
+     "equip": "BS_24_Var2",
+     "name": "Padrão de Design: Estilo da Tripulação",
+     "en": "Design Pattern: Crew Style"
+    }
+   ]
+  },
+  {
+   "id": "WLA_40_EnvS_030",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_40",
+   "actor": "WLA_40_EnvS_030",
+   "x": 12583,
+   "y": 43780,
+   "z": -12775,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E03_Area07_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_34",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_34_Name",
+     "equip": "BS_34",
+     "name": "Padrão de Design: Amarelo Esportivo",
+     "en": "Design Pattern: Sporty Yellow"
+    }
+   ]
+  },
+  {
+   "id": "WLA_40_EnvS_081",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_40",
+   "actor": "WLA_40_EnvS_081",
+   "x": 30087,
+   "y": 30394,
+   "z": -7872,
+   "cls": "BP_Env_CountdownBox_C",
+   "level": "E03_Area07_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_44",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_44_Name",
+     "equip": "BS_44",
+     "name": "Padrão de Design: Mágica Cibernética",
+     "en": "Design Pattern: Cyber Magician"
+    }
+   ]
+  },
+  {
+   "id": "WLA_40_EnvS_174",
+   "kind": "box",
+   "world": "WasteLandA",
+   "zone": "Zone_WLA_40",
+   "actor": "WLA_40_EnvS_174",
+   "x": 32396,
+   "y": 31526,
+   "z": -7963,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E03_Area07_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_16",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_16_Name",
+     "equip": "BS_16",
+     "name": "Padrão de Design: Coelho Festivo",
+     "en": "Design Pattern: Holiday Rabbit"
+    }
+   ]
+  },
+  {
+   "id": "WLB_10_EnvS_077",
+   "kind": "box",
+   "world": "WasteLandB",
+   "zone": "Zone_WLB_10",
+   "actor": "WLB_10_EnvS_077",
+   "x": 44875,
+   "y": -777,
+   "z": -20731,
+   "cls": "BP_Env_SupplyBox02_2_C",
+   "level": "E05_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_40",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_BS_40_Name",
+     "equip": "BS_40",
+     "name": "Padrão de Design: Amarras Cibernéticas",
+     "en": "Design Pattern: Cybernetic Bondage"
+    }
+   ]
+  },
+  {
+   "id": "WLB_20_EnvS_042",
+   "kind": "box",
+   "world": "WasteLandB",
+   "zone": "Zone_WLB_20",
+   "actor": "WLB_20_EnvS_042",
+   "x": 8876,
+   "y": 52337,
+   "z": -18818,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E05_Area02_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_Black_Leather_bikini",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_Black_Leather_bikini_Name",
+     "equip": "BS_Black_Leather_bikini",
+     "name": "Padrão de Design: Onda Preta",
+     "en": "Design Pattern: Black Wave"
+    }
+   ]
+  },
+  {
+   "id": "WLB_20_EnvS_089",
+   "kind": "box",
+   "world": "WasteLandB",
+   "zone": "Zone_WLB_20",
+   "actor": "WLB_20_EnvS_089",
+   "x": -13374,
+   "y": 47454,
+   "z": -19601,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E05_Area02_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "BS_20",
+     "category": "NanoSuit",
+     "nameKey": "Item_BS_20_Name",
+     "equip": "BS_20",
+     "name": "Monção Azul",
+     "en": "Blue Monsoon"
+    }
+   ]
+  },
+  {
+   "id": "WLB_20_EnvS_103",
+   "kind": "box",
+   "world": "WasteLandB",
+   "zone": "Zone_WLB_20",
+   "actor": "WLB_20_EnvS_103",
+   "x": -30177,
+   "y": 33639,
+   "z": -18323,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E05_Area02_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "LilyCostume_004",
+     "category": "Lily",
+     "nameKey": "Item_LilyCostume_004_Name",
+     "equip": "LilyCostume_004",
+     "name": "Dia de Folga",
+     "en": "Off-duty"
+    }
+   ]
+  },
+  {
+   "id": "WLB_30_EnvS_063",
+   "kind": "box",
+   "world": "WasteLandB",
+   "zone": "Zone_WLB_30",
+   "actor": "WLB_30_EnvS_063",
+   "x": 90565,
+   "y": -34563,
+   "z": -18423,
+   "cls": "BP_Env_SupplyBox06_C",
+   "level": "E05_Area03_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "DesignPattern_BS_Sailor_Jean",
+     "category": "Recipe",
+     "nameKey": "Item_DesignPattern_Sailor_Jean_Name",
+     "equip": "BS_Sailor_Jean",
+     "name": "Padrão de Design: Navegante do Dia a Dia",
+     "en": "Design Pattern: Daily Sailor"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_143",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_143",
+   "x": -13524,
+   "y": 17535,
+   "z": 84,
+   "cls": "SBSpawnPoint",
+   "level": "E04_Area01_A_LD_Load",
+   "items": [
+    {
+     "alias": "Earring_011",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_011_Name",
+     "equip": "Earring_011",
+     "name": "Retângulos Quádruplos",
+     "en": "Quadruple Rectangle"
+    },
+    {
+     "alias": "FaceAccessory_012",
+     "category": "FaceAccessory",
+     "nameKey": "Item_FaceAccessory_012_Name",
+     "equip": "FaceAccessory_012",
+     "name": "Óculos Meia Taça",
+     "en": "Half-Rim Glasses"
+    },
+    {
+     "alias": "DroneSeal_003",
+     "category": "Drone",
+     "nameKey": "Item_DroneSeal_002_Name",
+     "equip": "DroneSeal_003",
+     "name": "Pacote de Observação Estelar",
+     "en": "Stargazer Pack"
+    },
+    {
+     "alias": "AdamCostume_002",
+     "category": "Adam",
+     "nameKey": "Item_AdamCostume_002_Name",
+     "equip": "AdamCostume_002",
+     "name": "Roupa de Observação Estelar",
+     "en": "Stargazer Wear"
+    },
+    {
+     "alias": "LilyCostume_002",
+     "category": "Lily",
+     "nameKey": "Item_LilyCostume_002_Name",
+     "equip": "LilyCostume_002",
+     "name": "Casaco de Observação Estelar",
+     "en": "Stargazer Coat"
+    },
+    {
+     "alias": "BS_01_Var2",
+     "category": "NanoSuit",
+     "nameKey": "Item_BS_01_Var2_Name",
+     "equip": "BS_01_Var2",
+     "name": "Traje de Observação Estelar",
+     "en": "Stargazer Suit"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_144",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_144",
+   "x": -13532,
+   "y": 17704,
+   "z": 84,
+   "cls": "SBSpawnPoint",
+   "level": "E04_Area01_A_LD_Load",
+   "items": [
+    {
+     "alias": "Earring_005",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_005_Name",
+     "equip": "Earring_005",
+     "name": "Armadura de Orelha",
+     "en": "Ear Armor"
+    },
+    {
+     "alias": "FaceAccessory_003",
+     "category": "FaceAccessory",
+     "nameKey": "Item_FaceAccessory_003_Name",
+     "equip": "FaceAccessory_003",
+     "name": "Óculos Redondos Clássicos",
+     "en": "Classic Round Glasses"
+    },
+    {
+     "alias": "BS_Default_Var3",
+     "category": "NanoSuit",
+     "nameKey": "Item_BS_Default_Var3_Name",
+     "equip": "BS_Default_Var3",
+     "name": "Traje de Mergulho Planetário (6º) V3",
+     "en": "Planet Diving Suit (6th) V3"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_231",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_231",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "cls": "Env_EmptyChildActor_01_C",
+   "level": "E04_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "Earring_Christmas_01",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_Christmas_01_Name",
+     "equip": "Earring_Christmas_01",
+     "name": "Brincos de Guirlanda",
+     "en": "Wreath Earrings"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_232",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_232",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "cls": "Env_EmptyChildActor_01_C",
+   "level": "E04_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "Earring_Christmas_02",
+     "category": "EarRing",
+     "nameKey": "Item_Earring_Christmas_02_Name",
+     "equip": "Earring_Christmas_02",
+     "name": "Protetor de Orelhas do Trenó",
+     "en": "Sleigh Earcuff"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_233",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_233",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "cls": "Env_EmptyChildActor_01_C",
+   "level": "E04_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "Hair_Christmas_01",
+     "category": "Hair",
+     "nameKey": "Item_Hair_Christmas_01_Name",
+     "equip": "Hair_Christmas_01_Part1",
+     "name": "Garota Natalina",
+     "en": "Santa Girl"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_234",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_234",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "cls": "Env_EmptyChildActor_01_C",
+   "level": "E04_Area01_A_LD_UnLoad",
+   "items": [
+    {
+     "alias": "FaceAccessory_Christmas_01",
+     "category": "FaceAccessory",
+     "nameKey": "Item_FaceAccessory_Christmas_01_Name",
+     "equip": "FaceAccessory_Christmas_01",
+     "name": "Óculos de Cristais de Neve",
+     "en": "Snow Crystal Glasses"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_236",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_236",
+   "x": -1080,
+   "y": -102,
+   "z": 452,
+   "cls": "SBSpawnPoint",
+   "level": "E04_Area01_A_LD_Load",
+   "items": [
+    {
+     "alias": "DroneSeal_Christmas_01",
+     "category": "Drone",
+     "nameKey": "Item_DroneSeal_Christmas_01_Name",
+     "equip": "DroneSeal_Christmas_01",
+     "name": "Pacote Rodolfo",
+     "en": "Rudolf Pack"
+    }
+   ]
+  },
+  {
+   "id": "Xion_10_EnvS_240",
+   "kind": "box",
+   "world": "Xion",
+   "zone": "Zone_Xion_10",
+   "actor": "Xion_10_EnvS_240",
+   "x": -13540,
+   "y": 17621,
+   "z": 84,
+   "cls": "SBSpawnPoint",
+   "level": "E04_Area01_A_LD_Load",
+   "items": [
+    {
+     "alias": "DroneSeal_005",
+     "category": "Drone",
+     "nameKey": "Item_DroneSeal_005_Name",
+     "equip": "DroneSeal_005",
+     "name": "Pacote Ursinho Fofo",
+     "en": "Fluffy Bear Pack"
+    },
+    {
+     "alias": "BS_99",
+     "category": "NanoSuit",
+     "nameKey": "Item_BS_99_Name",
+     "equip": "BS_99",
+     "name": "Traje de Mergulho Planetário (Capitania)",
+     "en": "Planet Diving Suit (Captain)"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "DesignPattern_BS_Yellow_Suit_Jacket <- AYL_02_EnvS_011 (AbyssLab) [o mod procura em jogo]"
+ ]
+}
