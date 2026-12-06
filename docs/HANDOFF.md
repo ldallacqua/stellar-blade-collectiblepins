@@ -1,9 +1,8 @@
 # HANDOFF: exactly where work stopped
 
 Last updated: 2026-12-06. Active branch: `feat/all-collectibles`. The world-transition
-fix is committed and deployed to the game folder. It passed a simulated test in the game's
-Lua. **It has not been tested in game yet**: the game that was running still had the old
-code loaded.
+fix is committed and deployed. Test A (Continue into Terras Áridas) passed in game. Test B
+(the Xion → Terras Áridas trip, which crashed before) is next.
 
 ## Read this first when resuming
 
@@ -12,8 +11,8 @@ code loaded.
    left the old guard latched, and the compass never returned. Root cause of the latch:
    this UE4SS build delivers each LoadMap callback only to the first mod that registered it.
    `BPModLoaderMod` registers LoadMap post before OutfitPins, so our post never ran. The fix
-   ends a transition only on positive evidence that the new world is ticking. Run tests A
-   and B in "World transition fix" below, in that order.
+   ends a transition only on positive evidence that the new world is ticking. Test A passed.
+   Run test B in "World transition fix" below.
 2. **Finish validating live pickups.** Documents, loose Fada, gear box `048`, supply box
    `046`, and a vending-machine can passed in Xion before the transition work. Recheck the
    HUD and the map after the lifecycle fix. The locked Cyrus chest `132` correctly kept its
@@ -101,7 +100,7 @@ boxes. These are baseline observations.
 | Xion → Terras Áridas | First OutfitPins guard. ConsoleEnablerMod and CheatManagerEnablerMod disabled | Crash. Local symbols point to `UObject::IsUnreachable` during a Lua `IsValid()` check. |
 | Xion → Terras Áridas | OutfitPins and both auxiliary mods disabled | Entered Terras Áridas. Saved and verified the reusable checkpoint. |
 | Continue → Terras Áridas | Old LoadMap guard. OutfitPins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
-| Continue → Terras Áridas | Fix below. Same mod config | **Pending (test A).** |
+| Continue → Terras Áridas | Fix below. Same mod config | **Passed (test A, 2026-12-06).** The guard released, the compass returned and the map hook attached, with no errors. Log order below. The player still has to confirm the map pins and hover by eye. |
 | Xion → Terras Áridas | Fix below. Same mod config, Xion 00:48 base | **Pending (test B).** |
 
 Both crash stacks ran inside a Lua callback dispatched from ProcessEvent. The exact Lua call
@@ -121,7 +120,7 @@ cached actor and widget references, and queued work checks the world address aga
 - `GameplayStatics:GetRealTimeSeconds(viewport world)` read 913 s and then 916 s in Terras
   Áridas, about 1 ms per call. The world path `E03_WasteLand_P` maps to `WasteLandA`.
 
-### World transition fix (`main.lua`, committed, deployed, not tested in game)
+### World transition fix (`main.lua`, committed, deployed; test A passed, test B pending)
 
 - **Start:** LoadMap pre. InitGameState pre/post are fallbacks, and so is a world that changes
   or disappears in the 1 s loop. Each start increments the transition number,
@@ -166,6 +165,24 @@ numbers can shift if the Lobby's own InitGameState is counted as #1):
 
 The player checks that the compass appears and that the map shows pins and hover labels.
 Record the `ciclo:` order and times in this file.
+
+Result of test A (2026-12-06, new code after a restart, Continue from the Lobby). The times
+are seconds after LoadMap pre:
+
+| + s | Line |
+| --- | --- |
+| 0.00 | `ciclo: #1 LoadMap pre` (no transition was counted at startup) |
+| 0.24 | `InitGameState pre`, then `InitGameState post` |
+| 0.37 | `viewport aponta para outro mundo (relógio do mundo em 0.0 s)` (sampled inside LoadMap) |
+| 4.38 | `mundo estável: andou 2.5 s ...; InitGameState post veio, LoadMap post não veio` |
+| 5.62 | `mundo: .../E03_WasteLand_P -> WasteLandA (132 marcadores)` |
+| 13.6 | `bússola presa ao HUD`, `bússola atualizada pelo tick de ...CH_P_EVE_01_Blueprint_C:ReceiveTick` |
+| 14.0–15.1 | `ícones do jogo: ligados`, `ao vivo: 63 marcadores com objeto carregado` |
+| 22.5 | `pins do mapa: ligados` (menu opened) |
+
+This confirms in game that our LoadMap post never arrives. A screenshot showed the compass in
+Terras Áridas: `Caixa de suprimentos 85 m`, `Colecionáveis aqui: 127 (+5 indisponíveis)`.
+The log had no `erro` line.
 
 **Test B: Xion → Terras Áridas trip.** Close the game only with approval and an idle save.
 Restore `test-base/StellarBladeSave00_0048.sav` (DEV-WORKFLOW), set its date to now, then
