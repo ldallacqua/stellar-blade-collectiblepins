@@ -10,9 +10,11 @@ Done: the first public release, on GitHub and as a Nexus Mods draft.
 | GitHub release | [v1.0.0](https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/tag/v1.0.0), built and attested by `release.yml` from tag `v1.0.0` (commit `1bbecd5`) |
 | Archive | `CollectiblePins-1.0.0.zip`, SHA-256 `45f63fd7…9765c30`; a local `node tools/package.js` gives the same bytes |
 | Nexus Mods | [mod 4280](https://www.nexusmods.com/stellarblade/mods/4280), **unpublished draft**. Same zip uploaded through the API with MD5. Description, gallery, UE4SS requirement set; virus scan "Safe to use" |
-| Waiting on the user | The OK to click Publish; the Permissions step (empty); optionally the header banner (`header.jpg`, see RELEASING) |
+| Thumbnail | The user rejected the AI thumbnail (invented map and icons) and chose option 5 of 6 built from real captures: sunlit Eve, the map in a panel, the compass. On Nexus (old image deleted, "Media: AI-Generated" unticked) and as `thumbnail.jpg` in the `media` release |
+| Waiting on the user | The OK to click Publish; the Permissions step (empty). No header banner (optional; Chrome blocks the site's crop dialog) |
 
-How to cut the next release, the Nexus API steps and their pitfalls: docs/RELEASING.md.
+How to cut the next release, the Nexus API steps and their pitfalls: docs/RELEASING.md. How the
+thumbnail was made, and why not with an image model: RELEASING, "Thumbnail and screenshots".
 
 What changed in the mod for 1.0.0:
 - **English texts.** The game's culture is read once per world load

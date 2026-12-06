@@ -98,8 +98,34 @@ powershell -ExecutionPolicy Bypass -File tools\nexus-api.ps1 -Method POST -Url h
 
 Set on the website, not through the API:
 - **Media**: thumbnail and gallery. The images are the assets of the GitHub `media` release.
+  - The gallery card's "…" menu has "Set as thumbnail" and "Edit title".
+  - Dragging to reorder did not work with the browser automation.
+  - Keep the "Media: AI-Generated" flag on the General step in line with the images. Since
+    the real-capture thumbnail, it is off; "Mod content: AI-Generated" stays on for the code.
 - The header banner: Chrome's canvas fingerprinting protection blocks the site's crop dialog, so
   it was not set for 1.0.0.
+
+## Thumbnail and screenshots
+
+The user rejected the first, AI-generated thumbnail because it showed a world map and pin icons
+that do not exist in the game. The rule since then: **every image is built from real captures.**
+
+- An image model (Codex `image_gen`, given real screenshots and told not to change them) still
+  redrew details on all 6 tries. Eve's outfit patch "UNITED GENOM" became "CAUTION"; compass
+  icons, map contours and pins changed. Do not use it for anything that shows the game or the mod.
+- What worked: 4K captures (`tools/debug/capwin.ps1 -Full`), composited in HTML/CSS and rendered
+  with headless Edge.
+  - Real pixels throughout: Eve, the compass bar cut from the same capture, the map in a panel.
+  - Added only the title, a frame and light adjustments.
+  - Render command: `msedge --headless=new --window-size=1920,1080 --screenshot=<png> file:///<html>`.
+- Lighting: Eve in the canyon's shade reads badly at thumbnail size. Walk her into the sun with the
+  light behind the camera.
+- Camera control: desktop control's `mouse_move` turns the game camera. Relative `SendInput`
+  moves from a script did not. Pressing S makes Eve walk toward the camera and face it.
+- Pick a compass crop whose background is uniform (sky). The bar is translucent, so rock shows
+  through it on a dark layout.
+- The 1.0.0 thumbnail is option 5: sunlit Eve on the left, the zoomed English map in a tilted
+  panel, the compass on top. It is `thumbnail.jpg` in the `media` release.
 - **Requirements**: file-to-file, "UE4SS 3.1.0 for StellarBlade" (mod 148).
 - **Publish**: the user approves before it is clicked.
 - The Nexus login's Cloudflare check failed in the desktop app's built-in browser. Claude in Chrome

@@ -130,5 +130,6 @@ DATA-PIPELINE.
 ## License and credits
 
 [MIT](LICENSE). Stellar Blade is a trademark of its owners; this is an unofficial fan mod, not
-affiliated with or endorsed by SHIFT UP or Sony Interactive Entertainment. The thumbnail was made
-with AI image generation; screenshots are from the game.
+affiliated with or endorsed by SHIFT UP or Sony Interactive Entertainment. The thumbnail and the
+screenshots are captures from the game. The code was written with AI coding agents, directed,
+reviewed and tested in game by the author.
