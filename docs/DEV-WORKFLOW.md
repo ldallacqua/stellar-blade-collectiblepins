@@ -18,7 +18,16 @@ powershell -ExecutionPolicy Bypass -File tools\deploy.ps1 -Game "D:\SteamLibrary
   channel.
 - `MOD\..\mods.txt` must contain `CollectiblePins : 1`.
 
-Launch and kill. Kill only with the user's OK, since it loses unsaved progress:
+Launch and close. Prefer a graceful close, which the game handles like closing its window. First
+check that the save is not being written: its LastWriteTime must not change over a few seconds.
+Do not print the save path; it contains the SteamID.
+
+```powershell
+(Get-Process SB-Win64-Shipping).CloseMainWindow()
+```
+
+After Continue, the title menu's Continuar button is at about (150, 427) in a 1456×819 screenshot.
+Kill only with the user's OK, since it loses unsaved progress:
 
 ```powershell
 Start-Process "steam://rungameid/3489700"
@@ -89,6 +98,18 @@ m.attach(getPc())
 
 Ready-made commands are in `devcmds/`; see its README for which ones are safe.
 
+## Performance runs
+
+See docs/PERFORMANCE.md for the tools, the A/B protocol and the results. In short:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File toolsdebugperf-ab.ps1 -Mod on -Probe on -Tag C6-example
+```
+
+The results are in the `desempenho` lines of `UE4SS.log`, in `MODoutperf.tsv` and in
+`ModsFrameProbeoutperf.tsv`. Afterwards set `FrameProbe : 0` in `mods.txt` and delete
+`MODoutperf.txt`.
+
 ## Logs
 
 - `GAME\ue4ss\UE4SS.log` holds the mod's lines (`[CollectiblePins] ...`), hook registrations, and Lua
@@ -119,6 +140,11 @@ powershell -ExecutionPolicy Bypass -File tools\debug\capwin.ps1 -Out C:\temp\sho
 4. For exe offsets: `node tools/debug/natives.js "GAME\SB-Win64-Shipping.exe" <rva-hex>...` gives
    `execXxx` names.
 5. Faults in `UE4SS.dll` = our Lua did something forbidden (ENGINE notes).
+6. For `UE4SS.dll` offsets: `powershell -ExecutionPolicy Bypass -File toolsdebugsym.ps1 0x<offset>...`
+   resolves them with `UE4SS.pdb` through Windows' `dbghelp.dll`.
+7. A `LowLevelFatalError` such as "GameThread timed out waiting for RenderThread" is a hang, not
+   a fault. Look at every thread's stack, not just the faulting one: the render and RHI threads
+   waiting on the GPU, with no UE4SS frame, means the game or the driver hung (HISTORY #32).
 
 ## Reading the save offline
 

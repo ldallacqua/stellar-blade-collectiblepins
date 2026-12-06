@@ -42,6 +42,11 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `probe_ctx.lua`, `probe_all.lua`, `probe_mgr.lua` | Save-context / manager probes | Mostly safe; `probe_all` uses FindAllOf (~0.4 s) |
 | `diag2.lua`, `diag_ingame.lua` | Status: world, zone, markers with done/blocked/distance | Safe |
 | `timing.lua` | Measures the cost of the calls the mod makes repeatedly | Safe |
+| `probe_costs.lua` | Time and Lua garbage per call: property reads, UFunction calls, actor lists, a full GC (docs/PERFORMANCE.md) | Read-only; freezes the game ~1 s; stops the GC for a moment |
+| `probe_rootloc.lua` | Checks `RootComponent.RelativeLocation` and `CameraCachePrivate.POV` against the UFunctions (same values), and times both | Read-only (in a world) |
+| `probe_icon_cost.lua` | First and second `StaticFindObject` of every icon texture `icons.lua` uses | Read-only; the first run of a session freezes ~0.4 s |
+| `probe_find_cost.lua` | First vs second `StaticFindObject` of UI textures the mod never uses, and `LoadAsset` of a loaded texture | **Has LoadAsset** (of an already loaded texture): stable world only, never while loading |
+| `probe_clock.lua` | Resolution and cost of `os.clock` (1 ms steps, ~80 ns) and of a UFunction clock | Safe |
 | `probe_tick.lua` | Lists per-frame BP events on the HUD | **Has LoadAsset** |
 | `hud_test.lua`, `umg_test.lua` | Early widget experiments | **Touch widgets from ExecuteInGameThread → can crash.** Reference only. |
 | `probe_map.lua`, `probe_map2.lua` | First map explorations | Reference |

@@ -33,11 +33,25 @@ local function unwrap(v)
     return v
 end
 
+-- In the 3-hour soak of 2026-12-06 (run C5) this mod's Lua heap grew by its whole allocation rate
+-- (~72 KB/s, to 476 MB) while CollectiblePins, hooking the same Tick with the same perf.lua, stayed
+-- at 5-14 MB. One full collection five minutes in tells retention (the heap stays) from a collector
+-- that never got to run (it drops to ~1 MB). It costs one frame once; the log line says how long.
+local heapCheckAt, heapChecked = os.clock() + 300, false
+local function heapCheck()
+    if heapChecked or os.clock() < heapCheckAt then return end
+    heapChecked = true
+    local before, t0 = collectgarbage("count") or 0, os.clock()
+    collectgarbage("collect")
+    log("heap: %.0f KB -> %.0f KB after a full collection (%.1f ms)", before, collectgarbage("count") or 0,
+        (os.clock() - t0) * 1000)
+end
+
 local function hookPath(fpath, src)
     if hooked[fpath] or tried[fpath] == false then return end
     local f = StaticFindObject(fpath)
     if not (f and f:IsValid()) then tried[fpath] = false; return end
-    RegisterHook(fpath, function() perf.frame(src) end)
+    RegisterHook(fpath, function() perf.frame(src); heapCheck() end)
     hooked[fpath] = true
     log("medindo frames pelo Tick de %s", fpath)
 end

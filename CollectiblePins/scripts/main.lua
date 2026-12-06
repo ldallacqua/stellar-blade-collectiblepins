@@ -156,6 +156,25 @@ local function primeGameThread()
     log("game thread pronto (primeira chamada feita do InitGameState)")
 end
 
+-- O mesmo aquecimento, para todas as categorias, na tela de carregamento (InitGameState post,
+-- +0,3 s depois do LoadMap; o mundo só é reconhecido ~6 s depois, já na tela): ali um engasgo
+-- não se vê. Se as texturas ainda não existirem nesse ponto, a busca do sentinela falha (~0,4 s,
+-- ainda na tela de carregamento) e o aquecimento da entrada (prewarm) faz o trabalho. Depois de
+-- dar certo uma vez, não se repete: a segunda busca de um caminho custa ~0.
+local loadWarmed, loadWarmTries = false, 0
+local function prewarmLoading()
+    if loadWarmed or loadWarmTries >= 3 then return end
+    loadWarmTries = loadWarmTries + 1
+    local t0 = os.clock()
+    local okF, nf = pcall(ui.warmFonts)
+    local okI, n = pcall(icons.prefetch)
+    local dt = os.clock() - t0
+    loadWarmed = okI and (n or 0) > 0
+    perf.mark("carregamento:aquecer", dt)
+    log("carregamento: %s fontes e %s ícones procurados em %.0f ms%s", okF and tostring(nf) or "0",
+        okI and tostring(n) or "0", dt * 1000, loadWarmed and "" or " (ícones ainda não carregados; ficam para a entrada)")
+end
+
 if RegisterLoadMapPreHook then
     RegisterLoadMapPreHook(function() beginLoad("LoadMap pre") end)
 end
@@ -176,6 +195,7 @@ RegisterInitGameStatePostHook(function()
     initGen = loadGen
     suspendWorld()
     lifeLog("#%d InitGameState post (+%.2f s)", loadGen, sinceLoad())
+    prewarmLoading()
 end)
 
 -- O Engine vive durante todo o processo. O viewport, o mundo e o controle podem trocar
