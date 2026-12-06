@@ -38,6 +38,13 @@ The mod adds its own `Overlay` to `Overlay_70` (the parent of `Overlay_Active`),
 - **Labels:** `TextBlock`, left-aligned, pivot (0, 0.5). Translation X =
   `halfW + tx + (PIN_SIZE*0.75 + 6)*k`, where `halfW = Image_ForSizeDummy.Brush.ImageSize.X / 2`
   (1820) and `k = 1/CurrentSize`.
+- Category colour per diamond. Boxes and chests are smaller (render scale `k * 0.65` / `k * 0.8`)
+  and never have labels. Other labels show only at `CurrentSize >= 1.4`.
+- **Legend** (since 2026-12-06): widgets added to `WidgetTree.RootWidget` when it is a
+  `CanvasPanel`, so they do not pan or zoom. Anchored top-left at (110, 330), rows 40 apart.
+  The root type and the position still need checking in game, with a screenshot.
+- Before building, `Overlay_Active` and its parent must be valid. The map Tick can run while the
+  menu opens or closes without them, which used to give a nullptr error in `AddChildToOverlay`.
 
 ## World → map
 

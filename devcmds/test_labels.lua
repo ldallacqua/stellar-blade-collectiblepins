@@ -2,7 +2,7 @@
 -- state file in out\test\ (same setup as test_tracker.lua, plus labels.lua). No hooks, no game
 -- objects. Writes every marker's label to out\test\labels.tsv and prints a summary.
 local dir = outDir .. "test\\"
-for _, f in ipairs({ "main.lua", "tracker.lua", "labels.lua", "collect_db.lua" }) do
+for _, f in ipairs({ "main.lua", "tracker.lua", "labels.lua", "ui.lua", "mappins.lua", "collect_db.lua" }) do
     local chunk, err = loadfile(dir .. f)
     out("compila", f, chunk and "ok" or ("ERRO " .. tostring(err)))
 end

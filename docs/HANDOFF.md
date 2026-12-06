@@ -1,6 +1,6 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (second session, by Claude: steps 1–3 done).
+Last updated: 2026-12-06 (second session, by Claude: steps 1–4 done; step 5 = in-game test is next).
 
 Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
@@ -24,10 +24,12 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
      step 2 below). **Not deployed yet.** The running game still has the session-1 code.
   3. ✅ `main.lua` loads `collect_db.lua`, with `outfit_db.lua` as a fallback. The new module
      `labels.lua` holds the names and colours per category; see step 3 below. Not deployed yet.
+  4. ✅ Category colours in the compass and on the map. On the map, labels show only when zoomed,
+     boxes and chests are small and unlabeled, and a legend lists the counts. The
+     `mappins.lua:51` nullptr error is guarded. See step 4 below. Not deployed yet.
 - **Not done yet:**
-  4. Give each category its own color and label in `ui.lua` and `mappins.lua`, and reduce clutter
-     on the map.
-  5. Test in game.
+  5. Test in game. This needs a game restart: **ask the user first** and suggest saving at a
+     camp. Nothing from steps 2–4 runs until then.
 
 ## 1. The user's latest request (verbatim, PT-BR)
 
@@ -228,7 +230,30 @@ The original plan follows for reference.
 
 - Expose `shared.category(m)` and `shared.color(cat)` for `ui.lua` and `mappins.lua`.
 
-### Step 4: `ui.lua` (compass) and `mappins.lua` (map)
+### Step 4: `ui.lua` (compass) and `mappins.lua` (map) ✅ DONE (2026-12-06, not tested in game)
+
+What was done:
+- Compass:
+  - each of the 4 pins takes its category colour (`setCat`, set only when it changes);
+  - header `"Colecionáveis aqui: N  (+M indisponíveis)"`.
+- Map:
+  - category colour per diamond;
+  - boxes and chests get smaller diamonds (×0.65 / ×0.8) and no labels;
+  - other labels show only at `CurrentSize >= 1.4` (`LABEL_ZOOM`), i.e. zoom levels 1.5 and
+    2.5;
+  - legend at the top left: `"Faltam aqui: N (+M indisponíveis)"` plus one diamond + word +
+    count per category present on the page. It goes on the map widget's root `CanvasPanel`;
+    if the root is another type, it is skipped with a log line;
+  - rebuild guard and address comparison kept;
+  - the `mappins.lua:51` nullptr error is guarded by `iconHost()`.
+- **Unverified, check in step 5 with screenshots:**
+  - the legend's position: `LEGEND_X/Y = 110/330`, 4K units, top-left; and that the root is a
+    `CanvasPanel`;
+  - label density at zoom 1.5 in Xion;
+  - that the colours are distinguishable on the map art.
+- Not done (optional, ask the user after the test): a key such as F8 to hide boxes and chests.
+
+The original plan follows for reference.
 
 - Proposed colors, close to the legend the user sent:
 
@@ -268,14 +293,21 @@ The original plan follows for reference.
 The user is in **Xion**. The current database has there: about 30 documents, 8 cans, 5 memory
 sticks, 8 outfits, 6 gear, plus boxes and chests.
 
-1. Deploy with `tools/deploy.ps1`.
-2. Ask the user before restarting the game, or hot-load through the dev channel. Hot-loading needs
-   care: the hooks of already-loaded modules stay registered (see DEV-WORKFLOW).
+1. Deploy with `tools/deploy.ps1`. It copies all `OutfitPins/scripts/*.lua`, including the new
+   `labels.lua` and `collect_db.lua`. The running game keeps the old code until it restarts.
+2. **Ask the user before restarting the game.** Suggest saving at a camp first. Do not
+   hot-load: all four modules changed, and their hooks cannot be unregistered.
 3. In the log, check:
-   - `carregado: N marcadores em M mundos`;
-   - `mundo: ... -> Xion (N marcadores)`;
-   - `save em memória: ...` about 12 s after entering;
-   - `pins do mapa: ligados` when the menu opens.
+   - `carregado: 696 marcadores em 13 mundos (collect_db.lua)`. If the line says
+     `outfit_db.lua`, the new database failed to load; the reason is logged just before.
+   - `mundo: ... -> Xion (69 marcadores)`;
+   - `save: jogo carregando/gravando` / `save: jogo livre (N s no mapa, ocupado por M s)`;
+   - `save em memória (N s no mapa): +K novos [... reg=R ... desativados=D]`. It must not
+     say `(sem save completo)`. If it does, check whether a later camp save triggers
+     `nova tentativa`.
+   - `pins do mapa: ligados` when the menu opens. There must be no `raiz do mapa é ...` line,
+     which would mean no legend.
+   - no `bússola erro` / `pins do mapa: erro`.
 4. Take a screenshot of the HUD and of the map with `tools/debug/capwin.ps1`. Compare pin positions
    against the game's own icons.
 5. Ask the user to pick up a document or can and check that it disappears.
@@ -302,9 +334,8 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
     - If reads keep missing, consider parsing the save file (ENGINE notes §7). Do not shorten
       the idle wait without evidence: reading during a load/save crashed the game.
   - **`mappins.lua:51` error.** `Tried calling a member function but the UObject instance is
-    nullptr`, in `build` → `AddChildToOverlay`, from the map tick. `pcall` caught it. The
-    overlay or container probably went away while the map was closing. Guard it with
-    `IsValid()` before building.
+    nullptr`, in `build` → `AddChildToOverlay`, from the map tick. `pcall` caught it.
+    Guarded in step 4 (`iconHost()`). Confirm in step 5 that it is gone.
 - Fishing spots: probably not wanted, since the game map shows them. Confirm.
 - Reward switches, e.g. the Christmas target-drone outfits in Xion, are hidden while `Off`
   (counted as unavailable). If the user wants to know they exist, show them in a different

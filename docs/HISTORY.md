@@ -16,5 +16,8 @@ In chronological order, from the first session (2026-12-05). Read this before ch
 | 10 | Map labels overlapped the diamonds | Labels were centered and offset by `GetDesiredSize`, which returned 0 | Left-aligned labels at `halfW + tx + offset`, pivot (0, 0.5) |
 | 11 | **29,000 widgets leaked** on the map (FPS 144 → 33) | `c.map == map` compared two different Lua wrappers of the same UObject, which is always false, so the overlay was rebuilt every frame | Compare `GetAddress()`. Added a rebuild guard. Removed the leaked widgets live with `RemoveChildAt` from the end. |
 | 12 | Save parser attributed states to the wrong object | In the GVAS file `EnvStateSlotTag` comes **before** `EnvAlias` | `savescan.js` keeps the pending state until the alias appears |
+| 13 | Map error `mappins.lua:51 ... UObject instance is nullptr` in `AddChildToOverlay` (caught, no crash) | The map Tick ran while `Overlay_Active` or its parent did not exist (menu opening/closing) | `iconHost()` checks both with `IsValid()`. If one is missing, nothing is built and the rebuild guard is not counted; it retries next tick. |
+| 14 | Save read at 22 s found only the stub | The game saves right after arriving; the context was busy until ~19 s, then the 3 s idle wait | Each later save re-arms the read until a full one succeeds; context timings logged (ENGINE §7) |
+| 15 | (Caught before shipping) Every NieR can would have shown as collected | The builder counted `On` as picked, but `Env_Can_Nier` **starts** `On` | Only `GetCan` counts. The builder sanity check is that no marker counts its own `init` state as done. |
 
 Open: ~1 s hitch when closing menus (HANDOFF §4).

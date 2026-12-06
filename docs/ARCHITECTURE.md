@@ -117,7 +117,9 @@ rules in Node for offline checks; keep the two in sync.
   3. compute each marker's angle relative to the camera yaw;
   4. map ±90° onto the bar (clamped, with `<`/`>` at the edges);
   5. set the label for the nearest marker;
-  6. set the header `"Roupas aqui: N (+M indisponíveis)"`.
+  6. set the header `"Colecionáveis aqui: N  (+M indisponíveis)"`.
+- Each pin takes its marker's category colour (`state.color(state.category(m))`). It calls
+  `SetColorAndOpacity` only when that pin's category changes.
 - Tick attachment: the first loadable candidate among pawn `ReceiveTick`, PC `ReceiveTick`,
   CameraManager `ReceiveTick` and HUD `Tick`. One hook per function address. A
   `triedPath` cache avoids slow `StaticFindObject` misses.
@@ -130,9 +132,22 @@ rules in Node for offline checks; keep the two in sync.
 - `update(map)`, inside the map Tick:
   - build or reuse an Overlay inside the icon container. Identity is checked by **address**. A
     rebuild guard disables the pins after 5 rebuilds in 10 s.
-  - every 0.2 s, recompute the list. Each visible marker gets a pink diamond (`Image`, 36 px,
-    45°) and a white label (`TextBlock`, 26 pt, shadow).
-  - between full updates, only the scale is updated (`1/CurrentSize`) during the zoom animation.
+    - `iconHost(map)` first checks that `Overlay_Active` and its parent are valid. If not (the
+      menu is opening or closing), nothing is built and the guard is not counted.
+  - Every 0.2 s, recompute the list for this map page:
+    - each visible marker gets a diamond (`Image`, 36 px, 45°) in its category colour, and a
+      white label (`TextBlock`, 26 pt, shadow);
+    - boxes and chests get smaller diamonds (`SMALL`: ×0.65 / ×0.8) and never a label;
+    - labels show only when `CurrentSize >= LABEL_ZOOM` (1.4): zoom levels 1.5 and 2.5, not 1;
+    - colour, scale and visibility are set only when they change.
+  - Between full updates, only the scale and label visibility change, during the zoom
+    animation.
+  - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (diamond + `"<word>  N"`)
+    per category present on the page, in `CAT_ORDER`.
+    - It is added to `map.WidgetTree.RootWidget`, only if that is a `CanvasPanel`, so it stays
+      fixed on screen. Otherwise the legend is skipped and logged.
+    - Position: `LEGEND_X/Y` in 4K units, top-left. **Not verified in game yet.**
+    - It is built once per map widget, lazily, inside the Tick.
 - `volumeFor(alias)`: the `SBWorldMapVolume` whose `MapAlias` matches. Cached per world+alias.
 - Placement formula and container details: see MAP-WIDGET.
 

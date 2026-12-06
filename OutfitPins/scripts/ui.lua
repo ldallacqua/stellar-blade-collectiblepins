@@ -1,5 +1,6 @@
--- OutfitPins ui: bússola de roupas feita com widgets UMG dentro do HUD do próprio jogo
--- (WB_MainHUD_Master_C). Some junto com o HUD em menus e cenas.
+-- OutfitPins ui: bússola de colecionáveis feita com widgets UMG dentro do HUD do próprio jogo
+-- (WB_MainHUD_Master_C). Some junto com o HUD em menus e cenas. Cada pino tem a cor da
+-- categoria do marcador (labels.lua).
 -- Custo por atualização: algumas chamadas ao jogo, só quando algo mudou. Nada de varrer
 -- todos os objetos do jogo, a não ser para achar o HUD uma vez (e de novo se ele sumir).
 local M = {}
@@ -61,6 +62,14 @@ end
 
 local function setText(e, s)
     if e.text ~= s then e.text = s; e.w:SetText(ktl:Conv_StringToText(s)) end
+end
+
+-- Cor da categoria; só chama o jogo quando a categoria daquele pino muda.
+local function setCat(e, cat)
+    if e.cat == cat then return end
+    e.cat = cat
+    local c = state.color and state.color(cat)
+    e.w:SetColorAndOpacity(c and { R = c[1], G = c[2], B = c[3], A = 1.0 } or PINK)
 end
 
 local function setPos(e, x, y)
@@ -189,7 +198,7 @@ local function update()
     show(W.root, true)
     table.sort(items, function(a, b) return a.dist < b.dist end)
 
-    local header = string.format("Roupas aqui: %d", remaining)
+    local header = string.format("Colecionáveis aqui: %d", remaining)
     if blocked > 0 then header = header .. string.format("  (+%d indisponíveis)", blocked) end
     setText(W.header, header)
 
@@ -205,6 +214,7 @@ local function update()
             local edge = t < -1 and "<" or (t > 1 and ">" or nil)
             t = math.max(-1, math.min(1, t))
             setPos(pin, t * half, BAR_Y * K)
+            setCat(pin, state.category and state.category(m) or "outfit")
             show(pin, true)
             if i == 1 then
                 local label = state.name(m) .. "  " .. fmtDist(e.dist)
