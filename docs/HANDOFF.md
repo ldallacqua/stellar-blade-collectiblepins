@@ -7,12 +7,18 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
 
 ## 0. TL;DR
 
-- **Working and deployed:** outfits only.
-  - Compass bar at the top of the HUD (`ui.lua`).
-  - Pins on the in-game world map (`mappins.lua`).
-  - Collected-state tracking (`tracker.lua`).
-  - Data comes from `outfit_db.lua` (43 outfit boxes).
-  - The user tested it and loved the map pins ("Exatamente isso que eu queria").
+- **Working and deployed (on `feat/all-collectibles`):** all collectibles.
+  - Compass bar at the top of the HUD (`ui.lua`) and pins on the in-game world map
+    (`mappins.lua`), coloured per category.
+  - Collected state from the save file on disk (`savefile.lua`) plus live hooks
+    (`tracker.lua`).
+  - Data from `collect_db.lua` (696 markers in 13 worlds).
+  - Session 1 (outfits only): the user loved the map pins ("Exatamente isso que eu queria").
+- **Next, decided by the user on 2026-12-06** (verbatim: "use os icones do proprio game
+  primeiro, e depois vamos ver os chefes"):
+  1. **Icons instead of drawn diamonds, using the game's own icons first** (§4, "User questions
+     from 2026-12-06"). Our own PNGs only if the game's icons cannot be used safely.
+  2. **Then bosses/elites** (weapon cores) and probably Tumblers (tumbler/drone modules).
 - **In progress:** extending everything to *all* collectibles.
   - The data side is done. `node tools/build-collect-db.js` generates
     `OutfitPins/scripts/collect_db.lua` with 696 markers across 13 worlds. Each marker has a
@@ -21,19 +27,16 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
   1. ✅ Localized names. All 379 keys were read in game (`devcmds/names_collect.lua`), and the
      builder now prints `name keys still needed: 0`.
   2. ✅ `tracker.lua` generalized: records, states, disabled objects, reward switches, loose
-     pickups. Tested in the game's Lua through the dev channel against the user's save (see
-     step 2 below). **Not deployed yet.** The running game still has the session-1 code.
+     pickups (step 2 below).
   3. ✅ `main.lua` loads `collect_db.lua`, with `outfit_db.lua` as a fallback. The new module
-     `labels.lua` holds the names and colours per category; see step 3 below. Not deployed yet.
+     `labels.lua` holds the names and colours per category (step 3 below).
   4. ✅ Category colours in the compass and on the map. On the map, labels show only when zoomed,
      boxes and chests are small and unlabeled, and a legend lists the counts. The
-     `mappins.lua:51` nullptr error is guarded. See step 4 below. Not deployed yet.
+     `mappins.lua:51` nullptr error is guarded (step 4 below).
 - **In progress:**
-  5. Test in game. Steps 1–4 are deployed and running. The compass and the map pins work with all
-     categories. Found in the test: the in-memory save read never finds the full save, so
-     quest-gated objects showed as available. **Fix: `savefile.lua` reads the save file on
-     disk** (step 5a below). Committed and tested through the dev channel; **not deployed yet**.
-     Deploying needs a game restart.
+  5. Test in game (steps 5, 5a, 5b below). Steps 1–4 are deployed and work. The in-memory save
+     read never found the full save, so `savefile.lua` now reads the save file on disk (5a,
+     deployed and verified). The Christmas drones and the Santa Dress box were fixed in 5b.
 
 ## 1. The user's latest request (verbatim, PT-BR)
 
@@ -404,8 +407,8 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
   - Game8 categories not shown: weapon cores (drop from elites/bosses: reward groups
     `m_*_elite*`, `m_*_boss`), tumbler modules and most drone modules (from Tumblers:
     `e_tumbler_*`), plus camps, waypoints, shops and fishing spots by design.
-  - **The user wants icons instead of drawn diamonds** ("vai ser MUUUITO melhor"). Plan: try the
-    game's own icon textures first (`SetBrushFromTexture`, only textures already loaded, exact
+  - **The user wants icons instead of drawn diamonds** ("vai ser MUUUITO melhor"), and decided:
+    **the game's own icons first**, then bosses. Plan: try the game's own icon textures first (`SetBrushFromTexture`, only textures already loaded, exact
     paths, no blind `StaticFindObject`). Fallback: our own original PNGs loaded with
     `KismetRenderingLibrary:ImportFileAsTexture2D` inside a tick. Never copy Game8's icons.
 - Known gaps:
