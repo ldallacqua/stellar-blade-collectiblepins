@@ -10,9 +10,10 @@
 -- sessão custa 20-200 ms (a segunda, ~0: devcmds/probe_find_cost.lua). Então:
 --   * primeiro um caminho-sentinela; se ele faltar, nada de ícones (ficam os losangos) e só se
 --     tenta de novo daqui a RETRY_EVERY s, no máximo MAX_TRIES vezes por sessão;
---   * main.lua aquece (prefetch) as categorias do mundo logo que ele é reconhecido, junto dos
---     engasgos do próprio carregamento; depois a bússola e o mapa só pegam o resultado (antes,
---     as 11 buscas caíam na montagem da bússola, ~0,4 s já com você jogando);
+--   * main.lua aquece (prefetch) todas as categorias na tela de carregamento (InitGameState
+--     post), onde um engasgo não se vê, e de novo as do mundo quando ele é reconhecido (se já
+--     estiverem aquecidas, ~0 ms); depois a bússola e o mapa só pegam o resultado (antes, as 11
+--     buscas caíam na montagem da bússola, ~0,4 s já com você jogando);
 --   * cada caminho é procurado uma vez só (o resultado, achado ou não, fica guardado).
 -- Usar só de dentro de um Tick (a bússola e o mapa chamam daqui ao montar os widgets).
 -- Os widgets que usam a textura guardam referência a ela, então o jogo não a descarta.
@@ -109,6 +110,7 @@ end
 local function fullPath(rel) return BASE .. rel .. "." .. rel:match("([%w_]+)$") end
 function M.prefetch(cats)
     if ok == false then return 0 end
+    cats = cats or BY_CAT
     local s = StaticFindObject(fullPath(SENTINEL))
     if not (s and s:IsValid()) then return 0 end
     local n, seen = 1, { [SENTINEL] = true }

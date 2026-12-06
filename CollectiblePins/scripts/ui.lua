@@ -628,6 +628,17 @@ function M.prefetchFonts()
     gameFont(FONT_SUB)
 end
 
+-- O mesmo na tela de carregamento, sem guardar o resultado: ali as fontes podem ainda não
+-- existir, e uma falta guardada deixaria a bússola em Roboto até reiniciar o jogo.
+function M.warmFonts()
+    local n = 0
+    for _, path in ipairs({ FONT_MAIN, FONT_SUB }) do
+        local f = StaticFindObject(path)
+        if f and f:IsValid() then n = n + 1 end
+    end
+    return n
+end
+
 function M.install(sharedState)
     state = sharedState
     -- Posição da personagem da última atualização (main.lua passa a live.due).

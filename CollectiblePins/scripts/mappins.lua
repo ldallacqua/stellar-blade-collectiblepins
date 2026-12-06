@@ -526,6 +526,10 @@ end
 -- Pinos da página atual do mapa. Refeitos só quando a página, a lista do mundo ou a versão do
 -- tracker mudam (o mapa é estático; com o menu aberto, só o save no disco muda o tracker).
 local EMPTY = {}
+-- Criar um pino (Image + slot no overlay) custa ~0,45 ms: os ~150 da primeira abertura davam um
+-- frame de 68-94 ms (rodada C5). Agora no máximo NEW_PER_FRAME por frame; a lista é refeita no
+-- frame seguinte até todos existirem (~13 frames, ~0,1 s). A legenda já sai com o total certo.
+local NEW_PER_FRAME = 12
 local function placeAll(map, k)
     local list = (state.enabled and state.currentMarkers()) or EMPTY
     local alias = map.MapAlias:ToString()
@@ -533,7 +537,7 @@ local function placeAll(map, k)
     if ver and c.selVer == ver and c.selAlias == alias and c.selList == list then return false end
     c.selVer, c.selAlias, c.selList = ver, alias, list
     local vol = volumeFor(alias)
-    local n, blocked = 0, 0
+    local n, blocked, budget, more = 0, 0, NEW_PER_FRAME, false
     local counts = {}
     if vol then
         local s = map.ImageSize / (2 * vol.ex)
@@ -546,16 +550,22 @@ local function placeAll(map, k)
                     n = n + 1
                     local cat = state.category and state.category(m) or "outfit"
                     counts[cat] = (counts[cat] or 0) + 1
-                    local pin = c.pins[n] or newPin()
-                    place(pin, s * (m.y - vol.oy), -s * (m.x - vol.ox), k, state.name(m), cat)
-                    show(pin, true)
+                    local pin = c.pins[n]
+                    if not pin and budget > 0 then budget = budget - 1; pin = newPin() end
+                    if pin then
+                        place(pin, s * (m.y - vol.oy), -s * (m.x - vol.ox), k, state.name(m), cat)
+                        show(pin, true)
+                    else
+                        more = true
+                    end
                 end
             end
         end
     end
     for i = n + 1, #c.pins do show(c.pins[i], false) end
     if state.color and state.word then updateLegend(counts, n, blocked) end
-    return true
+    if more then c.selVer = nil end -- faltam pinos: refaz no próximo frame
+    return true, more
 end
 
 -- O ponteiro é lido a no máximo 60 Hz (o nome sob ele mudar 16 ms depois não se vê), e sempre
@@ -596,7 +606,9 @@ local function update(map)
         -- segundo; a cada frame, só as travas do Lua (tickBody).
         if state.worldReady and not state.worldReady() then return end
         local t0 = os.clock()
-        placed = placeAll(map, k)
+        local more
+        placed, more = placeAll(map, k)
+        if more then lastFull = -math.huge end
         if placed and state.perf then state.perf.mark("mapa:pinos", os.clock() - t0) end
     end
     -- Só a escala muda entre recálculos (animação de zoom): reescala em rodízio, SCALE_BATCH
