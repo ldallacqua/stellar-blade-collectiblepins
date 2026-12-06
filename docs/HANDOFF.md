@@ -68,6 +68,10 @@ One change and one experiment:
   the default GC settings. Generational mode was not tried: the exact Lua 5.4 release in this
   UE4SS is unknown, and several 5.4 releases fixed GC bugs that matter most in that mode.
 
+Final check after a fresh start with everything deployed (Continue into Terras Áridas, idle 5 min):
++12 KB in 303 s (0.04 KB/s), longest pass 8 ms (typical 2 ms), 0.36 actor lists/s, peak heap 6.4 MB,
+no `erro` in the log.
+
 Measure again with `devcmds/heap_now.lua` (twice, minutes apart), `devcmds/live_reset.lua` and
 `devcmds/live_cost.lua`.
 
