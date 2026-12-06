@@ -36,8 +36,18 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
        HISTORY 20). Never again: ENGINE notes §2.
   3. **Next steps, in this order** (user, 2026-12-06: "deixa esse do som pra depois ... depois do
      resto que é mais importante"):
-     1. Check in game: hover names on the map; a pickup disappearing at once (log
-        `objeto mudou (ao vivo)` / `pego ao vivo`).
+     1. Check in game. User test results, 2026-12-06 (second round):
+        - A document disappeared at once ✅ (`Xion_10_EnvS_210 Off -> On (1 m)`).
+        - A gear box ("baú", `Xion_10_EnvS_048`) and a can did **not**: no state change was
+          logged; both showed up only at the next save. Likely causes, fixed and hot-loaded but
+          **not yet re-tested**: the can's actor is destroyed on pickup (now "Sumiu" within 10 m
+          counts as picked); the box's actor was (re)indexed already `Open`, so the baseline
+          was wrong (now the save's state is the baseline, and the reindex runs every 5 s).
+          If boxes still fail, log every `StateTagName` change of nearby boxes (any distance)
+          to see what a box goes through when opened.
+        - Hover names on the map work at zoom 1, but after a zoom change they followed the old
+          positions. Fixed (formula from `ScaleBox_Marker.RenderTransform`, MAP-WIDGET) and
+          hot-loaded, **not yet re-tested**.
      2. **Bosses/elites** (weapon cores: reward groups `m_*_elite*` / `m_*_boss`) and probably
         Tumblers (tumbler/drone modules: `e_tumbler_*`). Map pin icon candidate:
         `Map/Pin/Icon_Pin_Monster` (loaded).

@@ -11,10 +11,11 @@
 -- que também anda com o jogo pausado (lendo um documento, por exemplo).
 local M = {}
 
-local REINDEX_EVERY = 15        -- s: atores entram e saem com o streaming do mundo
+local REINDEX_EVERY = 5         -- s: atores entram e saem com o streaming do mundo
 local INDEX_PER_TICK = 30
 local WATCH_RADIUS = 40 * 100   -- 40 m, em unidades do jogo
 local START_AFTER = 8           -- s depois de entrar no mundo (o jogo ainda restaura estados)
+local GONE_RADIUS = 10 * 100    -- objeto que some com você a até 10 m: você pegou (latas somem)
 
 local GS, cls
 local tracker
@@ -50,9 +51,13 @@ local function indexSome()
             if ms then
                 local old = index[alias]
                 local m = ms[1]
+                -- Estado de referência: o que já tínhamos visto; senão o do save (o objeto pode ter
+                -- sido carregado perto de você já aberto); senão o atual.
+                local base = old and old.last
+                if not base and tracker.envStateOf then base = tracker.envStateOf(m.id) end
                 index[alias] = {
                     actor = a, ms = ms, x = m.x, y = m.y, z = m.z,
-                    last = old and old.last or str(a.StateTagName),
+                    last = base or str(a.StateTagName),
                 }
             end
         end
@@ -99,7 +104,7 @@ function M.tick(p, worldAlias)
         if e.x then
             local dx, dy, dz = e.x - l.X, e.y - l.Y, e.z - l.Z
             local d2 = dx * dx + dy * dy + dz * dz
-            if d2 <= r2 and anyOpen(e.ms) then
+            if d2 <= r2 and anyOpen(e.ms) and e.actor then
                 if e.actor:IsValid() then
                     local st = str(e.actor.StateTagName)
                     if st and st ~= e.last then
@@ -108,7 +113,13 @@ function M.tick(p, worldAlias)
                         e.last = st
                     end
                 else
-                    index[alias] = nil
+                    -- Sumiu. Perto de você: foi pego (a lata some do mundo). Longe: saiu do streaming;
+                    -- fica o último estado, para comparar quando o objeto voltar.
+                    e.actor = nil
+                    if d2 <= GONE_RADIUS * GONE_RADIUS then
+                        stats.changes = stats.changes + 1
+                        tracker.liveChange(alias, e.last or "?", "Sumiu", math.sqrt(d2) / 100)
+                    end
                 end
             end
         end

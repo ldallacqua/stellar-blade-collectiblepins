@@ -188,6 +188,7 @@ function M.liveChange(name, old, new, dist)
 end
 
 function M.markersFor(name) return byName[name] end
+function M.envStateOf(id) return envState[id] end
 
 -- Consultas ---------------------------------------------------------------------
 

@@ -147,12 +147,17 @@ ENGINE notes §7.
 Notices pickups at once by reading the state of nearby objects (user report, 2026-12-06: a picked
 document stayed on the compass and the map until the next save).
 
-- Every `REINDEX_EVERY` (15) s: `GetAllActorsOfClass(SBZoneEnvActor)` (< 1 ms, ~180 actors in
+- Every `REINDEX_EVERY` (5) s: `GetAllActorsOfClass(SBZoneEnvActor)` (< 1 ms, ~180 actors in
   Xion). Then, `INDEX_PER_TICK` (30) actors per tick, it reads `EnvSpawnAlias` and keeps the
-  actors that are markers (`tracker.markersFor`), with their `StateTagName` as a baseline.
+  actors that are markers (`tracker.markersFor`). Baseline state: the last state seen, else the
+  save's state (`tracker.envStateOf`; an object can stream in already opened), else the current
+  `StateTagName`.
 - Every tick: for each indexed marker that is not done and is within `WATCH_RADIUS` (40 m, from
   the marker's position), read `StateTagName`. A change → `tracker.liveChange` and a log line
   `objeto mudou (ao vivo): <alias> <old> -> <new> (N m)`.
+- An actor that becomes invalid within `GONE_RADIUS` (10 m) → `liveChange(alias, last, "Sumiu")`
+  (a picked can disappears from the world). Farther away it just streamed out: the entry keeps
+  its last state for when the actor comes back.
 - Starts `START_AFTER` (8) s after entering a world, because the game is still restoring states.
 - Reads only. Logs `ao vivo: N marcadores com objeto carregado` when that number changes.
 
@@ -216,7 +221,8 @@ loaded in a world (ENGINE notes §8).
   - Between full updates, only the scale changes, during the zoom animation.
   - **Name on hover only** (user request, 2026-12-06: too much text on screen): one label
     (`TextBlock`, 26 pt, shadow) in its own Overlay added after the pins, so it is on top. Every
-    tick, `hover()` compares `map.PointerPosition` with each pin's screen position (MAP-WIDGET)
+    tick, `hover()` compares `map.PointerPosition` with each pin's screen position, from
+    `ScaleBox_Marker.RenderTransform` (MAP-WIDGET)
     within `HOVER_SLACK` (1.25) × half the drawing. The nearest pin gets the label; with several
     pins on the spot, the names of up to `HOVER_MAX_NAMES` (4), one per line.
   - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (icon + `"<word>  N"`)

@@ -312,15 +312,20 @@ end
 
 -- Nome do ícone sob o ponteiro. PointerPosition é a translação do ponteiro do mapa (0 = centro
 -- da tela, unidades de 4K; confere com o ponteiro, espião de 2026-12-06). Um ponto (tx, ty) do
--- container vai para a tela em pan + zoom * boxScale * (tx, ty), com pan = CurrentPosX/Y.
+-- container vai para a tela em T + S * boxScale * (tx, ty), com T e S a translação e a escala
+-- de render de ScaleBox_Marker (ler a transformação real: CurrentPosX/Y só batia no zoom 1).
 local function hover(map, size, k)
     local lb = c.label
     local px, py
     pcall(function() local v = map.PointerPosition; px, py = v.X, v.Y end)
     local hits = {}
     if px then
-        local panX, panY = map.CurrentPosX or 0, map.CurrentPosY or 0
-        local f = (size or 1) * c.boxScale
+        local panX, panY, sc = map.CurrentPosX or 0, map.CurrentPosY or 0, size or 1
+        pcall(function()
+            local r = map.ScaleBox_Marker.RenderTransform
+            panX, panY, sc = r.Translation.X, r.Translation.Y, r.Scale.X
+        end)
+        local f = sc * c.boxScale
         for _, pin in ipairs(c.pins) do
             if pin.shown and pin.tx then
                 local dx, dy = panX + f * pin.tx - px, panY + f * pin.ty - py

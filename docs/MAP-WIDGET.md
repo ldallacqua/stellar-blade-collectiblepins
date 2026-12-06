@@ -50,9 +50,15 @@ The mod adds its own `Overlay` to `Overlay_70` (the parent of `Overlay_Active`),
   a crosshair with a tooltip panel (`CanvasPanel_Detail`). Its render translation equals the
   map's `PointerPosition` (Vector2D): **0 = screen center, 4K units**.
 - Screen position (same space) of a point `(tx, ty)` of the icon container:
-  `(CurrentPosX, CurrentPosY) + CurrentSize * boxScale * (tx, ty)`. `boxScale` is the ScaleBox
-  fitting the 3640×2048 container into 3840×2160: `min(1920/halfW, 1080/halfH)` ≈ 1.055,
-  checked against a screenshot (six outfit icons, within ~1 %).
+  `T + S * boxScale * (tx, ty)`, where T and S are the render translation and scale of
+  `ScaleBox_Marker` (read `map.ScaleBox_Marker.RenderTransform` each tick). `boxScale` is the
+  ScaleBox fitting the 3640×2048 container into 3840×2160: `min(1920/halfW, 1080/halfH)` ≈
+  1.055, checked against a screenshot at zoom 1 (six outfit icons, within ~1 %).
+  - Using `CurrentPosX/Y` and `CurrentSize` instead matched only at zoom 1: after a zoom change
+    the user saw the hover stick to the old icon positions. **The RenderTransform version is
+    deployed but not yet checked in game at zoom 1.5 / 2.5.** If it is still off, log
+    `RenderTransform`, `CurrentPos`, `CurrentSize` and `PointerPosition` while hovering one of
+    our pins at each zoom, and fit the formula.
 - Map BP functions seen (`devcmds/probe_map_hover.lua`): `IconHover()` and `IconUnHover()`
   (no parameters), `IconHoveredEvent`, `IconUnhoveredEvent`, `PlayMoveSound`/`StopMoveSound`,
   `SyncPointerWithCursor`, `CursorOn`/`CursorOff`. Properties: `IsIconHovered`, `IsCursorOn`,
