@@ -9,7 +9,7 @@ start=$(date +%s)
 while [ $(( $(date +%s) - start )) -lt 1500 ]; do
   if ! tasklist //FI "IMAGENAME eq SB-Win64-Shipping.exe" | grep -q SB-Win64; then
     echo "GAME CLOSED after $(( $(date +%s) - start )) s"
-    grep -a "OutfitPins\|attempt to\|stack traceback" "$L" | tail -6 | cut -c1-300
+    grep -a "CollectiblePins\|attempt to\|stack traceback" "$L" | tail -6 | cut -c1-300
     ls -t "$CRASHES" 2>/dev/null | head -1
     exit 0
   fi

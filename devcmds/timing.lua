@@ -12,5 +12,5 @@ t("contextSaves", function() return #tracker.contextSaves() end, 100)
 local wbl = StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary")
 local cls = StaticFindObject("/Game/Art/UI/Widget/HUD/WB_MainHUD_Master.WB_MainHUD_Master_C")
 t("GetAllWidgetsOfClass", function() local f = {}; wbl:GetAllWidgetsOfClass(p, f, cls, true); return #f end, 10)
-local root = _G.OUTFITPINS_UI_ROOT
+local root = _G.COLLECTIBLEPINS_UI_ROOT
 out("ui root", root and root:IsValid() and root:GetFullName() or "nil")

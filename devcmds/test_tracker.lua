@@ -2,7 +2,7 @@
 -- hook: it loads fresh copies of the modules from out\test\ (NOT the running mod's scripts) and
 -- uses a state file in the collected.txt format.
 -- Setup (from the repo root):
---   mkdir MOD\out\test; copy OutfitPins\scripts\{tracker,collect_db,main}.lua there;
+--   mkdir MOD\out\test; copy CollectiblePins\scripts\{tracker,collect_db,main}.lua there;
 --   node tools/debug/savestate.js <save copy> > MOD\out\test\test_state.txt
 -- Output: per world+category counts in out\test\result.tsv (compare with
 -- `node tools/analysis/donecheck.js <state>`), plus live-rule checks in cmd_result.txt.

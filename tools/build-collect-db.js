@@ -15,7 +15,7 @@
 //   * Photo challenges (PhotoChallenge_* achievements): the spot to photograph, done by its achievement,
 //     unavailable until the request that starts the challenge was accepted.
 //
-// Output: OutfitPins/scripts/collect_db.lua, data/collect_markers.json and data/name_keys.tsv (the
+// Output: CollectiblePins/scripts/collect_db.lua, data/collect_markers.json and data/name_keys.tsv (the
 // string keys whose text has to be read from the running game, see devcmds/names_collect.lua).
 // Usage: node tools/build-collect-db.js
 const fs = require('fs');
@@ -457,7 +457,7 @@ const lua = [
   '}',
   '',
 ].join('\n');
-fs.writeFileSync(path.join(ROOT, 'OutfitPins', 'scripts', 'collect_db.lua'), lua);
+fs.writeFileSync(path.join(ROOT, 'CollectiblePins', 'scripts', 'collect_db.lua'), lua);
 fs.writeFileSync(path.join(ROOT, 'data', 'collect_markers.json'), JSON.stringify(list.map((m) => ({ ...m, cats: [...m.cats], states: [...m.states], names: [...m.names] })), null, 1));
 fs.writeFileSync(path.join(ROOT, 'data', 'name_keys.tsv'), [...needKeys].map(([k, t]) => `${t}\t${k}`).join('\n') + '\n');
 

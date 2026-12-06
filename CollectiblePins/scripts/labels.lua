@@ -1,4 +1,4 @@
--- OutfitPins labels: nome em português e cor de cada categoria, e o texto de cada marcador.
+-- CollectiblePins labels: nome em português e cor de cada categoria, e o texto de cada marcador.
 -- Os nomes dos itens e registros vêm prontos no collect_db.lua (lidos uma vez das tabelas de
 -- texto do jogo, no idioma dele). Nada de chamar funções de texto do jogo durante o jogo.
 local M = {}

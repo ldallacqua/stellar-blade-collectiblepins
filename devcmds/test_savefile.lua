@@ -1,5 +1,5 @@
 -- Pure-Lua test of savefile.lua through the dev channel. No hooks, no game objects.
--- Setup: copy savefile.lua, tracker.lua and collect_db.lua from OutfitPins\scripts to out\test\.
+-- Setup: copy savefile.lua, tracker.lua and collect_db.lua from CollectiblePins\scripts to out\test\.
 -- To test against a fixed save, also put a COPY of the save at out\test\copy.sav (delete it
 -- afterwards: it is the user's progress). Without copy.sav it only checks that the real save file
 -- is found and its size, and never prints the path (it contains the SteamID).

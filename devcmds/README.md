@@ -1,6 +1,6 @@
 # devcmds: Lua run inside the game through the dev channel
 
-How to run one: copy it to `<game>\...\ue4ss\Mods\OutfitPins\out\cmd.lua` while
+How to run one: copy it to `<game>\...\ue4ss\Mods\CollectiblePins\out\cmd.lua` while
 `out\dev.txt` exists. The result appears in `out\cmd_result.txt`. See `docs/DEV-WORKFLOW.md`.
 
 Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a command.**
@@ -17,8 +17,8 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `probe_enum.lua` | Numeric values of `ESBObjectState` (None 0, Enable 1, Disable 2) | Safe |
 | `test_labels.lua` | Pure-Lua test of `labels.lua`: a name for every marker, no tag or passcode leaks → `out\test\labels.tsv` | Safe |
 | `probe_icons.lua` | One `FindAllOf("Texture2D")` (~0.5 s freeze): which of the game's icon textures are loaded → `out\textures_ui.txt` | Stable world only, not while loading |
-| `preview_icons.lua` | Shows candidate icon textures on the HUD (white and tinted) for a screenshot; run again to remove. Widgets are built in the compass tick (`shared.pendingJob`) | Safe; set `_G.OUTFITPINS_PREVIEW_LIST` for another list |
-| `hotload_mappins.lua` | Hot-loads `mappins.lua` + `icons.lua` from `out\test\` (swaps `_G.OUTFITPINS_MAP_TICK`; old widgets are removed by name) | Safe; the compass needs a restart |
+| `preview_icons.lua` | Shows candidate icon textures on the HUD (white and tinted) for a screenshot; run again to remove. Widgets are built in the compass tick (`shared.pendingJob`) | Safe; set `_G.COLLECTIBLEPINS_PREVIEW_LIST` for another list |
+| `hotload_mappins.lua` | Hot-loads `mappins.lua` + `icons.lua` from `out\test\` (swaps `_G.COLLECTIBLEPINS_MAP_TICK`; old widgets are removed by name) | Safe; the compass needs a restart |
 | `spy_rpcs.lua` | Hooks the PlayerController's env/achievement/item RPCs and logs their arguments to `outspy.txt`; run again to remove. **They never fired** (2026-12-06), even when picking up a document | Safe (registering was fine) |
 | `probe_envactors.lua` | `GetAllActorsOfClass(SBZoneEnvActor)` + `EnvSpawnAlias`/`StateTagName` of the current world's markers → `outenvactors.txt`. 180 actors in Xion, < 1 ms | Safe (in a world) |
 | `trace_pickups.lua` | Records observed `StateTagName` / `IsValid` changes for Fada, gear box 048, puzzle chest 132, and every Xion supply box → `out/pickup_trace_*.tsv`. Stops in six minutes or on a second run | Read-only; start idle in Xion |
@@ -49,4 +49,4 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `probe_map4.lua` | Map widget tree with safe reads only | Safe (menu → map open) |
 | `probe_map5.lua` | Map volumes + pan/zoom state + container transforms | Safe (map open); uses FindAllOf once |
 | `probe_map6.lua` | StaticFindObject experiment | Cost 378 ms (missing path); reference |
-| `clean_map_overlays.lua` | Removes leaked `OutfitPins*` overlays from the map icon container, from the end, in batches | Safe (map open) |
+| `clean_map_overlays.lua` | Removes leaked `CollectiblePins*` overlays from the map icon container, from the end, in batches | Safe (map open) |

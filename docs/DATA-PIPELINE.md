@@ -7,12 +7,12 @@ devcmds/dump_tables.lua, dump_album.lua  ──►  out/tbl_<T>.tsv + out/rows_<
 tools/make-harvest-cmd.js → out/cmd.lua  ──►  out/harvest_<tag>.tsv               ├─► tools/sync-raw.ps1 ─► data/raw/
 devcmds/names2.lua (+ names for new keys) ──► out/names.tsv / names_collect.tsv   ┘
                                                      │
-                     node tools/build-collect-db.js ─┴─► OutfitPins/scripts/collect_db.lua
+                     node tools/build-collect-db.js ─┴─► CollectiblePins/scripts/collect_db.lua
                                                          data/collect_markers.json, data/name_keys.tsv
 ```
 
 `out/` is the mod's folder in the game directory,
-`<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\OutfitPins\out\`.
+`<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\CollectiblePins\out\`.
 
 `data/raw/` is git-ignored because it holds game data. It currently contains:
 

@@ -1,4 +1,4 @@
--- OutfitPins ui: bússola de colecionáveis feita com widgets UMG dentro do HUD do próprio jogo
+-- CollectiblePins ui: bússola de colecionáveis feita com widgets UMG dentro do HUD do próprio jogo
 -- (WB_MainHUD_Master_C). Some junto com o HUD em menus e cenas. Cada pino é o ícone do próprio
 -- jogo para a categoria (icons.lua), na cor da categoria (labels.lua), só o ícone, sem fundo.
 -- Cada ícone é escalado para ter o mesmo tamanho visível (icons.scale). Sem os ícones, um
@@ -53,7 +53,7 @@ local errCount = 0
 local function new(path, name)
     uid = uid + 1
     local c = StaticFindObject(path)
-    return StaticConstructObject(c, hudw.WidgetTree, FName(string.format("OutfitPins_%s_%d_%d", name, os.time() % 100000, uid)))
+    return StaticConstructObject(c, hudw.WidgetTree, FName(string.format("CollectiblePins_%s_%d_%d", name, os.time() % 100000, uid)))
 end
 
 local function place(slot, anchorX, alignX, alignY)
@@ -174,7 +174,7 @@ local function build(p)
     -- O mesmo HUD pode sobreviver à troca de mapa. Retira apenas um painel nosso antigo.
     for i = canvas:GetChildrenCount() - 1, 0, -1 do
         local child = canvas:GetChildAt(i)
-        if child and child:IsValid() and child:GetFName():ToString():match("^OutfitPins_Root_") then
+        if child and child:IsValid() and child:GetFName():ToString():match("^CollectiblePins_Root_") then
             canvas:RemoveChildAt(i)
         end
     end
@@ -234,7 +234,7 @@ local function build(p)
     if state.log then
         state.log("bússola do jogo: %s", W.gameCompass and "achada (a do mod desce quando ela aparece)" or "não achada")
     end
-    _G.OUTFITPINS_UI_ROOT = root
+    _G.COLLECTIBLEPINS_UI_ROOT = root
 end
 
 -- O HUD do jogo é achado com WidgetBlueprintLibrary.GetAllWidgetsOfClass só entre os
@@ -393,9 +393,9 @@ local function update()
 end
 
 function M.remove()
-    local root = _G.OUTFITPINS_UI_ROOT
+    local root = _G.COLLECTIBLEPINS_UI_ROOT
     if root and root:IsValid() then pcall(function() root:RemoveFromParent() end) end
-    _G.OUTFITPINS_UI_ROOT = nil
+    _G.COLLECTIBLEPINS_UI_ROOT = nil
 end
 
 -- Quando atualizar. Mexer em widgets na hora errada derruba o jogo: o ExecuteInGameThread
@@ -490,7 +490,7 @@ end
 function M.resetWorld()
     hudw, hudClass, W, pc, hookFn, hookPath = nil, nil, nil, nil, nil, nil
     nextFind, nextPc = 0, 0
-    _G.OUTFITPINS_UI_ROOT = nil
+    _G.COLLECTIBLEPINS_UI_ROOT = nil
 end
 
 function M.hasTick() return hookFn ~= nil and hookFn:IsValid() end
