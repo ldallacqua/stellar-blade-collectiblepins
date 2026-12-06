@@ -59,8 +59,17 @@ devcmds/names2.lua (+ names for new keys) ──► out/names.tsv / names_collec
     not saved;
   - then the culture is restored.
 - The game language is Portuguese (Brazil).
-- **Pending:** names for `data/name_keys.tsv` (StringTable_Records + ItemStringTable). See
-  HANDOFF step 1.
+- `devcmds/names_collect.lua` reads the names for everything else the collect builder needs:
+  1. Copy `data/name_keys.tsv` to `MOD\out\`. The builder writes it as `<StringTable>\t<key>`.
+  2. Stand in a world and run the command through the dev channel. It writes
+     `out/names_collect.tsv` as `key\ttext` and merges with the results of a previous run.
+  3. Run `tools/sync-raw.ps1`, then `node tools/build-collect-db.js`. The builder must print
+     `name keys still needed: 0`.
+  - The command skips a string table that is not in memory instead of loading it.
+  - On 2026-12-06, in Xion, `StringTable_Records` and `ItemStringTable` were both already in
+    memory. All 379 keys took 0.06 s.
+  - If the command reports a table as not loaded, open the in-game "Banco de Dados" menu once
+    and run it again.
 
 ## 4. Building
 

@@ -13,7 +13,7 @@
 //   * Loose world pickups (EventItemTable) of gear, exospines and cores.
 //
 // Output: OutfitPins/scripts/collect_db.lua, data/collect_markers.json and data/name_keys.tsv (the
-// string keys whose text has to be read from the running game, see tools/make-names-cmd.js).
+// string keys whose text has to be read from the running game, see devcmds/names_collect.lua).
 // Usage: node tools/build-collect-db.js
 const fs = require('fs');
 const path = require('path');

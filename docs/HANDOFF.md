@@ -1,6 +1,8 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-05 (end of the first working session, written by Claude).
+Last updated: 2026-12-06 (second session, by Claude: step 1 done).
+
+Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
 ## 0. TL;DR
 
@@ -12,11 +14,12 @@ Last updated: 2026-12-05 (end of the first working session, written by Claude).
   - The user tested it and loved the map pins ("Exatamente isso que eu queria").
 - **In progress:** extending everything to *all* collectibles.
   - The data side is done. `node tools/build-collect-db.js` generates
-    `OutfitPins/scripts/collect_db.lua` with about 750 markers across 13 worlds, each with a
-    category, position, and a rule for when it counts as collected.
+    `OutfitPins/scripts/collect_db.lua` with 696 markers across 13 worlds. Each marker has a
+    category, a position, a rule for when it counts as collected, and its Portuguese name.
+- **Done in session 2:**
+  1. ✅ Localized names. All 379 keys were read in game (`devcmds/names_collect.lua`), and the
+     builder now prints `name keys still needed: 0`.
 - **Not done yet:**
-  1. Extract the localized names for the new markers. There are 379 string keys in
-     `data/name_keys.tsv`.
   2. Generalize `tracker.lua` to the new marker schema.
   3. Wire `collect_db.lua` into `main.lua` in place of `outfit_db.lua`.
   4. Give each category its own color and label in `ui.lua` and `mappins.lua`, and reduce clutter
@@ -41,9 +44,12 @@ and probably fishing spots, which are unclear but treated as excluded.
 
 ## 2. State of the user's machine right now
 
-- The game was running at the end of the session. The previous `mappins.lua` was hot-loaded through
-  the dev channel, and an older copy of it was disabled with `debug.setupvalue`. All of this
-  disappears on the next game start.
+- The repo is cloned at `C:\dev\stellar-blade-outfitpins`. Session 1 worked in a temporary app
+  folder; do not look for it.
+- The game is running in Xion, still with the session-1 code (outfit-only, hot-loaded
+  `mappins.lua`).
+- Session 2 left `out/name_keys.tsv` and `out/names_collect.tsv` in the mod's `out/` folder.
+  `sync-raw.ps1` copies the second one into `data/raw/`.
 - **Dev mode is ON.** `Mods/OutfitPins/out/dev.txt` exists. Leave it on while developing. Turn it
   off at the end by deleting `dev.txt` and tell the user.
 - Deployed `scripts/` match the repo's `OutfitPins/scripts/`, except `collect_db.lua`, which is new
@@ -54,7 +60,11 @@ and probably fishing spots, which are unclear but treated as excluded.
 
 ## 3. Exact next steps (do them in this order)
 
-### Step 1: extract the localized names
+### Step 1: extract the localized names ✅ DONE (2026-12-06)
+
+Result: `devcmds/names_collect.lua` read all 379 keys in 0.06 s, standing in Xion. Both string
+tables were already in memory, so the "Banco de Dados" fallback was not needed. The command and how
+to re-run it are in `docs/DATA-PIPELINE.md` §3. The original plan follows for reference.
 
 `data/name_keys.tsv` lists `<StringTable>\t<key>` for everything `collect_db.lua` still lacks:
 - 276 × `StringTable_Records` (record titles, e.g. `Records_DED10_Memory_11_Title`);
@@ -218,8 +228,19 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
 - **1 s hitch when closing a menu.** The user asked whether the mod causes it. It is not the old
   map-widget leak, which came later. F6 is *not* a valid test because the hooks still run. Test by
   setting `OutfitPins : 0` in `mods.txt` and comparing. Not done yet.
-- Whether plain supply boxes and chests should show by default. They are the bulk: about 260
-  boxes/chests vs about 490 real collectibles.
+- Whether plain supply boxes and chests should show by default. They are the bulk: 233
+  boxes/chests vs 463 real collectibles.
+- Seen in `UE4SS.log` during session 2, with the old code. Neither crashed the game; check both
+  in steps 2 and 4:
+  - **Save read missed the full save.** Entering Xion from the lobby, the read happened about
+    22 s after entering (`01:06:29` → `01:06:51` UTC). It found only a stub:
+    `env=18 ... (sem save completo)`. The plan is about 12 s. Find out why it ran late, maybe
+    the tick-queued `pendingJob`. Until then, achievements from the save would be missing on
+    that load. Step 2 depends on the save for records, so this matters more now.
+  - **`mappins.lua:51` error.** `Tried calling a member function but the UObject instance is
+    nullptr`, in `build` → `AddChildToOverlay`, from the map tick. `pcall` caught it. The
+    overlay or container probably went away while the map was closing. Guard it with
+    `IsValid()` before building.
 - Fishing spots: probably not wanted, since the game map shows them. Confirm.
 - Known gaps:
   - Records unlocked by items with no fixed place (tumbler drops, quest rewards, Xion NPCs) are
@@ -231,7 +252,8 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
 
 ## 5. Numbers from the last build (for sanity checks)
 
-`node tools/build-collect-db.js` printed, per category:
+`node tools/build-collect-db.js` printed, per category, on 2026-12-06. The output line was
+`markers: 696 records 276 cans 64 pickups 4 { noWorld: 33, noPos: 42 }`.
 
 | category | count |
 |---|---|
@@ -245,10 +267,15 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
 | passcode | 14 |
 | exospine | 12 |
 | dronecore | 1 |
-| box | about 200 |
-| chest | about 57 |
+| box | 179 |
+| chest | 54 |
+
+Xion: 30 documents, 8 cans, 5 memory sticks, 8 outfits, 6 gear, 9 boxes, 3 chests.
 
 Worlds covered: Xion, WasteLandA, WasteLandB, DrownedEidosDistrict, DEDA, SpaceElevator,
 MatrixEleven, AltesLab, AbyssLab, DLCMatrix13, ForbiddenAreas_01, DEDNight, WLANight.
 
-There are 379 name keys still to extract.
+There are no name keys left to extract (`name keys still needed: 0`).
+
+A reference web guide for cross-checking counts and positions was suggested by the user:
+Game8's Stellar Blade collectibles pages (`https://game8.co/games/Stellar-Blade/archives/451346`).
