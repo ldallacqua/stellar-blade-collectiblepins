@@ -177,6 +177,45 @@ Items spawned at a spawn point (`SpawnPointName` → `SP` rows in the harvest):
 - Mostly BetaCrystal, ammo and potions.
 - A few gear, exospines and cores with `SaveType = Save`. These are mapped as `pickup` markers.
 
+## Placed item spawn points: `ItemSpawnTable` (663 rows)
+
+Only `ItemAlias` and `ItemCount`; the row name is the spawn point (`WLA_30_E_ItemS_015`, an `SP`
+row in the harvest) and its prefix is the zone (`Zone_WLA_30`). Almost all are materials, Beta
+crystals, ammo and potions. The 15 `DroneCore` rows are the drone modules lying on the ground
+(two in Terras Áridas, two in the Great Desert, matching the guides). They are `pickup` markers.
+The save keeps them per spawn point (see `ZoneEventItemStorageList` below).
+
+## Enemies: `EventSpawnTable` (3608 rows) + `CharacterTable` (644 rows)
+
+- `EventSpawnTable`: `ID` (int, the save's `EventSpawnId`), `SpawnPointName` (`SP` row in the
+  harvest), `CharacterAlias` (`("N_TumblerDrone2")`), `Zone`, `SpawnType`, `SaveType`,
+  `RewardGroup` (override), `EventOnDead`, `CheckAchievements`.
+- `CharacterTable` (row = character alias): `Rank` (`Boss`, `Elite`, `Normal2`...), `Name` (key in
+  `CharacterStringTable`; treasure drones have none), `RewardGroupAlias`.
+- Reward = the spawn's `RewardGroup`, else each character's `RewardGroupAlias`. Only rows with
+  `DropType` `All` (all the way down nested groups) are guaranteed drops.
+- What drops something worth a pin (80 spawns before filtering):
+  - treasure drones: `N_TumblerDrone*` → `TumblerCore` (tumbler / "Cantil" module, group
+    `e_tumbler_tumblercore`), `N_InitDrone*` → `DroneCore` (`e_tumbler_dronecore`), `N_DataDrone*` →
+    one record (memory stick, document or passcode, e.g. `e_tumbler_Data_16`);
+  - bosses and elites: `WeaponCore` or `WeaponCore_Damaged` plus gear.
+- `SaveType`: `Save` (the save keeps its `LifeState`), `ResetZone` (comes back on zone reset: the
+  9 night Juggernauts in `WLANight`, farmable, not collectibles), `None` (one-off bosses such as
+  the three Wasteland elites, Gorgon and two `DEDA` fights; the save does not keep them, but
+  `Kill_Character_<alias>` completes).
+- `CheckAchievements` is not a spawn gate: the Terras Áridas drones list
+  `Complete_Quest_Quest_Epic_11`, which the checkpoint save has not completed, and they are spawned.
+- Skipped: `MatrixEleven_Demo`, test worlds, worlds `None` and `SysTest_P`.
+
+## Photo challenges: `PhotoChallenge_*` achievements
+
+- `PhotoChallenge_<Set>_Acquire` (`Acquire` of `Quest_Request_029..032`) is accepting the request.
+- `PhotoChallenge_<Set>_<n>` (`Complete` of a `ZoneEnvSpawnAlias`) is one photo; the spawn is an
+  `Env_PhotoChallengeDecal_C` placed in the level (`ENV` row in the harvest; it is not in
+  `ZoneEnvSpawnTable`). Sets: Butterfly (10, Terras Áridas), Fish (10, Great Desert), Cat (10,
+  Xion), MemoryOfXion (1, Xion).
+- Titles: album rows `PhotoChallenge_<Set>_<nn>` → `Records_Photo_*_Title_V2` in `StringTable_Records`.
+
 ## The save file (GVAS)
 
 - Path: `%LOCALAPPDATA%\SB\Saved\SaveGames\<SteamID64>\StellarBladeSave00.sav`.
@@ -199,4 +238,14 @@ Items spawned at a spawn point (`SpawnPointName` → `SP` rows in the harvest):
   entry. `savefile.lua` and `tools/debug/savestate.js` associate the location with the preceding
   alias. `tools/debug/savescan.js` reads the state and reward flag.
 - Achievement name variants seen: `Ach_Album_Unlock_Item_Records_X`, `_Maintain`, `_Used`,
-  `_Popup`; `Acquire_Item_<alias>`; `Records_Passcode_*` quests.
+  `_Popup`; `Acquire_Item_<alias>`; `Records_Passcode_*` quests; `Kill_Character_<alias>` (an entry
+  appears only once that character was killed); `PhotoChallenge_<Set>_<n>`.
+- **Enemies** (`ZoneNpcStorageList`, per zone container): `EventSpawnId` (IntProperty, the
+  `EventSpawnTable.ID`), `SpawnIndex`, `CharacterDataAlias`, `ActorLocation`, `ActorRotation`,
+  `LifeState` (IntProperty: 1 alive, 5 dead), `bActiveActor`, `SaveType`. Only spawns of zones you
+  have been to are listed; a spawn that is absent was never met. In the Terras Áridas checkpoint:
+  373 entries, 366 distinct spawns, 40 dead (all the Eidos 7 drones and bosses), every Terras
+  Áridas one alive.
+- **Loose items** (`ZoneEventItemStorageList`): `EventSpawnAlias` (spawn point name),
+  `ActorLocation`, `ActorRotation`, `SaveType`, `bGetStorage` (true = picked up). Checkpoint: Eidos 7
+  mostly true, Terras Áridas 1 of 21.

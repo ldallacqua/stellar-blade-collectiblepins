@@ -19,7 +19,8 @@ M.CATS = {
     betacore    = { word = "Núcleo beta",          color = { 0.20, 0.75, 0.80 } },
     weaponcore  = { word = "Núcleo de arma",       color = { 0.80, 0.82, 0.95 } },
     dronecore   = { word = "Módulo de drone",      color = { 1.00, 0.95, 0.30 } },
-    tumblercore = { word = "Módulo tumbler",       color = { 1.00, 0.37, 0.25 } },
+    tumblercore = { word = "Módulo do cantil",     color = { 1.00, 0.37, 0.25 } },
+    photo       = { word = "Desafio de foto",      color = { 0.70, 1.00, 0.30 } },
     chest       = { word = "Baú",                  color = { 0.25, 0.85, 0.70 } },
     box         = { word = "Caixa de suprimentos", color = { 0.80, 0.45, 0.30 } },
 }
@@ -42,6 +43,12 @@ end
 
 local function plus(n, extra)
     if extra > 0 then return n .. string.format(" (+%d)", extra) end
+    return n
+end
+
+-- Item carregado por um inimigo (drone de tesouro, chefe): "<item> · <inimigo>".
+local function byEnemy(m, n)
+    if m.enemy and m.enemy ~= "" then return n .. " · " .. m.enemy end
     return n
 end
 
@@ -68,7 +75,7 @@ function M.name(m, tracker)
         if pending[1].kind == "passcode" and pending[2] and pending[2].kind ~= "passcode" then
             n, used = n .. " + " .. recLabel(pending[2]), 2
         end
-        return plus(n, #pending - used)
+        return byEnemy(m, plus(n, #pending - used))
     end
 
     if m.nier then return "Lata NieR" end
@@ -83,9 +90,9 @@ function M.name(m, tracker)
     end
     first = first or (m.items and m.items[1])
     local n = first and itemName(first) or nil
-    if not n then return word end
+    if not n then return byEnemy(m, word) end
     if cat == "can" then n = "Lata: " .. n end
-    return plus(n, extra)
+    return byEnemy(m, plus(n, extra))
 end
 
 return M

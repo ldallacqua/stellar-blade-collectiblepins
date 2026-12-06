@@ -45,7 +45,7 @@ local LEGEND_ICON = 30
 local LEGEND_L, LEGEND_R, LEGEND_Y, LEGEND_ROW = 313, 752, 530, 36
 -- Ordem da legenda (a mesma prioridade do gerador do banco).
 local CAT_ORDER = { "outfit", "exospine", "weaponcore", "bodycore", "betacore", "dronecore", "tumblercore",
-    "gear", "passcode", "can", "document", "memory", "chest", "box" }
+    "gear", "passcode", "can", "document", "memory", "photo", "chest", "box" }
 
 local state
 local hooked = false

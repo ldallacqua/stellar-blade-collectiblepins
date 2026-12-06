@@ -128,10 +128,16 @@ rules in Node for offline checks; keep the two in sync.
   1. all of the marker's records are read;
   2. the marker is opened;
   3. its state is in `m.states`;
-  4. it has at least one unique item and all of them (or their equip alias) are owned.
+  4. it has at least one unique item and all of them (or their equip alias) are owned;
+  5. `m.ach` (the achievement that marks it done: `Kill_Character_*` of a boss the save does not
+     keep, `PhotoChallenge_*_<n>`) is complete.
+  Save facts also open markers: an enemy spawn of `m.npcs` with `LifeState` 5, and a `pickup`
+  marker whose spawn point has `bGetStorage` (both persisted as `E <marker>`). An enemy marker with
+  no position in the tables (AbyssLab, Beach) takes the spawn's `ActorLocation` from the save.
 - `isBlocked(m)` (alias `isOff`) is true if either holds:
   - the marker is disabled;
-  - its state is `Off` and (`m.init ~= "Off"` or `m.reward`).
+  - its state is `Off` and (`m.init ~= "Off"` or `m.reward`);
+  - `m.need` is not complete (a photo challenge whose request was not accepted).
   Paired vending cans use machine coordinates and remain available while the dispensed
   actor is disabled. The acquisition alias still drives completion.
 - `init(opts)`: index and load, with no hooks. The dev test uses it with `opts.file`.
@@ -146,15 +152,17 @@ ENGINE notes §7.
 - `path()`: `%LOCALAPPDATA%\SB\Saved\SaveGames\` + SteamID64 from `steam_autocloud.vdf`. Never
   log the path.
 - `probe(p)`: size and the last 256 KB, with the file open for about 0.3 ms.
-- `parse(d, yield)`: plain `string.find` for 8 exact Name+Type pairs, events sorted by position,
+- `parse(d, yield)`: plain `string.find` for 12 exact Name+Type pairs, events sorted by position,
   same state machine as `tools/debug/savestate.js`. Keep the two in sync. Calls `yield` between
-  steps. Returns `{ items, ach, env, stats }`.
+  steps. Returns `{ items, ach, env, npc, got, stats }`: `ach` has every completed achievement
+  except `Acquire_Item_*` (those are `items`); `npc[EventSpawnId] = { life, loc }`; `got[spawn point]`
+  for picked loose items.
 - `valid(d, facts)`: a `GVAS` header, > 100 achievements and > 100 env entries.
 - `watcher(opts)`: `tick()` does one step. Every 5 s it probes. When the size or tail has
   changed and then stays the same for one more probe, it reads the file, and the parse runs as a
   coroutine, one step per tick. Then `opts.apply(facts)`. `poke()` probes on the next tick.
   `ok()` is true once a save was parsed.
-- Tested by `devcmds/test_savefile.lua`.
+- Tested by `devcmds/test_savefile.lua` and, with the tracker, by `devcmds/test_enemies.lua`.
 
 ## live.lua
 

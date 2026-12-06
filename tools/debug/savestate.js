@@ -7,6 +7,9 @@
 //   D <env>         EnvActivate == ESBObject_Disable
 //   V 2             cache version with ActorLocation associated to its own entry
 //   P <env> x y z   ActorLocation, when the state is not Off and the location is not (0,0,0)
+//   A Kill_Character_<alias> / PhotoChallenge_<set>_<n>  other completed achievements the mod uses
+//   N <EventSpawnId> <LifeState>  enemy spawn in ZoneNpcStorageList (1 alive, 5 dead)
+//   G <spawn point>  loose item already picked up (ZoneEventItemStorageList: bGetStorage)
 // Stats go to stderr. Never run it on the original save: copy it first (DEV-WORKFLOW).
 // Usage: node tools/debug/savestate.js copy.sav > state.txt
 const fs = require('fs');
@@ -30,6 +33,10 @@ const stats = { ach: 0, achDone: 0, acqPending: 0, album: 0, inv: 0, env: 0, act
 let ach = null;                 // current achievement entry
 const envs = new Map();
 let env = null, pendingState = null, pendingActivate = null;
+const npcs = new Map();         // EventSpawnId -> LifeState (dead wins over duplicates)
+let npc = null;
+let itemSpawn = null;           // current ZoneEventItemStorage entry (EventSpawnAlias)
+let gotCount = 0;
 function finishEnv() {
   if (!env) return;
   const old = envs.get(env.alias);
@@ -53,6 +60,7 @@ for (let k = 0; k < toks.length; k++) {
     if (done) stats.achDone++;
     if (item) { if (done) lines.add(`I ${item[1]}`); else stats.acqPending++; }
     if (done && ach.alias.startsWith('Ach_Album_Unlock_')) { lines.add(`A ${ach.alias}`); stats.album++; }
+    if (done && /^(Kill_Character_|PhotoChallenge_)/.test(ach.alias)) lines.add(`A ${ach.alias}`);
     ach = null;
   } else if (t.s === 'ItemAlias' && (n.s === 'NameProperty' || n.s === 'StrProperty')) {
     const a = toks[k + 2].s;
@@ -71,6 +79,19 @@ for (let k = 0; k < toks.length; k++) {
     stats.states[state] = (stats.states[state] || 0) + 1;
     if (env.act) stats.activate[env.act] = (stats.activate[env.act] || 0) + 1;
     pendingState = pendingActivate = null;
+  } else if (t.s === 'EventSpawnAlias' && n.s === 'NameProperty') {
+    finishEnv();
+    itemSpawn = toks[k + 2].s; npc = null;
+  } else if (t.s === 'bGetStorage' && n.s === 'BoolProperty' && itemSpawn) {
+    if (boolAt(n) && !lines.has(`G ${itemSpawn}`)) { lines.add(`G ${itemSpawn}`); gotCount++; }
+    itemSpawn = null;
+  } else if (t.s === 'EventSpawnId' && n.s === 'IntProperty') {
+    finishEnv();
+    npc = b.readInt32LE(n.end + 9); itemSpawn = null;
+  } else if (t.s === 'LifeState' && n.s === 'IntProperty' && npc !== null) {
+    const life = b.readInt32LE(n.end + 9);
+    if (!npcs.has(npc) || life === 5) npcs.set(npc, life);
+    npc = null;
   } else if (t.s === 'bDropedReward' && n.s === 'BoolProperty' && env) {
     if (boolAt(n)) env.dropped = true;
   } else if (t.s === 'ActorLocation' && n.s === 'StructProperty' && env) {
@@ -91,9 +112,10 @@ for (const [alias, fact] of envs) {
   if (fact.dropped) lines.add(`E ${alias}`);
   if (fact.loc) lines.add(`P ${alias} ${fact.loc.map((v) => v.toFixed(0)).join(' ')}`);
 }
+for (const [id, life] of npcs) lines.add(`N ${id} ${life}`);
 process.stdout.write('V 2\n' + [...lines].sort().join('\n') + '\n');
 const top = (o) => Object.entries(o).sort((a, c) => c[1] - a[1]).slice(0, 12).map(([k, v]) => `${k || '(none)'}=${v}`).join(' ');
 console.error(`achievements ${stats.ach} (completed ${stats.achDone}, album ${stats.album}, Acquire_Item not completed ${stats.acqPending})`);
-console.error(`inventory items ${stats.inv}, env entries ${stats.env}`);
+console.error(`inventory items ${stats.inv}, env entries ${stats.env}, picked loose items ${gotCount}, enemy spawns ${npcs.size} (dead ${[...npcs.values()].filter((v) => v === 5).length})`);
 console.error(`EnvActivate: ${top(stats.activate)}`);
 console.error(`states: ${top(stats.states)}`);

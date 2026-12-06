@@ -32,6 +32,7 @@ local BY_CAT = {
     weaponcore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
     dronecore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
     tumblercore = { "WorkShop/DroneCore_Tree", "Item/Scan/scan_core" },
+    photo = { "PhotoMode/Icons/Icon_PhotoChallenge", "PhotoMode/Icons/Icon_Camera" },
     box = { "Map/Pin/Icon_Pin_Box" },
     chest = { "Map/Pin/Icon_Pin_Puzzle" },
 }
@@ -49,6 +50,8 @@ local FIT = {
     ["Equip/GearFocus"] = 0.68,
     ["WorkShop/DroneCore_Tree"] = 0.87,
     ["Map/Pin/Icon_Pin_Box"] = 0.47,
+    ["PhotoMode/Icons/Icon_PhotoChallenge"] = 0.70, -- estimado; medir com devcmds/preview_icons.lua
+    ["PhotoMode/Icons/Icon_Camera"] = 0.70,
     ["Map/Pin/Icon_Pin_Puzzle"] = 0.42,
     ["Item/Scan/scan_can"] = 1.0, -- os scan_* são um quadrado preto cheio
     ["Item/Scan/scan_exospine"] = 1.0,

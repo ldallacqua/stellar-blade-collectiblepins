@@ -43,6 +43,12 @@ local PATTERNS = {
     { "loc", fstr("ActorLocation") .. fstr("StructProperty"), "vector" },
     { "env", fstr("EnvAlias") .. fstr("NameProperty"), "name" },
     { "drop", fstr("bDropedReward") .. fstr("BoolProperty"), "bool" },
+    -- Inimigos (ZoneNpcStorageList): EventSpawnId, CharacterDataAlias, ActorLocation, LifeState.
+    { "npc", fstr("EventSpawnId") .. fstr("IntProperty"), "int" },
+    { "life", fstr("LifeState") .. fstr("IntProperty"), "int" },
+    -- Itens soltos (ZoneEventItemStorageList): EventSpawnAlias, ..., bGetStorage (pegou).
+    { "spawn", fstr("EventSpawnAlias") .. fstr("NameProperty"), "name" },
+    { "got", fstr("bGetStorage") .. fstr("BoolProperty"), "bool" },
 }
 M.PATTERNS = PATTERNS
 
@@ -71,6 +77,10 @@ local READ = {
         if not enum then return nil end
         if enum == "None" then return byte(d, j + 1) end -- byte cru (j é o "tem guid")
         return (readStr(d, j + 1))
+    end,
+    int = function(d, e)
+        if e + 13 > #d then return nil end
+        return (unpack("<i4", d, e + 10)) -- e+9 é o byte "tem guid"
     end,
     vector = function(d, e)
         local sname, j = readStr(d, e + 9)
@@ -128,7 +138,10 @@ end
 --   env[alias] = { state = "Open" | "" , act = "ESBObject_Disable" | número | nil,
 --                  loc = {x,y,z} | nil (só fora de Off e diferente de 0,0,0), dropped = bool,
 --                  real = a entrada tinha posição diferente de 0,0,0 }
---   stats = { ach, achDone, acqPending, album, inv, env, events, ms (só as etapas), longest }
+--   ach[conquista] = true      qualquer outra conquista completa (chefe derrotado, foto tirada...)
+--   npc[EventSpawnId] = { life = LifeState (1 vivo, 5 morto), loc = {x,y,z} | nil }
+--   got[ponto de spawn do item] = true   item solto já pego (bGetStorage)
+--   stats = { ach, achDone, acqPending, album, inv, env, npc, got, events, ms (só as etapas), longest }
 -- yield (opcional) é chamado entre as etapas, para dividir o trabalho.
 function M.parse(d, yield)
     -- Tempo só das etapas (sem a espera entre elas) e a etapa mais longa.
@@ -154,9 +167,9 @@ function M.parse(d, yield)
     table.sort(events, function(a, b) return a[1] < b[1] end)
     pause()
 
-    local items, ach, env = {}, {}, {}
-    local st = { ach = 0, achDone = 0, acqPending = 0, album = 0, inv = 0, env = 0 }
-    local curAch, curEnv, curName, pState, pAct
+    local items, ach, env, npc, got = {}, {}, {}, {}, {}
+    local st = { ach = 0, achDone = 0, acqPending = 0, album = 0, inv = 0, env = 0, npc = 0, got = 0 }
+    local curAch, curEnv, curName, pState, pAct, curNpc, npcLoc, curSpawn
     local function finishEnv()
         if not curEnv then return end
         -- Entradas com posição real vencem cópias vazias do mesmo objeto em outra zona.
@@ -182,7 +195,10 @@ function M.parse(d, yield)
                 if it then
                     if v then items[it] = true else st.acqPending = st.acqPending + 1 end
                 end
-                if v and curAch:sub(1, 17) == "Ach_Album_Unlock_" then ach[curAch] = true; st.album = st.album + 1 end
+                if v and not it then
+                    ach[curAch] = true
+                    if curAch:sub(1, 17) == "Ach_Album_Unlock_" then st.album = st.album + 1 end
+                end
             end
             curAch = nil
         elseif key == "item" then
@@ -201,6 +217,27 @@ function M.parse(d, yield)
             pState, pAct = nil, nil
         elseif key == "drop" then
             if curEnv and v then curEnv.dropped = true end
+        elseif key == "npc" then
+            -- Uma entrada de inimigo: EventSpawnId, ..., ActorLocation, ..., LifeState.
+            finishEnv()
+            curNpc, npcLoc, curSpawn = v, nil, nil
+        elseif key == "spawn" then
+            -- Uma entrada de item solto: EventSpawnAlias, ActorLocation, ..., bGetStorage.
+            finishEnv()
+            curSpawn, curNpc = v, nil
+        elseif key == "got" then
+            if curSpawn and v and not got[curSpawn] then got[curSpawn] = true; st.got = st.got + 1 end
+            curSpawn = nil
+        elseif key == "life" then
+            if curNpc and v then
+                local old = npc[curNpc]
+                -- O mesmo spawn em mais de um lugar do save: morto em qualquer um vale.
+                if not old then st.npc = st.npc + 1 end
+                if not old or v == 5 then npc[curNpc] = { life = v, loc = npcLoc or (old and old.loc) } end
+            end
+            curNpc, npcLoc = nil, nil
+        elseif key == "loc" and curNpc and not curEnv then
+            if v and (v[1] ~= 0 or v[2] ~= 0 or v[3] ~= 0) then npcLoc = v end
         elseif key == "loc" and curEnv then
             -- A posição é o primeiro ActorLocation depois de EnvAlias e StateInfoList.
             -- A entrada seguinte começa em EnvStateSlotTag.
@@ -213,7 +250,7 @@ function M.parse(d, yield)
     pause()
     st.ms, st.longest = busy * 1000, longest * 1000
     st.events = #events
-    return { items = items, ach = ach, env = env, stats = st }
+    return { items = items, ach = ach, env = env, npc = npc, got = got, stats = st }
 end
 
 -- Um save de verdade tem centenas de conquistas e de objetos; o resto é lixo ou meia gravação.

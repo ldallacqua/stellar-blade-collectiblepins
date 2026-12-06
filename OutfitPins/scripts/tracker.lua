@@ -15,11 +15,16 @@
 --      estados de "pego" (m.states) ou num estado com "open"/"complete" no nome;
 --   3. o estado atual do objeto é um dos m.states (caixa Open, restos de anjo On, NieR GetCan);
 --   4. tem itens únicos e você já tem todos (no inventário, pela conquista ou ao vivo);
---   5. item solto (pickup): o item entrou no inventário com você a menos de ~15 m dele.
+--   5. item solto (pickup): o save diz que o ponto de spawn já foi pego (bGetStorage), ou o
+--      item entrou no inventário com você a menos de ~15 m dele;
+--   6. item carregado por inimigo (m.npcs): o save diz que o spawn morreu (LifeState 5), ou a
+--      conquista Kill_Character_* do chefe (m.ach) está completa;
+--   7. m.ach (conquista que marca como pego: chefe derrotado, foto tirada) está completa.
 -- Indisponível (isBlocked, contado mas escondido):
 --   * o save diz que o objeto está desativado (EnvActivate = Disable: missão ainda não chegou
 --     lá, evento desligado);
---   * o objeto está Off e não começa Off, ou é uma recompensa de ação (m.reward) ainda Off.
+--   * o objeto está Off e não começa Off, ou é uma recompensa de ação (m.reward) ainda Off;
+--   * falta a conquista m.need (desafio de foto sem o pedido aceito).
 local M = {}
 
 local PC = "/Script/SB.SBNetworkPlayerController"
@@ -37,6 +42,8 @@ local markersById = {} -- id -> marcador
 local byName = {}      -- qualquer nome do objeto (id + m.names) -> { marcadores }
 local wantAch = {}     -- conquistas usadas por algum marcador -> { marcadores }
 local pickupBy = {}    -- alias do item solto -> { marcadores }
+local npcBy = {}       -- EventSpawnId do inimigo -> { marcadores }
+local NPC_DEAD = 5     -- LifeState no save (ZoneNpcStorageList): 1 vivo, 5 morto
 local dirty = false
 local getPc = function() return nil end
 
@@ -219,6 +226,7 @@ function M.isDone(m)
         if all then return true end
     end
     if opened[m.id] then return true end
+    if m.ach and achDone[m.ach] then return true end
     local st = envState[m.id]
     if st and has(m.states, st) then return true end
     -- Itens únicos: ter todos encerra o marcador. Itens empilháveis (núcleos, moeda NieR) não
@@ -238,6 +246,7 @@ function M.isBlocked(m)
     -- A lata da máquina fica desativada até sair. A interação já está disponível na máquina.
     if m.vending then return false end
     if disabled[m.id] then return true end
+    if m.need and m.need ~= "" and not achDone[m.need] then return true end
     return envState[m.id] == "Off" and (m.init ~= "Off" or m.reward == true)
 end
 M.isOff = M.isBlocked -- nome antigo
@@ -381,11 +390,32 @@ function M.applySave(facts)
             end
         end
     end
+    -- Itens soltos: o save guarda, por ponto de spawn, se já foi pego.
+    for name in pairs(facts.got or {}) do
+        local list = byName[name]
+        if list then
+            for _, m in ipairs(list) do
+                if m.pickup then c.seen = c.seen + 1; c.open = c.open + 1; M.markEnv(m.id, "save") end
+            end
+        end
+    end
+    -- Inimigos: morto = pego. Sem posição nas tabelas (masmorras sem a lista de spawns), vale a do save.
+    for id, n in pairs(facts.npc or {}) do
+        local list = npcBy[id]
+        if list then
+            c.seen = c.seen + 1
+            for _, m in ipairs(list) do
+                if n.life == NPC_DEAD then c.open = c.open + 1; M.markEnv(m.id, "save") end
+                local l = n.loc
+                if l and not m.x then m.x, m.y, m.z, m.fromSave = l[1], l[2], l[3], true; dirty = true end
+            end
+        end
+    end
     persist()
     local s = facts.stats or {}
     return countFacts() - before, string.format(
-        "item=%d reg=%d env=%d marcadores=%d abertos=%d desativados=%d; análise %.0f ms",
-        c.item, c.alb, s.env or 0, c.seen, c.open, c.off, s.ms or 0)
+        "item=%d reg=%d env=%d inimigos=%d marcadores=%d abertos=%d desativados=%d; análise %.0f ms",
+        c.item, c.alb, s.env or 0, s.npc or 0, c.seen, c.open, c.off, s.ms or 0)
 end
 
 -- Instalação ----------------------------------------------------------------------
@@ -403,6 +433,9 @@ local function index(markers)
         for _, n in ipairs(m.names or {}) do if n ~= m.id then add(byName, n, m) end end
         for _, r in ipairs(m.records or {}) do add(wantAch, r.ach, m) end
         if m.pickup then add(pickupBy, m.pickup, m) end
+        for _, id in ipairs(m.npcs or {}) do add(npcBy, id, m) end
+        if m.ach and m.ach ~= "" then add(wantAch, m.ach, m) end
+        if m.need and m.need ~= "" then add(wantAch, m.need, m) end
     end
 end
 

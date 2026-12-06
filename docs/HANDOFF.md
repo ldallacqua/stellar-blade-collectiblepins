@@ -1,24 +1,30 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (night session, autonomous while the user slept). Active branch:
-`feat/all-collectibles`, pushed. The world-transition fix passed in game (test A, and test B by
-walking Terras Áridas → Xion → Terras Áridas). That walk first crashed in `live.lua`; fixed. Two
-UE4SS memory leaks that bloated the mod's Lua heap to 336 MB are fixed. The compass, the map legend
-and the map hover label were restyled after a UI/UX review (`docs/UI-REVIEW.md`).
+Last updated: 2026-12-06 (afternoon, autonomous while the user was away). Active branch:
+`feat/all-collectibles`, pushed. The map and the compass now also show what enemies drop
+(Tumblers, treasure drones, bosses and elites with weapon cores), the 15 drone modules lying on the
+ground, and the 31 photo challenges. All three are read from the save and passed in game and in
+`devcmds/test_enemies.lua`. A comparison with Game8's interactive map found nothing collectible
+left to add (section "Enemy drops, ground modules and photo challenges").
+
+Before that, on the night of 2026-12-06: the world-transition fix passed in game, the `live.lua`
+crash on the walk back to Xion was fixed, two UE4SS memory leaks were fixed, and the compass,
+legend and hover label were restyled (`docs/UI-REVIEW.md`).
 
 ## Read this first when resuming
 
-1. **Check the night session's changes in game** (section "Night session" below, with the exact
-   checklist). Nothing there needs a code change unless the player sees a problem.
-2. **Finish validating live pickups.** Documents, loose Fada, gear box `048`, supply box
-   `046`, and a vending-machine can passed in Xion before the transition work. Recheck the
-   HUD and the map after the lifecycle fix. The locked Cyrus chest `132` correctly kept its
-   marker while the passcode panel was open. Its successful opening is still untested.
-3. **Resume weapon cores from bosses/elites and modules from Tumblers.** The source-table
-   exports and candidate spawns are available. Capture defeat, dropped reward and pickup
-   separately in Terras Áridas before enabling these pins.
-4. **Leave the hover sound for last.** Map hover labels already passed at all three zoom levels.
-   Use the notes in `docs/MAP-WIDGET.md`. Native sound hooks crashed the game and are forbidden.
+1. **Check the enemy, ground-module and photo pins in game** with the checklist in section
+   "Enemy drops, ground modules and photo challenges". Kill a Tumbler or a treasure drone and
+   check that its pin goes away after the game's next save.
+2. **Check the night session's changes in game** (section "Night session" below). Nothing there
+   needs a code change unless the player sees a problem.
+3. **Finish validating live pickups.** Documents, loose Fada, gear box `048`, supply box
+   `046`, and a vending-machine can passed in Xion before the transition work. The locked Cyrus
+   chest `132` correctly kept its marker while the passcode panel was open. Its successful
+   opening is still untested.
+4. **Next step: the hover sound.** Map hover labels already passed at all three zoom levels.
+   Use the Blueprint paths in `docs/MAP-WIDGET.md`. Native sound hooks crashed the game and are
+   forbidden.
 
 ## Night session (2026-12-06): crash, memory, UI
 
@@ -297,28 +303,83 @@ is the successful Terras Áridas checkpoint. Use the restore procedure in
 `docs/DEV-WORKFLOW.md`. The original mod configuration and crash evidence remain local.
 The current session has OutfitPins enabled and both auxiliary mods disabled.
 
-## Enemy reward investigation
+## Enemy drops, ground modules and photo challenges
 
-`devcmds/dump_reward_sources.lua` reads selected columns of the loaded EventSpawnTable,
-CharacterTable and SpawnGroupRuleTable, one column per game-thread call. The raw tables
-stay outside git. This yielded 3,608 event spawn rows, 644 character rows and 20 group rules.
+Asked on 2026-12-06: show on the map what enemies carry (Tumblers etc.), but nothing the game's own
+map already shows; then compare our data with Game8's map. Rules and sources are in
+`docs/GAME-DATA.md` (sections ItemSpawnTable, Enemies, Photo challenges) and
+`docs/DATA-PIPELINE.md` §4.
 
-- Join EventSpawnTable.CharacterAlias to CharacterTable.RewardGroupAlias when the spawn row
-  has no RewardGroup override. The stages use SpawnPointName in the level harvest and ZoneAlias
-  to find a world position. There are repeat/test spawns and duplicate encounter actors, so
-  use the concrete story spawn rather than treating every row as a separate reward.
-- The relevant drops are in the World bucket and have the Save override. A defeat and a
-  claimed item are distinct events. ZoneNpcStorageList in the save contains EventSpawnId,
-  CharacterDataAlias and LifeState. The WorldEventItemMap had only authored EventItemTable
-  pickups in the Xion test save, not enemy rewards. Investigate SpawnPocketArray in the
-  save and the actual SBItem actor before and after collecting the reward.
-- All sampled Xion characters reported zero for BroadcastSpawnInfo.EventSpawnId in the
-  running game. The field is useful for investigating other spawns, but do not assume
-  that it supplies a usable runtime ID in single player.
-- After the transition fix is verified, use the Terras Áridas checkpoint for the next test.
-  Preserve both references. Capture an intact encounter, then the drop on the ground,
-  then the pickup. WLA_10_E_CharS_137 and WLA_10_E_CharS_138 provide module examples.
-  This is still under investigation and the mod has no new enemy reward pins deployed.
+What was added (`tools/build-collect-db.js` sections 5b, 6 and 7):
+
+| Kind | Markers | Done when |
+|---|---|---|
+| Enemy drops | 66 | the save's `ZoneNpcStorageList` has the spawn with LifeState 5; for one-off bosses (SaveType `None`), the `Kill_Character_<alias>` achievement |
+| Ground items (`ItemSpawnTable`) | 15 drone modules | `bGetStorage` true for the spawn point in `ZoneEventItemStorageList` |
+| Photo challenges | 31 | the `PhotoChallenge_<Set>_<n>` achievement; unavailable until `PhotoChallenge_<Set>_Acquire` (the request) |
+
+- Enemy drops count only guaranteed items (DropType `All` at every level): weapon cores, drone
+  modules, tumbler modules, records, and the gear bosses/elites also drop (in
+  `collect_markers.json` only; the weapon core names the pin). Spawns that come back
+  (`ResetZone`, e.g. the WLANight Juggernauts) are skipped.
+- One pin per spawn. The same boss placed twice within 15000 units (story fight and rematch) is
+  one pin, at the spawn with `EventOnDead`. Treasure drones are never merged.
+- Labels say who carries the item: "Módulo de Expansão do Cantil · drone",
+  "Núcleo de Arma Danificado · Gigas". Names come from `CharacterStringTable`; treasure drones have
+  none, so the label says "drone".
+- New category `photo` ("Desafio de foto", icon `PhotoMode/Icons/Icon_PhotoChallenge`). Its FIT
+  (0.70) is estimated; measure it with `devcmds/preview_icons.lua`.
+- Not detected live: an enemy pin goes away at the game's next save after the kill, not at the
+  kill. A ground module goes away the same way.
+
+Results:
+- `devcmds/test_enemies.lua` on the Terras Áridas checkpoint: **TUDO OK**. Eidos 7 has 9 of its 10
+  enemy pins done; the data drone `DED20_E_CharS_175` is not in that save (never met) and stays
+  pending. No Terras Áridas enemy pin done. Butterflies unavailable (request not accepted).
+- In game (Terras Áridas): the Tumbler pin next to the first camp shows
+  "Módulo de Expansão do Cantil · drone". The legend shows "FALTAM AQUI 140, +15 indisponíveis"
+  with Núcleo de arma 4, Módulo de drone 5, Módulo do cantil 1. The compass showed
+  "Documento: Xion nº 2 · drone 50 m".
+
+### Comparison with Game8's map (2026-12-06)
+
+Game8's map pins (scratchpad only, never committed) were aligned to world coordinates per region
+and matched to our markers by category within 4000 units. Counts are matched / Game8 pins.
+
+| Category | Terras Áridas | Grande Deserto |
+|---|---|---|
+| Tumbler module | 1/1 | 1/1 |
+| Drone module | 4/4 | 3/4 |
+| Weapon core | 3/4 | 3/3 |
+| Gear | 8/9 | 6/7 |
+| Memory stick | 37/37 | 49/52 |
+| NieR cans ("Stellar Tear") | 5–6/8 | 6/7 |
+| Butterflies (photo) | 10/10 | – |
+
+- The unmatched Game8 pins are not missing collectibles:
+  - records given during side missions (Lost Ark, An Eye for an Eye, United People, Keeping
+    Secrets) have no fixed place, as already decided;
+  - passcode "Unlock" pins are where a passcode is used, not found;
+  - the Ocean Maid outfit is a fishing reward, and the Xion body core a quest reward;
+  - the rest (NieR cans, one drone module, Raven) are 4000–8500 units off, within the alignment
+    error at the map edges. Raven's pin comes from the game data: both Raven spawns are 15000 or
+    more units from where Game8 puts the fight.
+- Xion's map is stylized and aligns poorly (43/68 matched, median error 1320 units). Every Xion
+  miss checked was a quest record or within the error.
+- The comparison script and its report stay in the scratchpad. Rerun it from the Game8 map JSON
+  if needed; never commit Game8 data.
+
+### What to test in game (enemy pins)
+
+1. Continue in Terras Áridas, open the map near the first camp: a Tumbler pin labeled
+   "Módulo de Expansão do Cantil · drone".
+2. Hover a boss pin (e.g. Gigas, Brutamontes, Corruptor): "Núcleo de Arma Danificado ·
+   <boss>".
+3. The legend lists "+15 indisponíveis" (photo requests not yet accepted) and the new lines
+   Núcleo de arma, Módulo de drone, Módulo do cantil.
+4. Kill the Tumbler and pick up the module. After the game saves (for example at a camp), the
+   pin and its compass entry go away.
+5. Accept the butterfly photo request in Terras Áridas: the 10 photo pins become available.
 
 ## Earlier implementation notes
 
@@ -683,16 +744,16 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
 - **User questions from 2026-12-06** (answered in chat):
   - Outfits from quests or shops are not shown at all (no fixed place in the data). Quest-gated
     boxes are counted as unavailable and hidden.
-  - Game8 categories not shown: weapon cores (drop from elites/bosses: reward groups
-    `m_*_elite*`, `m_*_boss`), tumbler modules and most drone modules (from Tumblers:
-    `e_tumbler_*`), plus camps, waypoints, shops and fishing spots by design.
+  - Game8 categories not shown: camps, waypoints, shops and fishing spots, by design. Weapon
+    cores, tumbler modules and the drone modules from enemies are shown since the afternoon of
+    2026-12-06.
   - **The user wants icons instead of drawn diamonds** ("vai ser MUUUITO melhor"), and decided:
     **the game's own icons first**, then bosses. Plan: try the game's own icon textures first (`SetBrushFromTexture`, only textures already loaded, exact
     paths, no blind `StaticFindObject`). Fallback: our own original PNGs loaded with
     `KismetRenderingLibrary:ImportFileAsTexture2D` inside a tick. Never copy Game8's icons.
 - Known gaps:
-  - Records unlocked by items with no fixed place (tumbler drops, quest rewards, Xion NPCs) are
-    intentionally not mapped.
+  - Records from quest rewards and Xion NPCs are intentionally not mapped. Records carried by
+    treasure drones are mapped on the drone's spawn.
   - Outfits given as quest rewards are not mapped.
   - NG+ variants are not modeled.
   - About 73 markers have no harvested position. They appear once the save gives an
@@ -701,27 +762,30 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
 ## 5. Numbers from the last build (for sanity checks)
 
 `node tools/build-collect-db.js` printed, per category, on 2026-12-06. The output line was
-`markers: 696 records 276 cans 64 pickups 4 { noWorld: 33, noPos: 42 }`.
+`markers: 808 records 276 cans 64 pickups 19 enemies 66 photos 31 { noWorld: 33, noPos: 47 }`.
 
 | category | count |
 |---|---|
 | memory | 171 |
-| document | 84 |
+| document | 92 |
 | can | 64 |
-| outfit | 43 |
+| outfit | 44 |
 | gear | 35 |
+| photo | 31 |
+| dronecore | 28 |
+| passcode | 23 |
+| weaponcore | 22 |
 | betacore | 20 |
 | bodycore | 19 |
-| passcode | 14 |
+| tumblercore | 15 |
 | exospine | 12 |
-| dronecore | 1 |
-| box | 179 |
+| box | 178 |
 | chest | 54 |
 
-Xion: 30 documents, 8 cans, 5 memory sticks, 8 outfits, 6 gear, 9 boxes, 3 chests.
+Xion: 30 documents, 8 cans, 5 memory sticks, 9 outfits, 6 gear, 1 passcode, 11 photo challenges, 1 weapon core, 8 boxes, 3 chests.
 
 Worlds covered: Xion, WasteLandA, WasteLandB, DrownedEidosDistrict, DEDA, SpaceElevator,
-MatrixEleven, AltesLab, AbyssLab, DLCMatrix13, ForbiddenAreas_01, DEDNight, WLANight.
+MatrixEleven, AltesLab, AbyssLab, Beach, DLCMatrix13, ForbiddenAreas_01, DEDNight, WLANight.
 
 There are no name keys left to extract (`name keys still needed: 0`).
 

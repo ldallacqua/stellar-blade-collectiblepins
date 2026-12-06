@@ -345,6 +345,60 @@
   "cat": "document"
  },
  {
+  "id": "AYL_01_E_ItemS_015",
+  "world": "AbyssLab",
+  "env": "Pickup",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_01_E_ItemS_015"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "AYL_04_E_ItemS_023",
+  "world": "AbyssLab",
+  "env": "Pickup",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_04_E_ItemS_023"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
   "id": "AYL_02_EnvS_011",
   "world": "AbyssLab",
   "env": "Env_SupplyBox_Recipe01_Down",
@@ -373,6 +427,69 @@
    "AYL_02_EnvS_011"
   ],
   "cat": "outfit"
+ },
+ {
+  "id": "AYL_05_E_CharS_012",
+  "world": "AbyssLab",
+  "env": "Enemy",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_05_E_CharS_012"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   2205024012
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "AYL_06_E_CharS_002",
+  "world": "AbyssLab",
+  "env": "Enemy",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_06_E_CharS_002"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   2206024002
+  ],
+  "ach": "",
+  "enemy": "Sorvedouro",
+  "cat": "weaponcore"
  },
  {
   "id": "ATL_02_EnvS_047",
@@ -630,6 +747,36 @@
   "cat": "document"
  },
  {
+  "id": "ATL_02_E_CharS_029",
+  "world": "AltesLab",
+  "env": "Enemy",
+  "x": -10389,
+  "y": 18403,
+  "z": -8439,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_04",
+    "title": "Promoção da Companhia Eidos"
+   }
+  ],
+  "names": [
+   "ATL_02_E_CharS_029"
+  ],
+  "items": [],
+  "npcs": [
+   1902024029
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "ATL_02_EnvS_040",
   "world": "AltesLab",
   "env": "Env_RecordsObject",
@@ -657,6 +804,60 @@
   "cat": "document"
  },
  {
+  "id": "ATL_02_E_ItemS_003",
+  "world": "AltesLab",
+  "env": "Pickup",
+  "x": -9602,
+  "y": 14201,
+  "z": -8457,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_02_E_ItemS_003"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "ATL_03_E_ItemS_005",
+  "world": "AltesLab",
+  "env": "Pickup",
+  "x": -12182,
+  "y": 4904,
+  "z": -30846,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_03_E_ItemS_005"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
   "id": "ATL_03_EnvS_089",
   "world": "AltesLab",
   "env": "Env_Corpse_Passcode_Hint",
@@ -682,6 +883,100 @@
    "ATL_03_EnvS_089"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "ATL_03_E_CharS_029",
+  "world": "AltesLab",
+  "env": "Enemy",
+  "x": -11935,
+  "y": -3709,
+  "z": -32594,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_03_E_CharS_029"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1903024029
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ATL_03_E_CharS_014",
+  "world": "AltesLab",
+  "env": "Enemy",
+  "x": -11916,
+  "y": -6419,
+  "z": -30821,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_03_E_CharS_014"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1903024014
+  ],
+  "ach": "",
+  "enemy": "Sorvedouro",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "SD_10_E_CharS_026",
+  "world": "Beach",
+  "env": "Enemy",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "weaponcore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SD_10_E_CharS_026"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1710024026
+  ],
+  "ach": "",
+  "enemy": "Brutamontes",
+  "cat": "weaponcore"
  },
  {
   "id": "DED40_EnvS_005",
@@ -1167,6 +1462,36 @@
   "cat": "chest"
  },
  {
+  "id": "DED40_E_CharS_151",
+  "world": "DEDA",
+  "env": "Enemy",
+  "x": -34132,
+  "y": -81331,
+  "z": 11940,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_11",
+    "title": "Eidos 9, Sobre Você e a Mãe"
+   }
+  ],
+  "names": [
+   "DED40_E_CharS_151"
+  ],
+  "items": [],
+  "npcs": [
+   2140024151
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "DED40_EnvS_131",
   "world": "DEDA",
   "env": "Env_EnvState_CallPuzzle",
@@ -1246,6 +1571,60 @@
    "DED40_EnvS_133"
   ],
   "cat": "document"
+ },
+ {
+  "id": "DED40_E_ItemS_039",
+  "world": "DEDA",
+  "env": "Pickup",
+  "x": -19568,
+  "y": -97087,
+  "z": 13780,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_ItemS_039"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "DED40_E_ItemS_057",
+  "world": "DEDA",
+  "env": "Pickup",
+  "x": -23072,
+  "y": -73318,
+  "z": 12000,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_ItemS_057"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
  },
  {
   "id": "DED40_EnvS_143",
@@ -1569,6 +1948,66 @@
    "DED40_EnvS_135"
   ],
   "cat": "outfit"
+ },
+ {
+  "id": "DED40_E_CharS_055",
+  "world": "DEDA",
+  "env": "Enemy",
+  "x": -49846,
+  "y": -107129,
+  "z": 17609,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_CharS_055"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_DEDA_M_GrubShooterElite_01",
+  "enemy": "Corruptor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "DED40_E_CharS_056",
+  "world": "DEDA",
+  "env": "Enemy",
+  "x": -48729,
+  "y": -106989,
+  "z": 17613,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_CharS_056"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_DEDA_M_GrubDashWithBoss_01",
+  "enemy": "",
+  "cat": "weaponcore"
  },
  {
   "id": "DEDN_10_EnvS_004",
@@ -3043,6 +3482,95 @@
   "cat": "document"
  },
  {
+  "id": "DED10_E_CharS_145",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 27142,
+  "y": -47457,
+  "z": 13860,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED10_E_CharS_145"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1110024145
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "DED20_E_ItemS_040",
+  "world": "DrownedEidosDistrict",
+  "env": "Pickup",
+  "x": 14673,
+  "y": -8529,
+  "z": 19890,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_ItemS_040"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "DED30_E_CharS_031",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": -4878,
+  "y": -25994,
+  "z": 17790,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED30_E_CharS_031"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1130024031
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
   "id": "DED10_EnvS_018",
   "world": "DrownedEidosDistrict",
   "env": "Env_SupplyBox_Exospine01_Down",
@@ -4361,6 +4889,36 @@
   "cat": "passcode"
  },
  {
+  "id": "DED20_E_CharS_175",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 30208,
+  "y": -17830,
+  "z": 18221,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_01",
+    "title": "αααδδκ"
+   }
+  ],
+  "names": [
+   "DED20_E_CharS_175"
+  ],
+  "items": [],
+  "npcs": [
+   1120024175
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
   "id": "DED20_EnvS_078",
   "world": "DrownedEidosDistrict",
   "env": "Env_Corpse_CallPuzzle",
@@ -4419,6 +4977,226 @@
    "DED20_EnvS_216"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "DED10_E_CharS_142",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 40047,
+  "y": -71318,
+  "z": 14944,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED10_E_CharS_142"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1110024142
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED20_E_CharS_157",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 21887,
+  "y": -3362,
+  "z": 19308,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_CharS_157"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1120024157
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED20_E_CharS_159",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 5284,
+  "y": -12895,
+  "z": 19345,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_CharS_159"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1120024159
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED30_E_CharS_030",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": -5210,
+  "y": -19495,
+  "z": 19121,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED30_E_CharS_030"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1130024030
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED10_E_CharS_003",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 31922,
+  "y": -49253,
+  "z": 15498,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED10_E_CharS_003"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1110024003
+  ],
+  "ach": "",
+  "enemy": "Abaddon",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "DED20_E_CharS_015",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 12087,
+  "y": -10877,
+  "z": 19316,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_CharS_015"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1120024015
+  ],
+  "ach": "",
+  "enemy": "Corruptor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "DED30_E_CharS_027",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": -6038,
+  "y": -44097,
+  "z": 16139,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED30_E_CharS_027"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1130024027
+  ],
+  "ach": "",
+  "enemy": "Gigas",
+  "cat": "weaponcore"
  },
  {
   "id": "FA_01_EnvS_006",
@@ -5332,6 +6110,66 @@
   "cat": "chest"
  },
  {
+  "id": "ME_01_E_CharS_065",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 36565,
+  "y": 34486,
+  "z": -1166,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_07",
+    "title": "Aviso de Atraso de Transporte"
+   }
+  ],
+  "names": [
+   "ME_01_E_CharS_065"
+  ],
+  "items": [],
+  "npcs": [
+   1201024065
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
+  "id": "ME_04_E_CharS_060",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 38210,
+  "y": -82708,
+  "z": 4068,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_15",
+    "title": "Ao Pequeno Drone"
+   }
+  ],
+  "names": [
+   "ME_04_E_CharS_060"
+  ],
+  "items": [],
+  "npcs": [
+   1204024060
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "ME_04_EnvS_105",
   "world": "MatrixEleven",
   "env": "Env_EnvState_CallPuzzle",
@@ -5439,6 +6277,184 @@
    "ME_04_EnvS_132"
   ],
   "cat": "document"
+ },
+ {
+  "id": "ME_01_E_CharS_066",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 37017,
+  "y": 15691,
+  "z": -1736,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_01_E_CharS_066"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1201024066
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_01_E_ItemS_027",
+  "world": "MatrixEleven",
+  "env": "Pickup",
+  "x": 34557,
+  "y": 18260,
+  "z": -1943,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_01_E_ItemS_027"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_02_E_CharS_001",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 28198,
+  "y": -14054,
+  "z": -2386,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_02_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1202024001
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_04_E_CharS_086",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 59688,
+  "y": -82809,
+  "z": 1800,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_04_E_CharS_086"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1204024086
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_05_E_ItemS_017",
+  "world": "MatrixEleven",
+  "env": "Pickup",
+  "x": 94552,
+  "y": -78446,
+  "z": -8549,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_05_E_ItemS_017"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_06_E_CharS_006",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 105081,
+  "y": -105116,
+  "z": -26361,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_06_E_CharS_006"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1206024006
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "ME_01_EnvS_019",
@@ -6488,6 +7504,36 @@
   "cat": "passcode"
  },
  {
+  "id": "ME_04_E_CharS_085",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 52312,
+  "y": -79799,
+  "z": 2050,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_09",
+    "title": "λβκβδβ"
+   }
+  ],
+  "names": [
+   "ME_04_E_CharS_085"
+  ],
+  "items": [],
+  "npcs": [
+   1204024085
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
   "id": "ME_04_EnvS_Corpse01",
   "world": "MatrixEleven",
   "env": "Env_Corpse_Passcode_Hint",
@@ -6540,6 +7586,226 @@
    "ME_05_EnvS_Corpse01"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "ME_01_E_CharS_025",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 36047,
+  "y": 22720,
+  "z": -1347,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_01_E_CharS_025"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1201024025
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_03_E_CharS_082",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 33781,
+  "y": -67818,
+  "z": 5138,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_03_E_CharS_082"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1203024082
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_04_E_CharS_020",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 50395,
+  "y": -73695,
+  "z": 1966,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_04_E_CharS_020"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1204024020
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_05_E_CharS_041",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 77890,
+  "y": -84712,
+  "z": -8367,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_05_E_CharS_041"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1205024041
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_03_E_CharS_018",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 33153,
+  "y": -63522,
+  "z": 4393,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_03_E_CharS_018"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1203024018
+  ],
+  "ach": "",
+  "enemy": "Perseguidor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "ME_05_E_CharS_017",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 74881,
+  "y": -85574,
+  "z": -4522,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_05_E_CharS_017"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1205024017
+  ],
+  "ach": "",
+  "enemy": "Compressor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "ME_06_E_CharS_001",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 123970,
+  "y": -106179,
+  "z": -23274,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_06_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1206024001
+  ],
+  "ach": "",
+  "enemy": "Tachy",
+  "cat": "weaponcore"
  },
  {
   "id": "SE_02_EnvS_009",
@@ -7417,6 +8683,36 @@
   "cat": "chest"
  },
  {
+  "id": "SE_06_E_CharS_076",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 245163,
+  "y": -216931,
+  "z": 122,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_11",
+    "title": "Promoção da Companhia Aeroespacial Orca"
+   }
+  ],
+  "names": [
+   "SE_06_E_CharS_076"
+  ],
+  "items": [],
+  "npcs": [
+   1306024076
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "SE_06_EnvS_076",
   "world": "SpaceElevator",
   "env": "Env_RecordsObject",
@@ -7442,6 +8738,122 @@
    "SE_06_EnvS_076"
   ],
   "cat": "document"
+ },
+ {
+  "id": "SE_05_E_ItemS_023",
+  "world": "SpaceElevator",
+  "env": "Pickup",
+  "x": 223834,
+  "y": -207317,
+  "z": 97,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_05_E_ItemS_023"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "SE_05_E_ItemS_033",
+  "world": "SpaceElevator",
+  "env": "Pickup",
+  "x": 235361,
+  "y": -212623,
+  "z": -96,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_05_E_ItemS_033"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "SE_06_E_CharS_028",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 248509,
+  "y": -211406,
+  "z": 118,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_06_E_CharS_028"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1306024028
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "SE_07_E_CharS_035",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 256336,
+  "y": -212068,
+  "z": 74296,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_07_E_CharS_035"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1307024035
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "SE_05_EnvS_089",
@@ -8600,6 +10012,193 @@
    "SE_06_EnvS_Corpse05"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "SE_02_E_CharS_012",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 4563,
+  "y": 2508,
+  "z": -70,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_02_E_CharS_012"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1302024012
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "SE_05_E_CharS_012",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 234157,
+  "y": -214800,
+  "z": -17,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_05_E_CharS_012"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1305024012
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "SE_07_E_CharS_034",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 260033,
+  "y": -222216,
+  "z": 2490,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_07_E_CharS_034"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1307024034
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "SE_06_E_CharS_001",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 261584,
+  "y": -204964,
+  "z": 141,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_06_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1306024001
+  ],
+  "ach": "",
+  "enemy": "Belial",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "SE_08_E_CharS_004",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 284156,
+  "y": -144688,
+  "z": 145868,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_08_E_CharS_004"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1308024004
+  ],
+  "ach": "",
+  "enemy": "Karakuri",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "SE_10_E_CharS_002",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": -67042,
+  "y": 44126,
+  "z": 40926,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_10_E_CharS_002"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_M_Gorgon",
+  "enemy": "Demogorgon",
+  "cat": "weaponcore"
  },
  {
   "id": "WLA_10_EnvS_086",
@@ -10118,6 +11717,36 @@
   "cat": "chest"
  },
  {
+  "id": "WLA_10_E_CharS_165",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 13432,
+  "y": -12663,
+  "z": 3125,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_08",
+    "title": "Xion nº 2"
+   }
+  ],
+  "names": [
+   "WLA_10_E_CharS_165"
+  ],
+  "items": [],
+  "npcs": [
+   1410024165
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "WLA_10_EnvS_048",
   "world": "WasteLandA",
   "env": "Env_EnvState_CallPuzzle",
@@ -10443,6 +12072,122 @@
    "WLA_50_EnvS_035"
   ],
   "cat": "document"
+ },
+ {
+  "id": "WLA_10_E_CharS_138",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -20706,
+  "y": 16034,
+  "z": -2387,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_E_CharS_138"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1410024138
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLA_30_E_ItemS_015",
+  "world": "WasteLandA",
+  "env": "Pickup",
+  "x": -6255,
+  "y": 26969,
+  "z": 820,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_E_ItemS_015"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLA_30_E_ItemS_023",
+  "world": "WasteLandA",
+  "env": "Pickup",
+  "x": -27978,
+  "y": 27203,
+  "z": -3941,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_E_ItemS_023"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLA_40_E_CharS_077",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -6866,
+  "y": 39129,
+  "z": 594,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_077"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1440024077
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "WLA_40_EnvS_036",
@@ -12008,6 +13753,96 @@
   "cat": "outfit"
  },
  {
+  "id": "WLA_10_E_CharS_253",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -31956,
+  "y": -31609,
+  "z": 169,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_04",
+    "title": "θηγγγζ"
+   }
+  ],
+  "names": [
+   "WLA_10_E_CharS_253"
+  ],
+  "items": [],
+  "npcs": [
+   1410024253
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "WLA_40_E_CharS_135",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 14170,
+  "y": 41556,
+  "z": 285,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_05",
+    "title": "γβθαλα"
+   }
+  ],
+  "names": [
+   "WLA_40_E_CharS_135"
+  ],
+  "items": [],
+  "npcs": [
+   1440024135
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "WLA_40_E_CharS_136",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 26653,
+  "y": 776,
+  "z": 3303,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_03",
+    "title": "μλκιαβ"
+   }
+  ],
+  "names": [
+   "WLA_40_E_CharS_136"
+  ],
+  "items": [],
+  "npcs": [
+   1440024136
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
   "id": "WLA_40_EnvS_021",
   "world": "WasteLandA",
   "env": "Env_Corpse_CallPuzzle",
@@ -12039,6 +13874,441 @@
    "WLA_40_EnvS_021"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "WLA_10_EnvS_217",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -31954,
+  "y": -31982,
+  "z": 767,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_EnvS_217"
+  ],
+  "ach": "PhotoChallenge_Butterfly_1",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Vibrante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_10_EnvS_218",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -15208,
+  "y": -34521,
+  "z": 1783,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_EnvS_218"
+  ],
+  "ach": "PhotoChallenge_Butterfly_2",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Rara"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_10_EnvS_219",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -13537,
+  "y": -40051,
+  "z": 2624,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_EnvS_219"
+  ],
+  "ach": "PhotoChallenge_Butterfly_3",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Extravagante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_30_EnvS_122",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -21511,
+  "y": 43296,
+  "z": 1213,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_EnvS_122"
+  ],
+  "ach": "PhotoChallenge_Butterfly_10",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Sonhadora"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_30_EnvS_123",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -3393,
+  "y": 22775,
+  "z": -500,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_EnvS_123"
+  ],
+  "ach": "PhotoChallenge_Butterfly_7",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Alegre"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_187",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 8747,
+  "y": 39202,
+  "z": -6870,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_187"
+  ],
+  "ach": "PhotoChallenge_Butterfly_8",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Pura"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_188",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 23970,
+  "y": 10685,
+  "z": 990,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_188"
+  ],
+  "ach": "PhotoChallenge_Butterfly_9",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Misteriosa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_189",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 46893,
+  "y": -2024,
+  "z": 2567,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_189"
+  ],
+  "ach": "PhotoChallenge_Butterfly_4",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Fofa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_190",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 2639,
+  "y": 44041,
+  "z": 1199,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_190"
+  ],
+  "ach": "PhotoChallenge_Butterfly_5",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Graciosa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_191",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 9788,
+  "y": 27806,
+  "z": 972,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_191"
+  ],
+  "ach": "PhotoChallenge_Butterfly_6",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Preciosa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_10_E_CharS_137",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -22264,
+  "y": -33710,
+  "z": -1257,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_E_CharS_137"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1410024137
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "WLA_10_E_CharS_252",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -52582,
+  "y": -38086,
+  "z": -2481,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_E_CharS_252",
+   "WLA_10_E_CharS_156"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1410024252,
+   1410024156
+  ],
+  "ach": "",
+  "enemy": "Raven",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLA_40_E_CharS_073",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 49041,
+  "y": 4421,
+  "z": 163,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_073"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_WLA_M_GorillaBBrokenHead_01",
+  "enemy": "Gigas",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLA_40_E_CharS_076",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 10015,
+  "y": 42804,
+  "z": -12679,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_076"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_WLA_M_HedgeBoarBrute_01",
+  "enemy": "Brutamontes",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLA_40_E_CharS_098",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 36623,
+  "y": 32477,
+  "z": -8698,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_098"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_WLA_M_GrubShooterEliteB_01",
+  "enemy": "Corruptor",
+  "cat": "weaponcore"
  },
  {
   "id": "WLB_10_EnvS_065",
@@ -13733,6 +16003,36 @@
   "cat": "chest"
  },
  {
+  "id": "WLB_10_E_CharS_098",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": -15518,
+  "y": -26835,
+  "z": -20662,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_10",
+    "title": "Xion nº 4"
+   }
+  ],
+  "names": [
+   "WLB_10_E_CharS_098"
+  ],
+  "items": [],
+  "npcs": [
+   1510024098
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "WLB_10_EnvS_098",
   "world": "WasteLandB",
   "env": "Env_EnvState_CallPuzzle",
@@ -13920,6 +16220,36 @@
   "names": [
    "WLB_20_EnvS_192"
   ],
+  "cat": "document"
+ },
+ {
+  "id": "WLB_30_E_CharS_017",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 50837,
+  "y": -71143,
+  "z": -19381,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_12",
+    "title": "Corações de Plástico, Vol. 4"
+   }
+  ],
+  "names": [
+   "WLB_30_E_CharS_017"
+  ],
+  "items": [],
+  "npcs": [
+   1530024017
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "document"
  },
  {
@@ -14195,6 +16525,122 @@
    "WLB_50_EnvS_162"
   ],
   "cat": "document"
+ },
+ {
+  "id": "WLB_10_E_ItemS_007",
+  "world": "WasteLandB",
+  "env": "Pickup",
+  "x": 58590,
+  "y": 13116,
+  "z": -19421,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_E_ItemS_007"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLB_10_E_ItemS_022",
+  "world": "WasteLandB",
+  "env": "Pickup",
+  "x": 86944,
+  "y": -17423,
+  "z": -18740,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_E_ItemS_022"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLB_30_E_CharS_122",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 86871,
+  "y": -46266,
+  "z": -19780,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_E_CharS_122"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1530024122
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLB_50_E_CharS_016",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 30951,
+  "y": 38710,
+  "z": -19723,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_E_CharS_016"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1550024016
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "WLB_20_EnvS_171",
@@ -15745,6 +18191,36 @@
   "cat": "outfit"
  },
  {
+  "id": "WLB_10_E_CharS_235",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 57673,
+  "y": 35029,
+  "z": -20681,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_06",
+    "title": "λβιιδα"
+   }
+  ],
+  "names": [
+   "WLB_10_E_CharS_235"
+  ],
+  "items": [],
+  "npcs": [
+   1510024235
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
   "id": "WLB_10_EnvS_076",
   "world": "WasteLandB",
   "env": "Env_Corpse_CallPuzzle",
@@ -15775,6 +18251,36 @@
   "names": [
    "WLB_10_EnvS_076"
   ],
+  "cat": "passcode"
+ },
+ {
+  "id": "WLB_20_E_CharS_130",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": -14798,
+  "y": 10475,
+  "z": -20688,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_07",
+    "title": "μηζεεγ"
+   }
+  ],
+  "names": [
+   "WLB_20_E_CharS_130"
+  ],
+  "items": [],
+  "npcs": [
+   1520024130
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "passcode"
  },
  {
@@ -15809,6 +18315,443 @@
    "WLB_20_EnvS_080"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "WLB_50_E_CharS_002",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 43556,
+  "y": 48228,
+  "z": -21956,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_08",
+    "title": "ηηαμμδ"
+   }
+  ],
+  "names": [
+   "WLB_50_E_CharS_002"
+  ],
+  "items": [],
+  "npcs": [
+   1550024002
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "WLB_10_EnvS_164",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 35948,
+  "y": 10243,
+  "z": -20441,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_EnvS_164"
+  ],
+  "ach": "PhotoChallenge_Fish_1",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Vibrante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_10_EnvS_165",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 17203,
+  "y": 18296,
+  "z": -19025,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_EnvS_165"
+  ],
+  "ach": "PhotoChallenge_Fish_2",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Raro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_10_EnvS_166",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 17713,
+  "y": -32663,
+  "z": -19038,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_EnvS_166"
+  ],
+  "ach": "PhotoChallenge_Fish_3",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Extravagante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_20_EnvS_196",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": -8822,
+  "y": 16692,
+  "z": -18855,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_EnvS_196"
+  ],
+  "ach": "PhotoChallenge_Fish_6",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Precioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_20_EnvS_197",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 11068,
+  "y": 53623,
+  "z": -18748,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_EnvS_197"
+  ],
+  "ach": "PhotoChallenge_Fish_7",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Alegre"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_30_EnvS_082",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 53130,
+  "y": -63227,
+  "z": -19165,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_EnvS_082"
+  ],
+  "ach": "PhotoChallenge_Fish_4",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Fofo"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_30_EnvS_083",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 95646,
+  "y": -61457,
+  "z": -18476,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_EnvS_083"
+  ],
+  "ach": "PhotoChallenge_Fish_5",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Gracioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_50_EnvS_244",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 39103,
+  "y": 30620,
+  "z": -18345,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_EnvS_244"
+  ],
+  "ach": "PhotoChallenge_Fish_8",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Puro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_50_EnvS_245",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 44646,
+  "y": 36276,
+  "z": -19411,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_EnvS_245"
+  ],
+  "ach": "PhotoChallenge_Fish_9",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Misterioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_50_EnvS_246",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 49445,
+  "y": 52932,
+  "z": -19456,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_EnvS_246"
+  ],
+  "ach": "PhotoChallenge_Fish_10",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Sonhador"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_20_E_CharS_044",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 11238,
+  "y": 53534,
+  "z": -18783,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_E_CharS_044"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1520024044
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "WLB_20_E_CharS_022",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": -30968,
+  "y": 29964,
+  "z": -20413,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_E_CharS_022"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [
+   1520024022
+  ],
+  "ach": "",
+  "enemy": "Perseguidor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLB_30_E_CharS_002",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 90840,
+  "y": -70042,
+  "z": -19937,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_E_CharS_002"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [
+   1530024002
+  ],
+  "ach": "",
+  "enemy": "Beemote",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLB_50_E_CharS_001",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 41806,
+  "y": 38126,
+  "z": -16819,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [
+   1550024001
+  ],
+  "ach": "",
+  "enemy": "Abaddon",
+  "cat": "weaponcore"
  },
  {
   "id": "WLAN_10_EnvS_001",
@@ -17817,5 +20760,375 @@
    "Xion_10_EnvS_240"
   ],
   "cat": "outfit"
+ },
+ {
+  "id": "Xion_10_E_CharS_174",
+  "world": "Xion",
+  "env": "Enemy",
+  "x": 13193,
+  "y": 987,
+  "z": 1567,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_02",
+    "title": "θθκκκε"
+   }
+  ],
+  "names": [
+   "Xion_10_E_CharS_174"
+  ],
+  "items": [],
+  "npcs": [
+   1610024174
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "Xion_10_EnvS_220",
+  "world": "Xion",
+  "env": "Photo",
+  "x": 6814,
+  "y": -1574,
+  "z": 2466,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_220"
+  ],
+  "ach": "PhotoChallenge_MemoryOfXion_Complete",
+  "need": "PhotoChallenge_MemoryOfXion_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Dentro das Memórias"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_222",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -5404,
+  "y": -3082,
+  "z": -79,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_222"
+  ],
+  "ach": "PhotoChallenge_Cat_2",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Raro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_223",
+  "world": "Xion",
+  "env": "Photo",
+  "x": 10268,
+  "y": -2683,
+  "z": 1438,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_223"
+  ],
+  "ach": "PhotoChallenge_Cat_3",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Extravagante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_224",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -317,
+  "y": 5891,
+  "z": 1188,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_224"
+  ],
+  "ach": "PhotoChallenge_Cat_4",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Fofo"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_225",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -13247,
+  "y": 12354,
+  "z": -1785,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_225"
+  ],
+  "ach": "PhotoChallenge_Cat_5",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Gracioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_226",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -5038,
+  "y": 4090,
+  "z": 386,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_226"
+  ],
+  "ach": "PhotoChallenge_Cat_6",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Precioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_227",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -6121,
+  "y": -2331,
+  "z": 746,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_227"
+  ],
+  "ach": "PhotoChallenge_Cat_7",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Alegre"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_228",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -9937,
+  "y": 3873,
+  "z": 317,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_228"
+  ],
+  "ach": "PhotoChallenge_Cat_8",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Puro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_229",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -20299,
+  "y": 17732,
+  "z": 903,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_229"
+  ],
+  "ach": "PhotoChallenge_Cat_9",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Misterioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_230",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -14246,
+  "y": 18753,
+  "z": 117,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_230"
+  ],
+  "ach": "PhotoChallenge_Cat_10",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Sonhador"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_12_EnvS_004",
+  "world": "Xion",
+  "env": "Photo",
+  "x": 3098,
+  "y": 3544,
+  "z": 23,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_12_EnvS_004"
+  ],
+  "ach": "PhotoChallenge_Cat_1",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Vibrante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_21_E_CharS_001",
+  "world": "Xion",
+  "env": "Enemy",
+  "x": 34284,
+  "y": -1326,
+  "z": -34652,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_21_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1621024001
+  ],
+  "ach": "",
+  "enemy": "Naytiba Não Identificado",
+  "cat": "weaponcore"
  }
 ]
