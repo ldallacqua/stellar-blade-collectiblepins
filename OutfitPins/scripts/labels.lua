@@ -4,20 +4,22 @@
 local M = {}
 
 -- Cores próximas da legenda do mapa da web que o usuário mandou. O rosa das roupas é o de
--- sempre (o usuário gostou).
+-- sempre (o usuário gostou). Valores lineares do UMG. Revisão de UI (docs/UI-REVIEW.md, P1-5):
+-- vermelho é a cor de alerta do jogo, então a lata é coral; o pen drive não pode ser azul como
+-- os pins nativos de caixa e baú; núcleo de arma e módulo tumbler ficavam perto do rosa.
 M.CATS = {
     outfit      = { word = "Roupa",                color = { 1.00, 0.45, 0.78 } },
-    can         = { word = "Lata",                 color = { 0.95, 0.25, 0.25 } },
-    memory      = { word = "Pen drive",            color = { 0.30, 0.50, 1.00 } },
+    can         = { word = "Lata",                 color = { 1.00, 0.20, 0.11 } },
+    memory      = { word = "Pen drive",            color = { 0.52, 0.86, 1.00 } },
     document    = { word = "Documento",            color = { 0.35, 0.90, 0.45 } },
     passcode    = { word = "Senha",                color = { 0.95, 0.30, 0.95 } },
     exospine    = { word = "Exospine",             color = { 0.65, 0.40, 1.00 } },
     gear        = { word = "Equipamento",          color = { 1.00, 0.80, 0.20 } },
     bodycore    = { word = "Núcleo corporal",      color = { 1.00, 0.55, 0.15 } },
     betacore    = { word = "Núcleo beta",          color = { 0.20, 0.75, 0.80 } },
-    weaponcore  = { word = "Núcleo de arma",       color = { 1.00, 0.70, 0.80 } },
+    weaponcore  = { word = "Núcleo de arma",       color = { 0.80, 0.82, 0.95 } },
     dronecore   = { word = "Módulo de drone",      color = { 1.00, 0.95, 0.30 } },
-    tumblercore = { word = "Módulo tumbler",       color = { 1.00, 0.60, 0.55 } },
+    tumblercore = { word = "Módulo tumbler",       color = { 1.00, 0.37, 0.25 } },
     chest       = { word = "Baú",                  color = { 0.25, 0.85, 0.70 } },
     box         = { word = "Caixa de suprimentos", color = { 0.80, 0.45, 0.30 } },
 }

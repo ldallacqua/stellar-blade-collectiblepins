@@ -1,18 +1,15 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06. Active branch: `feat/all-collectibles`. The world-transition
-fix is committed and deployed. Test A (Continue into Terras Áridas) passed in game. Test B
-(the Xion → Terras Áridas trip, which crashed before) is next.
+Last updated: 2026-12-06 (night session, autonomous while the user slept). Active branch:
+`feat/all-collectibles`, pushed. The world-transition fix passed in game (test A, and test B by
+walking Terras Áridas → Xion → Terras Áridas). That walk first crashed in `live.lua`; fixed. Two
+UE4SS memory leaks that bloated the mod's Lua heap to 336 MB are fixed. The compass, the map legend
+and the map hover label were restyled after a UI/UX review (`docs/UI-REVIEW.md`).
 
 ## Read this first when resuming
 
-1. **Verify the world-transition fix in game before adding features.** Two Xion → Terras
-   Áridas (Wasteland) trips crashed with earlier builds. Later, Continue into Terras Áridas
-   left the old guard latched, and the compass never returned. Root cause of the latch:
-   this UE4SS build delivers each LoadMap callback only to the first mod that registered it.
-   `BPModLoaderMod` registers LoadMap post before OutfitPins, so our post never ran. The fix
-   ends a transition only on positive evidence that the new world is ticking. Test A passed.
-   Run test B in "World transition fix" below.
+1. **Check the night session's changes in game** (section "Night session" below, with the exact
+   checklist). Nothing there needs a code change unless the player sees a problem.
 2. **Finish validating live pickups.** Documents, loose Fada, gear box `048`, supply box
    `046`, and a vending-machine can passed in Xion before the transition work. Recheck the
    HUD and the map after the lifecycle fix. The locked Cyrus chest `132` correctly kept its
@@ -22,6 +19,99 @@ fix is committed and deployed. Test A (Continue into Terras Áridas) passed in g
    separately in Terras Áridas before enabling these pins.
 4. **Leave the hover sound for last.** Map hover labels already passed at all three zoom levels.
    Use the notes in `docs/MAP-WIDGET.md`. Native sound hooks crashed the game and are forbidden.
+
+## Night session (2026-12-06): crash, memory, UI
+
+### Crash walking back to Xion (HISTORY #23)
+
+`live.lua` kept actor objects between ticks. In Terras Áridas, streaming unloads actors and GC
+frees them, and `IsValid()` on a freed object crashed UE4SS (`UObject::IsUnreachable`). Now only
+addresses survive between ticks; each pass asks for the live actor list again and checks the name
+before reading. `devcmds/test_live.lua` compares the new module with the old one on the same fake
+world (7/7). After the fix the walk passed (log times UTC):
+
+| Time | Line |
+| --- | --- |
+| 06:16:34 → 06:16:40 | `ciclo: #1` Continue → `WasteLandA (132 marcadores)`, compass at 06:16:48 |
+| 06:17:06 → 06:17:15 | `ciclo: #2` walk to Xion → `Xion (69 marcadores)`, compass 06:17:22, `pins do mapa: ligados` 06:17:29 |
+| 06:17:56 → 06:18:03 | `ciclo: #3` walk back → `WasteLandA (132 marcadores)`, compass 06:18:10 |
+
+Each `mundo estável` came 5.6–6.9 s after LoadMap pre, always with "LoadMap post não veio".
+
+### Memory (HISTORY #24, ENGINE §11)
+
+The mod's Lua heap had grown to 336 MB, with GC steps of up to 113 ms inside a live pass. Two UE4SS
+retentions, both measured: the array out-param table of `GetAllActorsOfClass` /
+`GetAllWidgetsOfClass` is kept forever with its contents (~85 KB per call with 308 actors), and the
+function passed to `ExecuteInGameThread` is never released (a new closure per call leaked
+~170–330 bytes). Fixes:
+- `live.lua`, `ui.lua` and `mappins.lua` reuse one out table per call site, emptied before each call.
+- `main.lua` passes pre-created functions to `ExecuteInGameThread` (observer, live fallback, F7, dev
+  channel). The live pass now runs from the compass Tick hook (`shared.gameTick`, every 0.1 s); while
+  that tick is stopped (menus, documents), one `ExecuteInGameThread` per second keeps it going.
+- `devcmds/test_lifecycle.lua` covers the tick and the fallback (43 checks, all OK).
+
+Results: heap ~2 MB, longest live pass ~9–12 ms, growth 0.02–0.03 KB/s in the Lobby and
+0.00–0.18 KB/s idle in a world. A 10-minute idle check in Terras Áridas: +56 KB in 601 s (0.09 KB/s), heap 1.7 → 1.8 MB.
+
+What is left is not a leak but GC work: each actor list still makes ~160 KB of garbage (77 KB for
+the list, 72 KB for `:get()` on every item, `devcmds/probe_alloc.lua`), and the Lua GC finishes a
+whole cycle inside one live pass, so the longest pass is ~9–12 ms (typical 2–3 ms), once per cycle.
+One change and one experiment:
+- `live.lua` now reads only addresses that were not in the previous list at reindex (all of them
+  again every 60 s). Before, re-reading 308 actors at 30 per pass took 11 passes, longer than the
+  5 s reindex, so a list was asked every pass (2/s). After, at the same spot: 0.32 lists/s (97 in
+  5 min, counted by `live.stats().envLists`), so GC cycles are ~6× rarer.
+  Far from every open marker the list is asked only every 5 s; within 40 m of one, every 0.5 s.
+- Lowering the GC step multiplier (25, then 5; `collectgarbage("incremental", ...)`) did not
+  spread the cycle: the longest pass stayed at 9–10 ms with 3–4 MB freed inside it. The mod keeps
+  the default GC settings. Generational mode was not tried: the exact Lua 5.4 release in this
+  UE4SS is unknown, and several 5.4 releases fixed GC bugs that matter most in that mode.
+
+Measure again with `devcmds/heap_now.lua` (twice, minutes apart), `devcmds/live_reset.lua` and
+`devcmds/live_cost.lua`.
+
+### UI restyle (docs/UI-REVIEW.md)
+
+A UI/UX review against the game's own HUD and menus produced `docs/UI-REVIEW.md`. Implemented:
+- **Compass** (`ui.lua`): a 460 × 84 blue-black plate (alpha 0.78) with a short cyan hairline on top
+  and thin corner brackets; the strip with seven static ticks; the game's own fonts
+  (`/Game/Art/Font/Bold`, `Mideum`: their Latin glyphs are Rajdhani, with pt-BR accents) instead
+  of Roboto; name in off-white, distance in cyan (amber under 25 m), header
+  `Faltam aqui: N` and `+M indisponíveis` in grey; names clipped at 30 characters with `…`;
+  chevrons `‹ ›` when the nearest item is off the strip. Logged once: `fonte ...: ok`.
+- **Game compass avoidance:** the game has its own track compass (`WB_MainHUD_Track_Set`, top
+  center, visible only while an objective is tracked). When it is visible, the mod's compass moves
+  down 140 units and logs `bússola do jogo ...`. **Not seen in game yet**: tracking the Xion
+  "Caminho" marker did not show the game's compass.
+- **Map legend** (`mappins.lua`): a column aligned with the area title block (x 313–752, 4K units),
+  header `FALTAM AQUI` in cyan with the total on the right, `+M indisponíveis` below when any, a
+  cyan hairline, then icon + name + count (right-aligned) per category, game fonts. Checked by screenshot in Terras Áridas: aligned with the title block, accents fine.
+- **Map hover label:** a dark tooltip like the game's own (`Border`, blue-black 0.85), per item the
+  name and the category word in grey, items divided by a hairline, `(+N)` beyond four. If the
+  `Border` cannot be created, the old loose text with a shadow comes back (log line
+  `dica com fundo indisponível`). Checked by screenshot: one item, two stacked items, and at zoom 1.5 (still next to the pin, same size). FPS with the map open stayed at 144.
+- **Category colours** (`labels.lua`): can, memory, weapon core and tumbler core got colours that
+  no longer collide with the game's cyan and with each other.
+
+### What to test in game
+
+1. Start the game and choose Continue (Terras Áridas). Expected log lines, with no `erro`:
+   `fonte /Game/Art/Font/Bold.Bold: ok`, `fonte /Game/Art/Font/Mideum.Mideum: ok`,
+   `bússola do jogo: achada ...`. The compass has the dark plate, the cyan hairline and the
+   game's font.
+2. Play a few minutes in the open world: no periodic hitch. Optional: run
+   `devcmds/heap_now.lua`, wait 10 minutes, run it again (expect under 0.2 KB/s), then
+   `devcmds/live_cost.lua` (longest pass expected around 10 ms or less).
+3. Open the map (menu → Mapa): the legend sits under the "Wasteland / Terras Áridas" block.
+   Hover a pin: a dark tooltip with the name and, below it, the category. Hover a cluster: up
+   to four items divided by thin lines. Zoom in and out: the tooltip stays next to the pin.
+4. Track an objective that shows the game's own compass at the top of the screen (a quest
+   objective): the mod's compass should move below it, with the log line
+   `bússola do jogo na tela: a do mod desceu`, and back up when tracking stops.
+5. Pick up a can or a document: it leaves the compass within about half a second, and the map.
+6. Walk or travel between Xion and Terras Áridas once more: no crash, and the compass back about
+   10 s after arriving.
 
 ## Xion tests and results
 
@@ -101,7 +191,7 @@ boxes. These are baseline observations.
 | Xion → Terras Áridas | OutfitPins and both auxiliary mods disabled | Entered Terras Áridas. Saved and verified the reusable checkpoint. |
 | Continue → Terras Áridas | Old LoadMap guard. OutfitPins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
 | Continue → Terras Áridas | Fix below. Same mod config | **Passed (test A, 2026-12-06).** The guard released, the compass returned and the map hook attached, with no errors. Log order below. The player still has to confirm the map pins and hover by eye. |
-| Xion → Terras Áridas | Fix below. Same mod config, Xion 00:48 base | **Pending (test B).** |
+| Terras Áridas → Xion → Terras Áridas, walking | Fix below. Same mod config | First walk to Xion **crashed** in `live.lua` (HISTORY #23, not the transition). With that fixed, **passed (test B, 2026-12-06)**: cycles #2 and #3, compass and map pins back each time (section "Night session"). |
 
 Both crash stacks ran inside a Lua callback dispatched from ProcessEvent. The exact Lua call
 is unconfirmed. Since the previous session, LoadMap pre suspends world-dependent work, clears
@@ -120,7 +210,7 @@ cached actor and widget references, and queued work checks the world address aga
 - `GameplayStatics:GetRealTimeSeconds(viewport world)` read 913 s and then 916 s in Terras
   Áridas, about 1 ms per call. The world path `E03_WasteLand_P` maps to `WasteLandA`.
 
-### World transition fix (`main.lua`, committed, deployed; test A passed, test B pending)
+### World transition fix (`main.lua`, committed, deployed; tests A and B passed)
 
 - **Start:** LoadMap pre. InitGameState pre/post are fallbacks, and so is a world that changes
   or disappears in the 1 s loop. Each start increments the transition number,

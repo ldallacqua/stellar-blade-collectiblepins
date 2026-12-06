@@ -65,9 +65,9 @@ The mod adds its own `Overlay` to `Overlay_70` (the parent of `Overlay_Active`),
   hover sound on our pins. Candidate: call `map:IconHover()` when the pointer enters one of our
   pins and `map:IconUnHover()` when it leaves, inside the map Tick. Test it carefully.
 - **Legend** (since 2026-12-06): widgets added to `WidgetTree.RootWidget`, which is a
-  `CanvasPanel` (checked in game), so they do not pan or zoom. Anchored top-left at (110, 530),
-  below the area name and its decorative line, rows 40 apart, a 30 px icon per row. Checked
-  with screenshots.
+  `CanvasPanel` (checked in game), so they do not pan or zoom. A column from x = 313 to 752
+  (the span of the area title block) starting at y = 530, below the title and its barcode line;
+  rows 36 apart, a 30 px icon per row, counts right-aligned at 752. Checked with screenshots.
 - When building, widgets named `OutfitPins_Map*` left in the container or the root by an older
   copy of the module (hot reload) are removed first (`removeStale`).
 - Before building, `Overlay_Active` and its parent must be valid. The map Tick can run while the

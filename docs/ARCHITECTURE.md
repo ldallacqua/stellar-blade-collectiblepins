@@ -40,15 +40,19 @@ main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   mark
     the read.
   - Context transitions are logged: `save: jogo carregando/gravando (N s no mapa)` and
     `save: jogo livre (N s no mapa, ocupado por M s)`.
-- **Live detection** (since 2026-12-06): a `LoopAsync(100)` + `ExecuteInGameThread` calls
-  `live.tick(pc, worldAlias)`. This also runs while the game is paused (reading a document).
+- **Live detection** (since 2026-12-06): `live.tick(pc, worldAlias)` runs every 0.1 s from the
+  compass Tick hook (`shared.gameTick`, called by `ui.lua` after its update). While that tick is
+  stopped (game paused in a menu or reading a document), a `LoopAsync(250)` queues one
+  `ExecuteInGameThread` at most once per second, always with the same pre-created function:
+  this UE4SS never releases the function passed to it (ENGINE §11), and it must never be called
+  from inside the game thread (ENGINE §1). The observer, F7 and the dev channel follow the same
+  rule.
 - Starting 8 s after entering a world, with a pawn and inactive load/save contexts, the
   world observer enables live reads and calls `ui.attach(p)` and `mappins.attach(p)`.
   LoadMap pre suspends engine-facing work and clears actor and widget references. Queued
   live reads recheck the world address and load/save contexts before using the actor
-  index. The current guard expects the post callback to resume the observer. In the
-  Terras Áridas Continue test the guard stayed latched, so resume is still unresolved
-  (HANDOFF, "World transition incident").
+  index. The transition ends only when the viewport world's own clock has advanced 2 s
+  (this UE4SS never delivers our LoadMap post; HANDOFF, "World transition incident").
 - Keys:
   - **F6** toggles `shared.enabled`, which hides the compass and the map pins.
   - **F7** appends the player position, zone and world to `out/positions.txt`.
@@ -157,25 +161,33 @@ ENGINE notes §7.
 Notices pickups at once by reading the state of nearby objects (user report, 2026-12-06: a picked
 document stayed on the compass and the map until the next save).
 
-- Every `REINDEX_EVERY` (5) s: `GetAllActorsOfClass(SBZoneEnvActor)` (< 1 ms, ~180 actors in
-  Xion). Then, `INDEX_PER_TICK` (30) actors per tick, it reads `EnvSpawnAlias` and keeps the
-  actors that are markers (`tracker.markersFor`). Baseline state: the last state seen, else the
+- **No game object survives a tick** (HISTORY #23): the index keeps addresses only. Every pass
+  (`ENV_EVERY`, 0.5 s) asks `GetAllActorsOfClass(SBZoneEnvActor)` again (~0.3 ms + ~4 µs per
+  actor; 308 in Terras Áridas) into one reused out table (ENGINE §11), and reads objects from
+  that list, checking the alias before reading a state (addresses can be reused after GC).
+- Every `REINDEX_EVERY` (5) s the address list is refreshed, and only addresses that were not in
+  the previous list are read: `INDEX_PER_PASS` (30) per pass, `EnvSpawnAlias`, keeping the actors
+  that are markers (`tracker.markersFor`). Every `FULL_REINDEX_EVERY` (60) s all are read again,
+  since another actor can take an address between two lists. Each list costs ~160 KB of Lua
+  garbage with 308 actors (ENGINE §11), so far from every open marker the list is asked only at
+  the reindex; within 40 m of one, every pass. Baseline state: the last state seen, else the
   save's state (`tracker.envStateOf`; an object can stream in already opened), else the current
   `StateTagName`.
-- Every tick: for each indexed marker that is not done and whose actor is within `WATCH_RADIUS`
+- Every pass: for each indexed marker that is not done and whose actor is within `WATCH_RADIUS`
   (40 m, using its world position at reindex), read `StateTagName`. A change → `tracker.liveChange` and a log line
   `objeto mudou (ao vivo): <alias> <old> -> <new> (N m)`.
 - An actor that becomes invalid within `GONE_RADIUS` (10 m) → `liveChange(alias, last, "Sumiu")`
   (a picked can disappears from the world). Farther away it just streamed out: the entry keeps
   its last state for when the actor comes back.
 - Starts after the world observer in `main.lua` confirms an idle world. Remote parameters
-  from actor enumeration are unwrapped in that call. The index retains the actor references.
+  from actor enumeration are unwrapped in that call.
 - For loose regular cans, index the loaded `BP_Item_Can_C` actors via `SBItem` once per second
   in worlds with regular cans. The actor's `Arguemnts` FName array gives the three-digit
   suffix of its `Can_*` alias. Within 5 m, an item that is hidden during its interaction
   timer marks that exact alias via `tracker.markLiveItem`. The tracker treats it as owned
   for this session, and persists it when the save confirms the item.
 - Reads only. Logs `ao vivo: N marcadores com objeto carregado` when that number changes.
+  `live.stats()` keeps the last and longest pass and the KB the GC freed inside the longest one.
 
 ## icons.lua
 
@@ -203,16 +215,24 @@ loaded in a world (ENGINE notes §8).
 
 - Finds the HUD (`WB_MainHUD_Master_C`) with `GetAllWidgetsOfClass`, caches it, and re-finds it
   at most every 10 s if it is gone.
-- Builds once: a full-screen CanvasPanel at ZOrder 1000, a background bar 560×20 at y = 92, a center
-  tick, 4 pins (base size 32 for the nearest, 24 for the others), a label, and a header. All
-  sizes are scaled by `K`. Pin 1 is added last, so it is on top.
+- Builds once (style from `docs/UI-REVIEW.md`): a full-screen CanvasPanel at ZOrder 1000; a
+  460×84 blue-black plate (alpha 0.78) at y = 36 with a 96×2 cyan hairline and eight thin corner
+  brackets; a 404×16 strip with seven static ticks (the center one taller, off-white); 4 pins
+  (30 for the nearest, 22 for the others) on the strip; chevrons `‹ ›`; the name (left) and the
+  distance (right) above the strip; the header and the unavailable count below it. Texts use the
+  game's fonts (`/Game/Art/Font/Bold`, `Mideum`), Roboto if missing. All sizes are scaled by
+  `K`. Pin 1 is added last, so it is on top.
 - `update()`, per tick at 33 ms:
   1. filter not-done and not-blocked markers with a position;
   2. sort by distance;
   3. compute each marker's angle relative to the camera yaw;
-  4. map ±90° onto the bar (clamped, with `<`/`>` at the edges);
-  5. set the label for the nearest marker;
-  6. set the header `"Colecionáveis aqui: N  (+M indisponíveis)"`.
+  4. map ±90° onto the strip (clamped; a chevron shows on the side of an off-strip nearest item);
+  5. set the name (clipped to 30 characters) and distance of the nearest marker; the distance
+     turns amber under 25 m;
+  6. set the header `"Faltam aqui: N"` and `"+M indisponíveis"` (only when M > 0);
+  7. every 0.5 s, if the game's own track compass (`WB_MainHUD_Track_Set`) is visible, move the
+     whole compass down 140 units so they do not overlap.
+  Then it calls `shared.gameTick(now)` (the live pass).
 - Each pin takes its marker's category icon, colour and size (`icons.texture/tint/scale`). It
   calls the game only when that pin's category changes. Without the game icons, a coloured
   square.
@@ -235,18 +255,23 @@ loaded in a world (ENGINE notes §8).
       category colour. Without the game icons: a diamond (36 px, 45°; boxes and chests smaller);
     - colour, scale and visibility are set only when they change.
   - Between full updates, only the scale changes, during the zoom animation.
-  - **Name on hover only** (user request, 2026-12-06: too much text on screen): one label
-    (`TextBlock`, 26 pt, shadow) in its own Overlay added after the pins, so it is on top. Every
+  - **Name on hover only** (user request, 2026-12-06: too much text on screen): a tooltip like
+    the game's own (a `Border`, blue-black at 0.85, with a `VerticalBox`: per item the name and
+    the category word below in grey, items divided by a hairline, `(+N)` beyond four) in its own
+    Overlay added after the pins, so it is on top. A name that starts with its category word
+    (`Pen drive: ...`) loses the prefix; one equal to it shows one line. If the `Border` cannot
+    be built, a plain `TextBlock` with a shadow is used. Every
     tick, `hover()` compares `map.PointerPosition` with each pin's translation in their shared
     coordinate space (MAP-WIDGET). The radius is `HOVER_SLACK` (1.25) × half the drawing,
     divided by the current zoom. The nearest pin gets the label; with several
-    pins on the spot, the names of up to `HOVER_MAX_NAMES` (4), one per line.
-  - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (icon + `"<word>  N"`)
-    per category present on the page, in `CAT_ORDER`.
+    pins on the spot, up to `HOVER_MAX_NAMES` (4) items.
+  - **Legend:** header `FALTAM AQUI` (cyan) with the total right-aligned, `+M indisponíveis`
+    below when M > 0, a cyan hairline, then one row per category present on the page, in
+    `CAT_ORDER`: icon (30), name, count right-aligned. Game fonts.
     - It is added to `map.WidgetTree.RootWidget`, only if that is a `CanvasPanel`, so it stays
       fixed on screen. Otherwise the legend is skipped and logged.
-    - Position: `LEGEND_X/Y` = (110, 530) in 4K units, top-left, below the area name. Checked
-      with screenshots.
+    - Position: a column from x = 313 to 752 (4K units), the span of the area title block,
+      starting at y = 530 below it; rows 36 apart. Checked with screenshots.
     - It is built once per map widget, lazily, inside the Tick.
 - `volumeFor(alias)`: the `SBWorldMapVolume` whose `MapAlias` matches. Cached per world+alias.
 - Placement formula and container details: see MAP-WIDGET.

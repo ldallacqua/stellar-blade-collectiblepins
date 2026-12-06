@@ -26,7 +26,16 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `spy_mapsound.lua` | Hooks the map BP's `IconHover`/`IconUnHover`/... and logs pointer position, pan, zoom → `outspy_sound.txt` | Safe now. **An earlier version with native hooks on engine sound functions CRASHED the game** |
 | `probe_sounds.lua` | Lists loaded UI sound assets (`FindAllOf` SoundCue/SoundWave) → `outsounds_ui.txt` | ~1 s freeze; stable world only. Not run yet |
 | `test_savefile.lua` | Pure-Lua test of `savefile.lua` on a copy of the save in `out\test\copy.sav`: same lines as `savestate.js` → `out\test\savefile_state.txt`, then watcher + `tracker.applySave` counts per world. Never prints the save path | Safe |
-| `test_lifecycle.lua` | Pure-Lua test of the world-transition lifecycle: loads `out\test\main.lua`, `icons.lua` and `mappins.lua` in a sandbox where every UE4SS function is a fake and other globals (including `_G`) are blocked. It simulates LoadMap/InitGameState, the viewport world and its clock. 38 checks passed on 2026-12-06 | Safe (no game object, no hook) |
+| `test_lifecycle.lua` | Pure-Lua test of the world-transition lifecycle: loads `out\test\main.lua`, `icons.lua` and `mappins.lua` in a sandbox where every UE4SS function is a fake and other globals (including `_G`) are blocked. It simulates LoadMap/InitGameState, the viewport world and its clock. 43 checks passed on 2026-12-06, including the live pass driven by the compass tick with the once-per-second fallback | Safe (no game object, no hook) |
+| `test_live.lua` | Pure-Lua test of `live.lua` from `out	est` against a copy of the previous version (`out	estlive_old.lua`) on the same fake world: same detections, and no actor object used after its tick (only addresses survive). Also: a marker that takes over a non-marker's address is read by the full reindex, and far from every marker the actor list is asked only at reindex. 9/9 on 2026-12-06 | Safe (no game object) |
+| `test_outparam_leak.lua` | Measures the Lua memory kept per call for a new out table, a reused out table and a struct input param (`GetAllActorsOfClass`) | Safe (in a world); a few hundred calls |
+| `heap_now.lua` | Live Lua heap after two full collections, and KB/s since the previous run | ~0.3 s freeze |
+| `live_cost.lua` | Last and longest live pass, the KB the GC freed inside the longest one, peak heap at pass start, actor lists requested | Safe |
+| `live_reset.lua` | Resets those maxima to start a measuring window | Safe |
+| `probe_alloc.lua` | Lua KB allocated by one `GetAllActorsOfClass` with a reused table, by `:get()` on each item, and by an address map | Safe (in a world); stops the GC for a moment |
+| `probe_hud_fonts.lua` | Lists every TextBlock of the HUD with its font object, typeface and size → `outhud_fonts.txt` (runs as `shared.pendingJob` in the compass tick) | Safe (in a world, HUD visible) |
+| `probe_hud_compass.lua` | Ancestor chain of the game's own compass text (`Text_N`) with visibility and slot layout → `outhud_compass.txt` | Safe (in a world, HUD visible) |
+| `probe_fonts.lua` | `FindAllOf` Font and FontFace: which font assets are loaded | ~0.9 s freeze; stable world only |
 | `test_tracker.lua` | Pure-Lua test of `tracker.lua` + `collect_db.lua` loaded from `out\test\`, with a state file. No hooks, no game objects | Safe |
 | `probe_text.lua` | Text and string-table experiments | Safe |
 | `probe_save.lua` | Reads the in-memory save step by step, logging each step to `out/probe.txt` first | Only in the save window (~9–20 s after entering a world) |

@@ -21,8 +21,15 @@ local M = {}
 
 local MAP_TICK = "/Game/Art/UI/Widget/GameMenu/Map/WB_GameMenu_Map.WB_GameMenu_Map_C:Tick"
 local PINK = { R = 1.0, G = 0.45, B = 0.78, A = 1.0 }
-local WHITE = { R = 1.0, G = 1.0, B = 1.0, A = 0.95 }
-local DIM = { R = 0.85, G = 0.85, B = 0.9, A = 0.9 }
+-- Paleta da revisão de UI (docs/UI-REVIEW.md), a mesma da bússola. Cores lineares do UMG.
+local INK = { R = 0.888, G = 0.921, B = 0.956, A = 1.0 }
+local DIM = { R = 0.397, G = 0.503, B = 0.584, A = 1.0 }
+local CYAN = { R = 0.078, G = 0.578, B = 0.791, A = 1.0 }
+local CYAN_LINE = { R = 0.078, G = 0.578, B = 0.791, A = 0.55 }
+local SHADOW = { R = 0.0, G = 0.0, B = 0.0, A = 0.9 }
+local TOOLTIP = { R = 0.01, G = 0.015, B = 0.03, A = 0.85 } -- fundo da dica, como a do jogo
+-- Fontes do jogo (compostas; o latim delas é Rajdhani, a fonte dos menus). Sem elas, Roboto.
+local FONT_MAIN, FONT_SUB = "/Game/Art/Font/Bold.Bold", "/Game/Art/Font/Mideum.Mideum"
 local PIN_SIZE = 36   -- losango (sem os ícones do jogo)
 local ICON_SIZE = 54  -- tamanho-base do ícone; o desenho ocupa icons.VISIBLE dele
 local LABEL_SIZE = 26
@@ -32,9 +39,10 @@ local HOVER_SLACK = 1.25
 local HOVER_MAX_NAMES = 4
 -- Caixas e baús: losango menor (sem os ícones do jogo).
 local SMALL = { box = 0.65, chest = 0.8 }
-local LEGEND_ICON = 36
--- Legenda: na tela do mapa (unidades de 4K), canto superior esquerdo, abaixo das abas do menu.
-local LEGEND_X, LEGEND_Y, LEGEND_ROW, LEGEND_TEXT = 110, 530, 40, 24 -- abaixo do nome da área (XION) e da linha decorativa
+local LEGEND_ICON = 30
+-- Legenda: na tela do mapa (unidades de 4K), abaixo do bloco do nome da área (o nome grande,
+-- o nome em português e o código de barras), alinhada às bordas dele: x de 313 a 752.
+local LEGEND_L, LEGEND_R, LEGEND_Y, LEGEND_ROW = 313, 752, 530, 36
 -- Ordem da legenda (a mesma prioridade do gerador do banco).
 local CAT_ORDER = { "outfit", "exospine", "weaponcore", "bodycore", "betacore", "dronecore", "tumblercore",
     "gear", "passcode", "can", "document", "memory", "chest", "box" }
@@ -44,6 +52,10 @@ local hooked = false
 local wbl, uwClass, GS, volClass
 local c -- widgets criados no widget do mapa atual
 local vols = {} -- [worldPath .. alias] = { ox, oy, oz, ex, ey, ez } ou false
+-- Tabelas de saída das buscas de atores e widgets, reaproveitadas: o UE4SS v3.0.1 guarda para
+-- sempre a tabela de saída de cada chamada, com o que ele pôs nela (veja live.lua).
+local volsOut, topOut = {}, {}
+local function emptied(t) for i = #t, 1, -1 do t[i] = nil end return t end
 local lastFull = 0
 local uid = 0
 local errCount = 0
@@ -62,6 +74,19 @@ local function iconsOn() return state.icons ~= nil and state.icons.ready() end
 local function construct(path, outer, name)
     uid = uid + 1
     return StaticConstructObject(StaticFindObject(path), outer, FName(string.format("OutfitPins_Map%s_%d_%d", name, os.time() % 100000, uid)))
+end
+
+-- Fontes do jogo, procuradas uma vez (o caminho existe: são as do menu).
+local fonts = {}
+local function useFont(tb, path)
+    if fonts[path] == nil then
+        local f = StaticFindObject(path)
+        fonts[path] = (f and f:IsValid()) and f or false
+    end
+    if fonts[path] then
+        tb.Font.FontObject = fonts[path]
+        tb.Font.TypefaceFontName = FName("Default")
+    end
 end
 
 -- O container dos ícones do jogo (pai de Overlay_Active). Pode não existir ainda (ou já ter
@@ -93,6 +118,78 @@ local function removeStale(panel, prefix)
     if n > 0 then log("pins do mapa: %d widgets antigos removidos", n) end
 end
 
+local function textBlock(tree, name, size, color, font)
+    local tb = construct("/Script/UMG.TextBlock", tree, name)
+    useFont(tb, font)
+    tb.Font.Size = size
+    tb:SetColorAndOpacity({ SpecifiedColor = color, ColorUseRule = 0 })
+    tb:SetVisibility(1)
+    return tb
+end
+
+local function shadowed(tb)
+    tb:SetShadowOffset({ X = 2, Y = 2 })
+    tb:SetShadowColorAndOpacity(SHADOW)
+    return tb
+end
+
+-- Um filete: Image sem textura (quadrado pintado), do tamanho pedido.
+local function hairline(tree, name, color)
+    local im = construct("/Script/UMG.Image", tree, name)
+    im:SetColorAndOpacity(color)
+    im:SetVisibility(1)
+    if not pcall(function() im:SetBrushSize({ X = 1, Y = 1 }) end) then
+        pcall(function() im.Brush.ImageSize = { X = 1, Y = 1 } end)
+    end
+    return im
+end
+
+-- Dica do ponteiro como a do próprio jogo (o "Xion / Caminho" do marcador): fundo azul-escuro
+-- quase opaco, por item o nome e, embaixo, a categoria em cinza; itens separados por um filete.
+-- Se o Border não puder ser criado, volta ao texto solto com sombra (como antes).
+local function buildTip(tree, lov)
+    local ok, tip = pcall(function()
+        local b = construct("/Script/UMG.Border", tree, "Tip")
+        b:SetBrushColor(TOOLTIP)
+        b:SetPadding({ Left = 14, Top = 10, Right = 14, Bottom = 10 })
+        b:SetVisibility(1)
+        local box = construct("/Script/UMG.VerticalBox", tree, "TipBox")
+        box:SetVisibility(3)
+        b:SetContent(box)
+        local rows = {}
+        for i = 1, HOVER_MAX_NAMES do
+            local r = {}
+            if i > 1 then
+                r.line = { w = hairline(tree, "TipLine", CYAN_LINE), shown = false }
+                local ls = box:AddChildToVerticalBox(r.line.w)
+                ls:SetHorizontalAlignment(0) -- largura toda
+                ls:SetPadding({ Left = 0, Top = 8, Right = 0, Bottom = 8 })
+            end
+            r.name = { w = textBlock(tree, "TipName", LABEL_SIZE, INK, FONT_MAIN), shown = false }
+            box:AddChildToVerticalBox(r.name.w)
+            r.word = { w = textBlock(tree, "TipWord", 20, DIM, FONT_SUB), shown = false }
+            box:AddChildToVerticalBox(r.word.w)
+            rows[i] = r
+        end
+        local more = { w = textBlock(tree, "TipMore", 20, DIM, FONT_SUB), shown = false }
+        local ms = box:AddChildToVerticalBox(more.w)
+        ms:SetPadding({ Left = 0, Top = 6, Right = 0, Bottom = 0 })
+        return { w = b, rows = rows, more = more, shown = false }
+    end)
+    local lb
+    if ok and tip then
+        lb = tip
+    else
+        log("pins do mapa: dica com fundo indisponível (%s), texto solto", tostring(tip))
+        lb = { w = shadowed(textBlock(tree, "Label", LABEL_SIZE, INK, FONT_MAIN)), shown = false }
+    end
+    local s2 = lov:AddChildToOverlay(lb.w)
+    s2:SetHorizontalAlignment(1) -- esquerda
+    s2:SetVerticalAlignment(2)
+    lb.w:SetRenderTransformPivot({ X = 0, Y = 0.5 }) -- a escala de zoom encolhe a partir da esquerda
+    return lb
+end
+
 local function build(map, host)
     removeStale(host, "OutfitPins_Map")
     local ov = construct("/Script/UMG.Overlay", map.WidgetTree, "Root")
@@ -106,16 +203,7 @@ local function build(map, host)
     local ls = host:AddChildToOverlay(lov)
     ls:SetHorizontalAlignment(0)
     ls:SetVerticalAlignment(0)
-    local tb = construct("/Script/UMG.TextBlock", map.WidgetTree, "Label")
-    tb.Font.Size = LABEL_SIZE
-    tb:SetColorAndOpacity({ SpecifiedColor = WHITE, ColorUseRule = 0 })
-    tb:SetShadowOffset({ X = 2, Y = 2 })
-    tb:SetShadowColorAndOpacity({ R = 0, G = 0, B = 0, A = 0.9 })
-    tb:SetVisibility(1)
-    local s2 = lov:AddChildToOverlay(tb)
-    s2:SetHorizontalAlignment(1) -- esquerda
-    s2:SetVerticalAlignment(2)
-    tb:SetRenderTransformPivot({ X = 0, Y = 0.5 }) -- a escala de zoom encolhe a partir da esquerda
+    local label = buildTip(map.WidgetTree, lov)
     -- O container tem o tamanho da imagem Image_ForSizeDummy; o centro dele é a origem das
     -- posições. O nome fica alinhado à esquerda (a largura do texto não é conhecida), então
     -- precisa da metade da largura do container.
@@ -125,12 +213,15 @@ local function build(map, host)
         if width and width > 0 then halfW = width / 2 end
     end)
     c = { map = map, addr = map:GetAddress(), ov = ov, pins = {}, alias = nil, halfW = halfW, legend = nil,
-        label = { w = tb, shown = false } }
+        label = label }
 end
 
--- Legenda: um texto de título e uma linha (losango + texto) por categoria presente, presos à
--- raiz do widget do mapa (fixos na tela, fora do container que arrasta e dá zoom). Só se a
--- raiz for um CanvasPanel; senão, sem legenda (nada de adivinhar outro tipo de painel).
+-- Legenda (docs/UI-REVIEW.md P1-7): uma coluna com as bordas do bloco do nome da área, presa à
+-- raiz do widget do mapa (fixa na tela, fora do container que arrasta e dá zoom). Cabeçalho
+-- "FALTAM AQUI" em ciano com o total à direita, os indisponíveis embaixo (só se houver), um
+-- filete, e uma linha por categoria presente: ícone, nome, quantidade alinhada à direita. Sem
+-- painel de fundo: o lado esquerdo do menu já é escuro, e o jogo põe os títulos direto nele.
+-- Só se a raiz for um CanvasPanel; senão, sem legenda (nada de adivinhar outro tipo de painel).
 local function buildLegend()
     c.legend = false
     local root = nil
@@ -141,45 +232,57 @@ local function buildLegend()
     if cls ~= "CanvasPanel" then log("pins do mapa: raiz do mapa é %s, legenda desligada", cls); return end
     removeStale(root, "OutfitPins_MapLegend")
     local tree = c.map.WidgetTree
-    local function text(size, color)
-        local tb = construct("/Script/UMG.TextBlock", tree, "LegendText")
-        tb.Font.Size = size
-        tb:SetColorAndOpacity({ SpecifiedColor = color, ColorUseRule = 0 })
-        tb:SetShadowOffset({ X = 2, Y = 2 })
-        tb:SetShadowColorAndOpacity({ R = 0, G = 0, B = 0, A = 0.9 })
-        tb:SetVisibility(1)
-        local s = root:AddChildToCanvas(tb)
-        s:SetAutoSize(true)
+    -- alignX: 0 = o ponto é a borda esquerda, 1 = a direita. O y é sempre o centro.
+    local function onCanvas(w, alignX, size)
+        local s = root:AddChildToCanvas(w)
+        s:SetAutoSize(size == nil)
+        if size then s:SetSize(size) end
         s:SetAnchors({ Minimum = { X = 0, Y = 0 }, Maximum = { X = 0, Y = 0 } })
-        s:SetAlignment({ X = 0, Y = 0.5 })
+        s:SetAlignment({ X = alignX, Y = 0.5 })
         s:SetZOrder(1000)
-        return { w = tb, slot = s, shown = false }
+        return { w = w, slot = s, shown = false }
+    end
+    local function text(size, color, font, alignX)
+        return onCanvas(shadowed(textBlock(tree, "LegendText", size, color, font)), alignX)
     end
     local lg = { rows = {} }
-    lg.title = text(LEGEND_TEXT, WHITE)
-    lg.title.slot:SetPosition({ X = LEGEND_X, Y = LEGEND_Y })
+    lg.title = text(22, CYAN, FONT_MAIN, 0)
+    pcall(function() lg.title.w.Font.LetterSpacing = 80 end)
+    lg.title.slot:SetPosition({ X = LEGEND_L, Y = LEGEND_Y })
+    lg.title.w:SetText(state.ktl:Conv_StringToText("FALTAM AQUI"))
+    lg.total = text(30, INK, FONT_MAIN, 1)
+    lg.total.slot:SetPosition({ X = LEGEND_R, Y = LEGEND_Y })
+    lg.blocked = text(18, DIM, FONT_SUB, 0)
+    lg.blocked.slot:SetPosition({ X = LEGEND_L, Y = LEGEND_Y + 30 })
+    lg.line = onCanvas(hairline(tree, "LegendLine", CYAN_LINE), 0, { X = LEGEND_R - LEGEND_L, Y = 2 })
     for i = 1, #CAT_ORDER do
         local im = construct("/Script/UMG.Image", tree, "LegendPin")
         im:SetColorAndOpacity(PINK)
         im:SetVisibility(1)
-        local s = root:AddChildToCanvas(im)
-        s:SetAutoSize(false)
-        s:SetAnchors({ Minimum = { X = 0, Y = 0 }, Maximum = { X = 0, Y = 0 } })
-        s:SetAlignment({ X = 0.5, Y = 0.5 })
-        s:SetZOrder(1000)
+        local pin
         if iconsOn() then
-            s:SetSize({ X = LEGEND_ICON, Y = LEGEND_ICON }) -- ícone do jogo (pintado e escalado em updateLegend)
+            pin = onCanvas(im, 0.5, { X = LEGEND_ICON, Y = LEGEND_ICON }) -- ícone do jogo (pintado e escalado em updateLegend)
         else
-            s:SetSize({ X = 18, Y = 18 })
+            pin = onCanvas(im, 0.5, { X = 16, Y = 16 })
             im:SetRenderTransformAngle(45)
         end
-        local y = LEGEND_Y + i * LEGEND_ROW
-        s:SetPosition({ X = LEGEND_X + 12, Y = y })
-        local t = text(LEGEND_TEXT - 2, DIM)
-        t.slot:SetPosition({ X = LEGEND_X + 34, Y = y })
-        lg.rows[i] = { pin = { w = im, slot = s, shown = false }, text = t }
+        lg.rows[i] = { pin = pin, text = text(22, INK, FONT_SUB, 0), count = text(22, INK, FONT_MAIN, 1) }
     end
     c.legend = lg
+end
+
+-- Posições que dependem de haver a linha dos indisponíveis (o filete e as linhas descem).
+local function layoutLegend(lg, withBlocked)
+    if lg.withBlocked == withBlocked then return end
+    lg.withBlocked = withBlocked
+    local lineY = (withBlocked and LEGEND_Y + 30 or LEGEND_Y) + 26
+    lg.line.slot:SetPosition({ X = LEGEND_L, Y = lineY })
+    for i, r in ipairs(lg.rows) do
+        local y = lineY + 30 + (i - 1) * LEGEND_ROW
+        r.pin.slot:SetPosition({ X = LEGEND_L + 16, Y = y })
+        r.text.slot:SetPosition({ X = LEGEND_L + 44, Y = y })
+        r.count.slot:SetPosition({ X = LEGEND_R, Y = y })
+    end
 end
 
 local function vis(e, on)
@@ -190,20 +293,24 @@ local function setText(e, s)
     if e.text ~= s then e.text = s; e.w:SetText(state.ktl:Conv_StringToText(s)) end
 end
 
+local function hideRow(r) vis(r.pin, false); vis(r.text, false); vis(r.count, false) end
+
 -- counts[cat] = quantos faltam nesta página; blocked = indisponíveis nesta página.
 local function updateLegend(counts, total, blocked)
     if c.legend == nil then buildLegend() end
     local lg = c.legend
     if not lg then return end
-    if total == 0 and blocked == 0 then
-        vis(lg.title, false)
-        for _, r in ipairs(lg.rows) do vis(r.pin, false); vis(r.text, false) end
+    local on = total > 0 or blocked > 0
+    vis(lg.title, on); vis(lg.total, on); vis(lg.line, on)
+    if not on then
+        vis(lg.blocked, false)
+        for _, r in ipairs(lg.rows) do hideRow(r) end
         return
     end
-    local title = string.format("Faltam aqui: %d", total)
-    if blocked > 0 then title = title .. string.format("  (+%d indisponíveis)", blocked) end
-    setText(lg.title, title)
-    vis(lg.title, true)
+    setText(lg.total, tostring(total))
+    layoutLegend(lg, blocked > 0)
+    if blocked > 0 then setText(lg.blocked, string.format("+%d indisponíveis", blocked)) end
+    vis(lg.blocked, blocked > 0)
     local i = 0
     for _, cat in ipairs(CAT_ORDER) do
         local n = counts[cat]
@@ -223,12 +330,12 @@ local function updateLegend(counts, total, blocked)
                     r.pin.w:SetColorAndOpacity({ R = col[1], G = col[2], B = col[3], A = 1.0 })
                 end
             end
-            setText(r.text, string.format("%s  %d", state.word(cat), n))
-            vis(r.pin, true)
-            vis(r.text, true)
+            setText(r.text, state.word(cat))
+            setText(r.count, tostring(n))
+            vis(r.pin, true); vis(r.text, true); vis(r.count, true)
         end
     end
-    for j = i + 1, #lg.rows do vis(lg.rows[j].pin, false); vis(lg.rows[j].text, false) end
+    for j = i + 1, #lg.rows do hideRow(lg.rows[j]) end
 end
 
 local function centered(im, size)
@@ -264,7 +371,7 @@ local function volumeFor(alias)
     local key = tostring(state.worldPath and state.worldPath() or "") .. "|" .. alias
     if vols[key] ~= nil then return vols[key] end
     vols[key] = false
-    local acts = {}
+    local acts = emptied(volsOut)
     GS:GetAllActorsOfClass(state.getPc(), volClass, acts)
     for _, v in ipairs(acts) do
         local a = unwrap(v)
@@ -309,6 +416,17 @@ local function halfDrawing(pin)
     return PIN_SIZE * 0.7 * (SMALL[pin.cat] or 1)
 end
 
+-- As duas linhas de um item na dica: o nome e, embaixo, a categoria, como o "Xion / Caminho" do
+-- jogo. Sem repetir: "Pen drive: Memória de Luke" vira "Memória de Luke" / "Pen drive", e "Baú"
+-- (nome igual à categoria) fica numa linha só.
+local function tipLines(name, cat)
+    local word = state.word and state.word(cat) or ""
+    if word == "" or name == word then return name, nil end
+    local prefix = word .. ": "
+    if name:sub(1, #prefix) == prefix then return name:sub(#prefix + 1), word end
+    return name, word
+end
+
 -- PointerPosition e os pinos têm a mesma origem: o centro de Overlay_70. O ponteiro, como
 -- os pinos, já herda o arraste e o zoom de ScaleBox_Marker. Só o raio de detecção encolhe
 -- em coordenadas locais com o zoom, junto com o desenho do pino.
@@ -333,11 +451,32 @@ local function hover(map, k)
     end
     table.sort(hits, function(a, b) return a.d2 < b.d2 end)
     local best = hits[1].pin
+    local n = math.min(#hits, HOVER_MAX_NAMES)
     local names = {}
-    for i = 1, math.min(#hits, HOVER_MAX_NAMES) do names[#names + 1] = hits[i].pin.name or "?" end
-    if #hits > HOVER_MAX_NAMES then names[#names + 1] = string.format("(+%d)", #hits - HOVER_MAX_NAMES) end
-    local text = table.concat(names, "\n")
-    if lb.text ~= text then lb.text = text; lb.w:SetText(state.ktl:Conv_StringToText(text)) end
+    for i = 1, n do names[i] = hits[i].pin.name or "?" end
+    local key = table.concat(names, "\n") .. "\n" .. #hits
+    if lb.key ~= key then
+        lb.key = key
+        if lb.rows then
+            for i, r in ipairs(lb.rows) do
+                local on = i <= n
+                local word
+                if on then
+                    local name
+                    name, word = tipLines(names[i], hits[i].pin.cat)
+                    setText(r.name, name)
+                    if word then setText(r.word, word) end
+                end
+                vis(r.name, on); vis(r.word, on and word ~= nil)
+                if r.line then vis(r.line, on) end
+            end
+            if #hits > n then setText(lb.more, string.format("(+%d)", #hits - n)) end
+            vis(lb.more, #hits > n)
+        else
+            if #hits > n then names[#names + 1] = string.format("(+%d)", #hits - n) end
+            lb.w:SetText(state.ktl:Conv_StringToText(table.concat(names, "\n")))
+        end
+    end
     local x = c.halfW + best.tx + (halfDrawing(best) + 8) * k
     if lb.x ~= x or lb.y ~= best.ty or lb.k ~= k then
         lb.x, lb.y, lb.k = x, best.ty, k
@@ -430,7 +569,7 @@ end
 -- gancho antigo pode não valer para a função nova: aí ele é registrado de novo.
 function M.attach(p)
     if hooked then return end
-    local top = {}
+    local top = emptied(topOut)
     wbl:GetAllWidgetsOfClass(p, top, uwClass, true)
     local menuOpen = false
     for _, v in ipairs(top) do
