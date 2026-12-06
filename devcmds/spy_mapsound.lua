@@ -9,9 +9,9 @@
 local MAX = 300
 local MAP = "/Game/Art/UI/Widget/GameMenu/Map/WB_GameMenu_Map.WB_GameMenu_Map_C:"
 
-if _G.OUTFITPINS_SPY_SOUND then
-    for _, h in ipairs(_G.OUTFITPINS_SPY_SOUND) do pcall(UnregisterHook, h[1], h[2], h[3]) end
-    _G.OUTFITPINS_SPY_SOUND = nil
+if _G.COLLECTIBLEPINS_SPY_SOUND then
+    for _, h in ipairs(_G.COLLECTIBLEPINS_SPY_SOUND) do pcall(UnregisterHook, h[1], h[2], h[3]) end
+    _G.COLLECTIBLEPINS_SPY_SOUND = nil
     out("espião de som desligado")
     return
 end
@@ -65,5 +65,5 @@ for _, fn in ipairs(FNS) do
     if ok then hooks[#hooks + 1] = { fn, pre, post } end
     out(short, ok and "ok" or tostring(pre))
 end
-_G.OUTFITPINS_SPY_SOUND = hooks
+_G.COLLECTIBLEPINS_SPY_SOUND = hooks
 out("espião de som ligado: " .. #hooks .. " funções; resultado em out\\spy_sound.txt")

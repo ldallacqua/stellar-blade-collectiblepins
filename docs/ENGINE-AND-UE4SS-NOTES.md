@@ -46,7 +46,7 @@ measuring.
   know its class is loaded**, e.g. the map tick only once `WB_GameMenu_Master_C` is on screen.
 - Hooks cannot practically be unregistered. To hot-reload code behind a hook, register a thin
   wrapper that calls `_G.SOME_FUNCTION`, then swap `_G.SOME_FUNCTION`. `mappins.lua` does this with
-  `_G.OUTFITPINS_MAP_TICK` and `_G.OUTFITPINS_MAP_HOOKED`. The latter holds the address of the
+  `_G.COLLECTIBLEPINS_MAP_TICK` and `_G.COLLECTIBLEPINS_MAP_HOOKED`. The latter holds the address of the
   hooked map Tick UFunction.
 - Unverified: whether this build keys a Blueprint hook by the UFunction pointer or by its name.
   World travel can collect a widget or pawn class and load it again at another address. So
@@ -78,11 +78,11 @@ measuring.
   before travel, including the icon texture cache (`icons.resetWorld`).
 - **This UE4SS build delivers each LoadMap callback only to the first mod that registered
   it** (upstream issue #1142, fixed in Jan 2026 by PR #1143, long after 47477f8).
-  `BPModLoaderMod` (enabled, loaded before OutfitPins) registers `RegisterLoadMapPostHook`,
+  `BPModLoaderMod` (enabled, loaded before CollectiblePins) registers `RegisterLoadMapPostHook`,
   so **our LoadMap post callback never runs**. Our LoadMap pre does run, because no earlier
   mod registers a pre hook. That is why the old guard stayed latched in Terras Áridas
   (`mapLoading=true` after Continue). Do not rely on LoadMap post. Enabling another mod with
-  a LoadMap pre hook before OutfitPins would also silence our pre; `main.lua` then falls back
+  a LoadMap pre hook before CollectiblePins would also silence our pre; `main.lua` then falls back
   to InitGameState pre/post and to noticing the world change in its 1 s loop.
 - Lua hooks available in this build (checked in game, 2026-12-06): LoadMap, InitGameState,
   BeginPlay and EndPlay pre/post, `RegisterHook`, `NotifyOnNewObject`. **No** EngineTick,
@@ -215,7 +215,7 @@ rate limit.
 
 ```lua
 local w = StaticConstructObject(StaticFindObject("/Script/UMG.TextBlock"), hud.WidgetTree,
-                                FName("OutfitPins_Text_<unique>"))
+                                FName("CollectiblePins_Text_<unique>"))
 w.Font.Size = 18             -- set BEFORE adding it to a parent
 w:SetColorAndOpacity({ SpecifiedColor = {R=1,G=1,B=1,A=1}, ColorUseRule = 0 })
 local slot = canvas:AddChildToCanvas(w)       -- CanvasPanelSlot: SetAnchors/SetAlignment/SetPosition/SetSize/SetAutoSize

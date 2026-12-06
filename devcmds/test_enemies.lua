@@ -2,7 +2,7 @@
 -- object: loads fresh copies of savefile.lua, tracker.lua and collect_db.lua from out\test\ and
 -- parses a COPY of a save (default out\test\test.sav; set `testSave` before running for another).
 -- Setup (from the repo root):
---   mkdir MOD\out\test; copy OutfitPins\scripts\{savefile,tracker,collect_db}.lua there;
+--   mkdir MOD\out\test; copy CollectiblePins\scripts\{savefile,tracker,collect_db}.lua there;
 --   copy MOD\out\test-base\StellarBladeSave00_TerrasAridas.sav MOD\out\test\test.sav
 -- Expected with the Terras Áridas checkpoint: the 9 Eidos 7 (DrownedEidosDistrict) enemy markers
 -- whose spawns are in the save are done (LifeState 5); the data drone DED20_E_CharS_175 is not in

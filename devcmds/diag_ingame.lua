@@ -1,5 +1,5 @@
 -- In-game status: is the overlay hook firing, which world, which markers remain and how far.
-out("draws", tostring(_G.OUTFITPINS_DRAWS))
+out("draws", tostring(_G.COLLECTIBLEPINS_DRAWS))
 local hud = FindFirstOf("HUD")
 out("hud", hud and hud:IsValid() and (hud:GetFullName() .. " bShowHUD=" .. tostring(hud.bShowHUD)) or "nil")
 out("world", tostring(current.worldPath), tostring(current.worldAlias))

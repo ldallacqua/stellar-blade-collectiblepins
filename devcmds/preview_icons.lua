@@ -2,7 +2,7 @@
 -- a category colour. Run it again to remove the panel. Widgets are created and removed only inside
 -- the compass tick (shared.pendingJob), never from the dev channel itself. Only textures that
 -- devcmds/probe_icons.lua found loaded are used, so StaticFindObject never misses.
-local ICONS = _G.OUTFITPINS_PREVIEW_LIST or {
+local ICONS = _G.COLLECTIBLEPINS_PREVIEW_LIST or {
     "Item/Scan/scan_can", "Item/Scan/scan_memorystick", "Item/Scan/scan_core", "Item/Scan/scan_exospine",
     "Item/Scan/scan_gear", "Item/Scan/scan_material", "Item/Scan/scan_etc", "Item/Scan/scan_card",
     "Album/Icons/Icon_Document", "Album/Icons/Icon_Memory", "Album/Icons/Icon_Passcode_Owend", "Album/Icons/Icon_Character",
@@ -12,20 +12,20 @@ local ICONS = _G.OUTFITPINS_PREVIEW_LIST or {
 local TINT = { R = 1, G = 0.45, B = 0.78, A = 1 } -- rosa das roupas
 
 shared.pendingJob = function()
-    local old = _G.OUTFITPINS_ICON_PREVIEW
+    local old = _G.COLLECTIBLEPINS_ICON_PREVIEW
     if old and old:IsValid() then
         old:RemoveFromParent()
-        _G.OUTFITPINS_ICON_PREVIEW = nil
+        _G.COLLECTIBLEPINS_ICON_PREVIEW = nil
         log("prévia de ícones removida")
         return
     end
-    local root = _G.OUTFITPINS_UI_ROOT
+    local root = _G.COLLECTIBLEPINS_UI_ROOT
     if not (root and root:IsValid()) then log("prévia de ícones: sem a bússola na tela"); return end
     local tree = root:GetOuter()
     local n = 0
     local function new(cls, name)
         n = n + 1
-        return StaticConstructObject(StaticFindObject("/Script/UMG." .. cls), tree, FName(string.format("OutfitPins_Prev_%s_%d_%d", name, os.time() % 100000, n)))
+        return StaticConstructObject(StaticFindObject("/Script/UMG." .. cls), tree, FName(string.format("CollectiblePins_Prev_%s_%d_%d", name, os.time() % 100000, n)))
     end
     local panel = new("CanvasPanel", "Panel")
     local ps = root:AddChildToCanvas(panel)
@@ -60,7 +60,7 @@ shared.pendingJob = function()
         local ts = panel:AddChildToCanvas(tb)
         ts:SetAutoSize(true); ts:SetPosition({ X = x, Y = y + S + 12 })
     end
-    _G.OUTFITPINS_ICON_PREVIEW = panel
+    _G.COLLECTIBLEPINS_ICON_PREVIEW = panel
     log("prévia de ícones: %d texturas%s", #ICONS - #missing, #missing > 0 and (", faltando: " .. table.concat(missing, " ")) or "")
 end
 out("prévia agendada para o próximo tick da bússola (rode de novo para remover)")

@@ -29,12 +29,12 @@ step("remove old", function()
 end)
 local tb
 step("construct", function()
-    tb = StaticConstructObject(StaticFindObject("/Script/UMG.TextBlock"), hudw.WidgetTree, FName("OutfitPinsText_" .. math.floor(os.clock() * 1000)))
+    tb = StaticConstructObject(StaticFindObject("/Script/UMG.TextBlock"), hudw.WidgetTree, FName("CollectiblePinsText_" .. math.floor(os.clock() * 1000)))
     return tb and tb:IsValid() and tb:GetFullName() or "nil"
 end)
 if not (tb and tb:IsValid()) then return end
 local ktl = StaticFindObject("/Script/Engine.Default__KismetTextLibrary")
-step("text", function() tb:SetText(ktl:Conv_StringToText("OutfitPins: teste na tela - Paixão Vermelha  123 m")); return "ok" end)
+step("text", function() tb:SetText(ktl:Conv_StringToText("CollectiblePins: teste na tela - Paixão Vermelha  123 m")); return "ok" end)
 step("color", function() tb:SetColorAndOpacity({ SpecifiedColor = { R = 1, G = 0.55, B = 0.82, A = 1 }, ColorUseRule = 0 }); return "ok" end)
 step("shadow", function() tb:SetShadowOffset({ X = 2, Y = 2 }); tb:SetShadowColorAndOpacity({ R = 0, G = 0, B = 0, A = 0.9 }); return "ok" end)
 step("font", function() local f = tb.Font; f.Size = 22; tb:SetFont(f); return tb.Font.Size end)

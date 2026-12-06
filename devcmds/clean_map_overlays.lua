@@ -28,6 +28,6 @@ local removed = 0
 for i = cnt - 1, 0, -1 do
     if removed >= 9000 then break end
     local w = host:GetChildAt(i)
-    if w and w:IsValid() and w:GetFName():ToString():find("^OutfitPins") then host:RemoveChildAt(i); removed = removed + 1 else break end
+    if w and w:IsValid() and w:GetFName():ToString():find("^CollectiblePins") then host:RemoveChildAt(i); removed = removed + 1 else break end
 end
 out("count", cnt, "removed", removed, "left", host:GetChildrenCount(), string.format("ms %.0f", (os.clock() - t0) * 1000))

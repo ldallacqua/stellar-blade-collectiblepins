@@ -6,7 +6,7 @@
 shared.pendingJob = function()
     local lines = {}
     local function add(...) lines[#lines + 1] = table.concat({ ... }, "\t") end
-    local root = _G.OUTFITPINS_UI_ROOT
+    local root = _G.COLLECTIBLEPINS_UI_ROOT
     if not (root and root:IsValid()) then add("no compass root"); writeFile("hud_fonts.txt", table.concat(lines, "\n") .. "\n"); return end
     local top = root:GetParent()
     local seen, n = 0, 0

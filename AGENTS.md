@@ -6,7 +6,7 @@ Cursor, Windsurf, local models…). Tool-specific files (`CLAUDE.md`, `GEMINI.md
 
 ## 1. What this project is
 
-**OutfitPins** is a UE4SS Lua mod for **Stellar Blade (PC, Steam, Unreal Engine 4.26)**. It shows,
+**CollectiblePins** (called OutfitPins until 2026-12-06) is a UE4SS Lua mod for **Stellar Blade (PC, Steam, Unreal Engine 4.26)**. It shows,
 inside the game, where the collectibles you have *not yet* collected are, so the player does not
 have to alt-tab to a web guide:
 
@@ -53,7 +53,7 @@ work stopped and what to do next.**
    `%LOCALAPPDATA%`, `<SteamID64>`, `<SteamLibrary>`.
 3. **No game assets in the repo.** Raw dumps of the game's DataTables, string tables, pak listings
    and harvested level data live in `data/raw/`, which is **git-ignored**. Only small derived data
-   needed by the mod (`OutfitPins/scripts/*_db.lua`) and by tools (`data/*.json`) is committed.
+   needed by the mod (`CollectiblePins/scripts/*_db.lua`) and by tools (`data/*.json`) is committed.
 4. **No "unlock everything" features.** The user unlocks items gradually on purpose.
 5. **Do not download/run untrusted files** without asking the user.
 6. **Ask before killing or restarting the game** (unsaved progress). Launching it is fine.
@@ -63,7 +63,7 @@ work stopped and what to do next.**
 ## 4. Repo map
 
 ```
-OutfitPins/scripts/      the mod (copy into <game>/…/ue4ss/Mods/OutfitPins/scripts/)
+CollectiblePins/scripts/      the mod (copy into <game>/…/ue4ss/Mods/CollectiblePins/scripts/)
   main.lua               entry: world detection, save-read timing, keys F6/F7, dev channel
   tracker.lua            what is collected (save in memory + live hooks + out/collected.txt)
   ui.lua                 compass bar inside the game HUD
@@ -81,10 +81,10 @@ docs/                    all knowledge
 
 ## 5. How to work (quick)
 
-- Edit Lua in `OutfitPins/scripts/`, deploy with `tools/deploy.ps1` (copies to the game folder).
-- With `Mods/OutfitPins/out/dev.txt` present, any `out/cmd.lua` you write is executed inside the
+- Edit Lua in `CollectiblePins/scripts/`, deploy with `tools/deploy.ps1` (copies to the game folder).
+- With `Mods/CollectiblePins/out/dev.txt` present, any `out/cmd.lua` you write is executed inside the
   game thread within ~1 s and its output goes to `out/cmd_result.txt` (see DEV-WORKFLOW).
-- Game log: `<game>/SB/Binaries/Win64/ue4ss/UE4SS.log` (mod lines start with `[OutfitPins]`).
+- Game log: `<game>/SB/Binaries/Win64/ue4ss/UE4SS.log` (mod lines start with `[CollectiblePins]`).
 - Rebuild the database: `node tools/build-collect-db.js` (needs `data/raw/`, see DATA-PIPELINE).
 - There are no automated tests; verification is in-game (log + screenshots of the game window via
   `tools/debug/capwin.ps1`).
