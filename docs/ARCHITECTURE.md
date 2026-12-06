@@ -227,9 +227,9 @@ loaded in a world (ENGINE notes §8).
   - Between full updates, only the scale changes, during the zoom animation.
   - **Name on hover only** (user request, 2026-12-06: too much text on screen): one label
     (`TextBlock`, 26 pt, shadow) in its own Overlay added after the pins, so it is on top. Every
-    tick, `hover()` compares `map.PointerPosition` with each pin's screen position, from
-    `ScaleBox_Marker.RenderTransform` (MAP-WIDGET)
-    within `HOVER_SLACK` (1.25) × half the drawing. The nearest pin gets the label; with several
+    tick, `hover()` compares `map.PointerPosition` with each pin's translation in their shared
+    coordinate space (MAP-WIDGET). The radius is `HOVER_SLACK` (1.25) × half the drawing,
+    divided by the current zoom. The nearest pin gets the label; with several
     pins on the spot, the names of up to `HOVER_MAX_NAMES` (4), one per line.
   - **Legend:** a title `"Faltam aqui: N  (+M indisponíveis)"` and one row (icon + `"<word>  N"`)
     per category present on the page, in `CAT_ORDER`.

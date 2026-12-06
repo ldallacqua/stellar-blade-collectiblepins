@@ -51,10 +51,13 @@ boxes. These are baseline observations.
   the save confirms it. Nine checks with simulated actors passed in the game's Lua runtime.
   Verified after restarting with the 00:48 test base: Fada vanished from the compass immediately,
   and the mod logged Can_003 as picked live before the save watcher reported a new write.
-- Still to test: the actual opening of `132` once the quest supplies the code, and
-  a fresh opening of equipment box `048` with the new build. Check map hover at
-  zoom 1.5 and 2.5 when the user is ready, followed
-  by bosses/elites and Tumblers, and lastly the map hover sound.
+- Equipment box `048` passed the fresh opening test. The trace saw `Close → Open` while
+  the actor was valid and 1.3 m away. The player saw the marker vanish while the reward
+  notification was still visible. The actual opening of `132` is pending the quest code.
+- Map hover initially worked only at zoom 1. `WB_Map_Pointer` and our pins share their
+  parent and coordinate space. The new hit test compares those local positions directly.
+  Hot-loaded and confirmed by the player at all three zoom levels. Next are bosses/elites
+  and Tumblers, and lastly the map hover sound.
 - The user decided to start a new playthrough. The repeatable 00:48 test base is
   now stored as `Mods/OutfitPins/out/test-base/StellarBladeSave00_0048.sav`, outside
   the game's rolling backup folder. Two surviving copies of the base matched byte
@@ -107,9 +110,8 @@ boxes. These are baseline observations.
           was wrong (now the save's state is the baseline, and the reindex runs every 5 s).
           If boxes still fail, log every `StateTagName` change of nearby boxes (any distance)
           to see what a box goes through when opened.
-        - Hover names on the map work at zoom 1, but after a zoom change they followed the old
-          positions. Fixed (formula from `ScaleBox_Marker.RenderTransform`, MAP-WIDGET) and
-          hot-loaded, **not yet re-tested**.
+        - The first map hover fix still worked only at zoom 1. The corrected local-coordinate
+          comparison is now deployed and verified at all three zoom levels (MAP-WIDGET).
         - Third round (after the hot-loaded fixes), user report and what the log/tracker showed:
           - "a lata que eu peguei ainda tá mostrando, a fada": the can is `Xion_10_EnvS_103`
             (`Can_003`). Right after, the tracker had `Can_003` owned and `isDone = true`, so

@@ -48,17 +48,14 @@ The mod adds its own `Overlay` to `Overlay_70` (the parent of `Overlay_Active`),
 
 - The map draws its own pointer, `WB_Map_Pointer` (`/Game/Art/UI/Widget/GameMenu/Map/WB_Map_Pointer.WB_Map_Pointer_C`),
   a crosshair with a tooltip panel (`CanvasPanel_Detail`). Its render translation equals the
-  map's `PointerPosition` (Vector2D): **0 = screen center, 4K units**.
-- Screen position (same space) of a point `(tx, ty)` of the icon container:
-  `T + S * boxScale * (tx, ty)`, where T and S are the render translation and scale of
-  `ScaleBox_Marker` (read `map.ScaleBox_Marker.RenderTransform` each tick). `boxScale` is the
-  ScaleBox fitting the 3640×2048 container into 3840×2160: `min(1920/halfW, 1080/halfH)` ≈
-  1.055, checked against a screenshot at zoom 1 (six outfit icons, within ~1 %).
-  - Using `CurrentPosX/Y` and `CurrentSize` instead matched only at zoom 1: after a zoom change
-    the user saw the hover stick to the old icon positions. **The RenderTransform version is
-    deployed but not yet checked in game at zoom 1.5 / 2.5.** If it is still off, log
-    `RenderTransform`, `CurrentPos`, `CurrentSize` and `PointerPosition` while hovering one of
-    our pins at each zoom, and fit the formula.
+  map's `PointerPosition` (Vector2D), relative to the center of `Overlay_70`.
+- The pointer and the mod's icon overlay are children of `Overlay_70`. Both inherit
+  pan and zoom from `ScaleBox_Marker`. The hover compares `PointerPosition` directly
+  with the pin's `(tx, ty)`. The hit radius in those local coordinates is divided by
+  `CurrentSize`, so it follows the icon's visible size.
+- The previous screen-space projection found icons in screenshots, but compared those screen
+  coordinates with the pointer's local coordinates. It only appeared to work at minimum zoom.
+  Checked the shared parent in the game and verified hover at zoom 1, 1.5 and 2.5.
 - Map BP functions seen (`devcmds/probe_map_hover.lua`): `IconHover()` and `IconUnHover()`
   (no parameters), `IconHoveredEvent`, `IconUnhoveredEvent`, `PlayMoveSound`/`StopMoveSound`,
   `SyncPointerWithCursor`, `CursorOn`/`CursorOff`. Properties: `IsIconHovered`, `IsCursorOn`,

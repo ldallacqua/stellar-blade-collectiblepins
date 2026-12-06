@@ -118,15 +118,14 @@ local function build(map, host)
     tb:SetRenderTransformPivot({ X = 0, Y = 0.5 }) -- a escala de zoom encolhe a partir da esquerda
     -- O container tem o tamanho da imagem Image_ForSizeDummy; o centro dele é a origem das
     -- posições. O nome fica alinhado à esquerda (a largura do texto não é conhecida), então
-    -- precisa da metade da largura do container. O ScaleBox encaixa o container (3640×2048) na
-    -- tela de 4K (3840×2160): boxScale ~1,055, conferido em screenshot.
-    local halfW, halfH = 1820, 1024
+    -- precisa da metade da largura do container.
+    local halfW = 1820
     pcall(function()
-        local sz = map.Image_ForSizeDummy.Brush.ImageSize
-        if sz.X and sz.X > 0 and sz.Y and sz.Y > 0 then halfW, halfH = sz.X / 2, sz.Y / 2 end
+        local width = map.Image_ForSizeDummy.Brush.ImageSize.X
+        if width and width > 0 then halfW = width / 2 end
     end)
     c = { map = map, addr = map:GetAddress(), ov = ov, pins = {}, alias = nil, halfW = halfW, legend = nil,
-        label = { w = tb, shown = false }, boxScale = math.min(1920 / halfW, 1080 / halfH) }
+        label = { w = tb, shown = false } }
 end
 
 -- Legenda: um texto de título e uma linha (losango + texto) por categoria presente, presos à
@@ -304,32 +303,25 @@ local function place(pin, tx, ty, k, text, cat)
     end
 end
 
--- Metade do desenho do pino na tela (unidades de 4K): os pinos mantêm o tamanho com o zoom.
-local function halfOnScreen(pin)
-    if pin.iconic then return ICON_SIZE * state.icons.VISIBLE * 0.5 * c.boxScale end
-    return PIN_SIZE * 0.7 * (SMALL[pin.cat] or 1) * c.boxScale
+-- Metade do desenho antes da escala inversa aplicada a cada pino.
+local function halfDrawing(pin)
+    if pin.iconic then return ICON_SIZE * state.icons.VISIBLE * 0.5 end
+    return PIN_SIZE * 0.7 * (SMALL[pin.cat] or 1)
 end
 
--- Nome do ícone sob o ponteiro. PointerPosition é a translação do ponteiro do mapa (0 = centro
--- da tela, unidades de 4K; confere com o ponteiro, espião de 2026-12-06). Um ponto (tx, ty) do
--- container vai para a tela em T + S * boxScale * (tx, ty), com T e S a translação e a escala
--- de render de ScaleBox_Marker (ler a transformação real: CurrentPosX/Y só batia no zoom 1).
-local function hover(map, size, k)
+-- PointerPosition e os pinos têm a mesma origem: o centro de Overlay_70. O ponteiro, como
+-- os pinos, já herda o arraste e o zoom de ScaleBox_Marker. Só o raio de detecção encolhe
+-- em coordenadas locais com o zoom, junto com o desenho do pino.
+local function hover(map, k)
     local lb = c.label
     local px, py
     pcall(function() local v = map.PointerPosition; px, py = v.X, v.Y end)
     local hits = {}
     if px then
-        local panX, panY, sc = map.CurrentPosX or 0, map.CurrentPosY or 0, size or 1
-        pcall(function()
-            local r = map.ScaleBox_Marker.RenderTransform
-            panX, panY, sc = r.Translation.X, r.Translation.Y, r.Scale.X
-        end)
-        local f = sc * c.boxScale
         for _, pin in ipairs(c.pins) do
             if pin.shown and pin.tx then
-                local dx, dy = panX + f * pin.tx - px, panY + f * pin.ty - py
-                local r = halfOnScreen(pin) * HOVER_SLACK
+                local dx, dy = pin.tx - px, pin.ty - py
+                local r = halfDrawing(pin) * k * HOVER_SLACK
                 local d2 = dx * dx + dy * dy
                 if d2 <= r * r then hits[#hits + 1] = { pin = pin, d2 = d2 } end
             end
@@ -346,7 +338,7 @@ local function hover(map, size, k)
     if #hits > HOVER_MAX_NAMES then names[#names + 1] = string.format("(+%d)", #hits - HOVER_MAX_NAMES) end
     local text = table.concat(names, "\n")
     if lb.text ~= text then lb.text = text; lb.w:SetText(state.ktl:Conv_StringToText(text)) end
-    local x = c.halfW + best.tx + (halfOnScreen(best) / c.boxScale + 8) * k
+    local x = c.halfW + best.tx + (halfDrawing(best) + 8) * k
     if lb.x ~= x or lb.y ~= best.ty or lb.k ~= k then
         lb.x, lb.y, lb.k = x, best.ty, k
         lb.w:SetRenderTranslation({ X = x, Y = best.ty })
@@ -382,7 +374,7 @@ local function update(map)
         for _, pin in ipairs(c.pins) do
             if pin.shown and pin.tx and pin.k ~= k then place(pin, pin.tx, pin.ty, k, pin.name, pin.cat) end
         end
-        hover(map, size, k)
+        hover(map, k)
         return
     end
     lastFull = now
@@ -411,7 +403,7 @@ local function update(map)
         end
     end
     for i = n + 1, #c.pins do show(c.pins[i], false) end
-    hover(map, size, k)
+    hover(map, k)
     if state.color and state.word then updateLegend(counts, n, blocked) end
 end
 
