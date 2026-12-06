@@ -1,17 +1,19 @@
-# OutfitPins — Stellar Blade (PC) collectible tracker mod
+# CollectiblePins — Stellar Blade (PC) collectible tracker mod
 
 UE4SS Lua mod that shows **where the collectibles you still don't have are**, inside the game:
+outfits, cans, memory sticks, documents, passcodes, gear, exospines, cores, drone and tumbler
+modules (including those carried by enemies), photo challenges, supply boxes and chests.
 
 - **Compass bar** on top of the HUD: the nearest uncollected items, with direction and distance.
-- **Pins on the game's world map** (menu → Mapa): a diamond at the exact spot plus the item name.
-  They follow drag and zoom.
-- Markers **vanish once collected**. The mod reads the game's save in memory and hooks item and
-  world-object events live.
+- **Pins on the game's world map** (menu → Mapa), with the game's own icons, a legend with what is
+  left per region, and the item name on hover. They follow drag and zoom.
+- Markers **vanish once collected**. The mod reads the game's save file and notices pickups live.
 - **F6** shows/hides everything. **F7** logs your position to `out/positions.txt`.
 
-> **Status:** works for outfits (`outfit_db.lua`). Support for every collectible type is in
-> progress: the database is generated (`collect_db.lua`) but not yet wired in.
-> See [`docs/HANDOFF.md`](docs/HANDOFF.md).
+> The mod was called **OutfitPins** until 2026-12-06, when it only showed outfits. To upgrade,
+> rename `ue4ss\Mods\OutfitPins` to `ue4ss\Mods\CollectiblePins` (keep its `out\` folder) and change
+> the `OutfitPins : 1` line in `mods.txt` (and the entry in `mods.json`, if present).
+> Status and next steps: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 **PT-BR:** Mod para Stellar Blade no PC. Mostra no próprio jogo onde estão os colecionáveis que você
 ainda não pegou: bússola no topo da tela e pins no mapa do jogo. Cada marcador some quando você pega
@@ -21,10 +23,10 @@ o item. F6 liga/desliga.
 
 1. Install UE4SS for Stellar Blade. This project was developed with **UE4SS v3.0.1 Beta #0
    (Git SHA 47477f8)** in `<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\`.
-2. Copy `OutfitPins/` to `...\Win64\ue4ss\Mods\OutfitPins\`. The mod needs `scripts\` and an empty
+2. Copy `CollectiblePins/` to `...\Win64\ue4ss\Mods\CollectiblePins\`. The mod needs `scripts\` and an empty
    `out\` folder.
-3. Add `OutfitPins : 1` to `...\ue4ss\Mods\mods.txt`.
-4. Start the game. The log is `...\ue4ss\UE4SS.log` and the mod's lines start with `[OutfitPins]`.
+3. Add `CollectiblePins : 1` to `...\ue4ss\Mods\mods.txt`.
+4. Start the game. The log is `...\ue4ss\UE4SS.log` and the mod's lines start with `[CollectiblePins]`.
 
 ## For developers / AI agents
 

@@ -1,4 +1,4 @@
--- OutfitPins live: percebe na hora quando você pega ou abre um colecionável, lendo o estado atual
+-- CollectiblePins live: percebe na hora quando você pega ou abre um colecionável, lendo o estado atual
 -- (StateTagName) dos objetos do mundo (SBZoneEnvActor) dos marcadores perto de você.
 --
 -- Por que assim: os ganchos nas funções de rede do jogo (ServerRequest_ZoneEnvChangeState,

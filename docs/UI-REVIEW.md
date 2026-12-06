@@ -1,6 +1,6 @@
 # UI review: compass, map legend and map labels
 
-Design review of the mod's in-game UI (HUD compass in `OutfitPins/scripts/ui.lua`, map additions in
+Design review of the mod's in-game UI (HUD compass in `CollectiblePins/scripts/ui.lua`, map additions in
 `mappins.lua`, category data in `labels.lua` / `icons.lua`). It was written as proposals, before any
 code changed; what has been implemented since is in "Implementation status" below.
 

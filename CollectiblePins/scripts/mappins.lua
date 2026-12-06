@@ -1,4 +1,4 @@
--- OutfitPins mappins: marcadores no mapa do jogo (menu > Mapa) nos colecionáveis que faltam no
+-- CollectiblePins mappins: marcadores no mapa do jogo (menu > Mapa) nos colecionáveis que faltam no
 -- mundo atual: o ícone do próprio jogo para a categoria (icons.lua), na cor da categoria
 -- (labels.lua), só o ícone, todos do mesmo tamanho visível (icons.scale). O nome aparece só no
 -- ícone sob o ponteiro do mapa (pedido do usuário: texto demais na tela); com vários ícones no
@@ -73,7 +73,7 @@ local function iconsOn() return state.icons ~= nil and state.icons.ready() end
 
 local function construct(path, outer, name)
     uid = uid + 1
-    return StaticConstructObject(StaticFindObject(path), outer, FName(string.format("OutfitPins_Map%s_%d_%d", name, os.time() % 100000, uid)))
+    return StaticConstructObject(StaticFindObject(path), outer, FName(string.format("CollectiblePins_Map%s_%d_%d", name, os.time() % 100000, uid)))
 end
 
 -- Fontes do jogo, procuradas uma vez (o caminho existe: são as do menu).
@@ -191,7 +191,7 @@ local function buildTip(tree, lov)
 end
 
 local function build(map, host)
-    removeStale(host, "OutfitPins_Map")
+    removeStale(host, "CollectiblePins_Map")
     local ov = construct("/Script/UMG.Overlay", map.WidgetTree, "Root")
     ov:SetVisibility(3)
     local slot = host:AddChildToOverlay(ov)
@@ -230,7 +230,7 @@ local function buildLegend()
     local cls = ""
     pcall(function() cls = root:GetClass():GetFName():ToString() end)
     if cls ~= "CanvasPanel" then log("pins do mapa: raiz do mapa é %s, legenda desligada", cls); return end
-    removeStale(root, "OutfitPins_MapLegend")
+    removeStale(root, "CollectiblePins_MapLegend")
     local tree = c.map.WidgetTree
     -- alignX: 0 = o ponto é a borda esquerda, 1 = a direita. O y é sempre o centro.
     local function onCanvas(w, alignX, size)
@@ -581,11 +581,11 @@ function M.attach(p)
     local fn = StaticFindObject(MAP_TICK)
     if not (fn and fn:IsValid()) then log("pins do mapa: Tick do mapa não encontrado") return end
     local addr = fn:GetAddress()
-    local prev = _G.OUTFITPINS_MAP_HOOKED -- endereço da função com gancho (true: cópia antiga, sem endereço)
-    if prev == addr or prev == true then _G.OUTFITPINS_MAP_HOOKED = addr; return end
+    local prev = _G.COLLECTIBLEPINS_MAP_HOOKED -- endereço da função com gancho (true: cópia antiga, sem endereço)
+    if prev == addr or prev == true then _G.COLLECTIBLEPINS_MAP_HOOKED = addr; return end
     -- O gancho chama a versão instalada mais recente (troca a quente pelo canal de dev).
-    RegisterHook(MAP_TICK, function(ctx) local f = _G.OUTFITPINS_MAP_TICK; if f then f(ctx) end end)
-    _G.OUTFITPINS_MAP_HOOKED = addr
+    RegisterHook(MAP_TICK, function(ctx) local f = _G.COLLECTIBLEPINS_MAP_TICK; if f then f(ctx) end end)
+    _G.COLLECTIBLEPINS_MAP_HOOKED = addr
     if prev then log("pins do mapa: o Tick do mapa mudou de endereço com a troca; gancho registrado de novo")
     else log("pins do mapa: ligados") end
 end
@@ -597,7 +597,7 @@ end
 
 function M.install(sharedState)
     state = sharedState
-    _G.OUTFITPINS_MAP_TICK = onTick
+    _G.COLLECTIBLEPINS_MAP_TICK = onTick
     wbl = StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary")
     uwClass = StaticFindObject("/Script/UMG.UserWidget")
     GS = StaticFindObject("/Script/Engine.Default__GameplayStatics")

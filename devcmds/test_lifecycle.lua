@@ -2,7 +2,7 @@
 -- Touches no game object and registers no hook: it loads out\test\main.lua (NOT the running
 -- mod) in an isolated environment where every UE4SS function is a fake and any other global
 -- that is not plain Lua raises an error. The world, its clock and the callbacks are simulated.
--- Setup (from the repo root): copy OutfitPins\scripts\*.lua to MOD\out\test\.
+-- Setup (from the repo root): copy CollectiblePins\scripts\*.lua to MOD\out\test\.
 -- Output: OK/FALHOU lines in cmd_result.txt and the simulated log in out\test\lifecycle_log.txt.
 local dir = outDir .. "test\\"
 
@@ -253,18 +253,18 @@ mp.attach(pc)
 check("mapa: sem menu, sem gancho", mapRegs == 0)
 menuOpen = true
 mp.attach(pc)
-check("mapa: gancho no primeiro menu", mapRegs == 1 and fakeG.OUTFITPINS_MAP_HOOKED == 0x10)
+check("mapa: gancho no primeiro menu", mapRegs == 1 and fakeG.COLLECTIBLEPINS_MAP_HOOKED == 0x10)
 mp.attach(pc)
 mp.resetWorld(); mp.attach(pc)
 check("mapa: mesmo endereço depois da troca, sem gancho novo", mapRegs == 1)
 tickAddr = 0x20
 mp.resetWorld(); mp.attach(pc)
-check("mapa: endereço novo, gancho registrado de novo", mapRegs == 2 and fakeG.OUTFITPINS_MAP_HOOKED == 0x20
+check("mapa: endereço novo, gancho registrado de novo", mapRegs == 2 and fakeG.COLLECTIBLEPINS_MAP_HOOKED == 0x20
     and hasLog("mudou de endereço"))
-fakeG.OUTFITPINS_MAP_TICK({}); fakeG.OUTFITPINS_MAP_TICK({})
+fakeG.COLLECTIBLEPINS_MAP_TICK({}); fakeG.COLLECTIBLEPINS_MAP_TICK({})
 check("mapa: dois ganchos no mesmo quadro rodam uma vez", readyCalls == 1)
 clock.t = clock.t + 0.01
-fakeG.OUTFITPINS_MAP_TICK({})
+fakeG.COLLECTIBLEPINS_MAP_TICK({})
 check("mapa: quadro seguinte roda", readyCalls == 2)
 
 writeFile("test\\lifecycle_log.txt", table.concat(logs, ""))

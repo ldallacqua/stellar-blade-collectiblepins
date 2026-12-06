@@ -1,6 +1,6 @@
 -- Diagnóstico temporário de coletas em Xion. Reexecute para encerrar antes do limite de 6 min.
 -- Só lê os campos conhecidos de SBZoneEnvActor. Registra mudanças mesmo fora do raio do live.lua.
-local active = _G.OUTFITPINS_PICKUP_TRACE
+local active = _G.COLLECTIBLEPINS_PICKUP_TRACE
 if active then
     active("encerrado pelo comando")
     out("Rastreio encerrado")
@@ -48,10 +48,10 @@ local clockStart = os.clock()
 
 local function stop(reason)
     stopped = true
-    _G.OUTFITPINS_PICKUP_TRACE = nil
+    _G.COLLECTIBLEPINS_PICKUP_TRACE = nil
     writeFile(file, "# " .. reason .. "\n", "a")
 end
-_G.OUTFITPINS_PICKUP_TRACE = stop
+_G.COLLECTIBLEPINS_PICKUP_TRACE = stop
 
 local function sample()
     if current.worldAlias ~= "Xion" or not pc:IsValid() then

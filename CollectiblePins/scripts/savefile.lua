@@ -1,4 +1,4 @@
--- OutfitPins savefile: lê o arquivo do save do jogo no disco (StellarBladeSave00.sav).
+-- CollectiblePins savefile: lê o arquivo do save do jogo no disco (StellarBladeSave00.sav).
 --
 -- Por que o arquivo e não a memória: o save completo em memória quase nunca está lá quando o
 -- mod olha (depois de "Continuar" só existe um esboço, e as gravações rápidas passam entre duas

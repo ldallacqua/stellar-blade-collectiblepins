@@ -1,4 +1,4 @@
--- OutfitPins: mostra os colecionáveis que você ainda não pegou no mapa atual (roupas, latas,
+-- CollectiblePins: mostra os colecionáveis que você ainda não pegou no mapa atual (roupas, latas,
 -- pen drives, documentos, senhas, exospines, equipamentos, núcleos, módulos, caixas e baús):
 -- uma bússola no topo da tela, com direção e distância, e pins no mapa do jogo.
 --   F6  liga/desliga a bússola e os pins
@@ -6,7 +6,7 @@
 -- Desenvolvimento: se out/dev.txt existir, out/cmd.lua roda na thread do jogo e o
 -- resultado vai para out/cmd_result.txt.
 
-local TAG = "[OutfitPins]"
+local TAG = "[CollectiblePins]"
 local scriptDir = debug.getinfo(1, "S").source:match("^@?(.*[\\/])") or ".\\"
 local outDir = scriptDir .. "..\\out\\"
 

@@ -3,7 +3,7 @@
 Raw data dumped from your own copy of Stellar Blade. It is not committed because it is game data.
 
 The mod's dev commands write these files to the mod's `out/` folder in the game directory
-(`<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\OutfitPins\out\`).
+(`<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64\ue4ss\Mods\CollectiblePins\out\`).
 Copy them here with:
 
 ```powershell

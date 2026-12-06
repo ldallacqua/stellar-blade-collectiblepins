@@ -1,4 +1,4 @@
--- OutfitPins icons: os ícones do próprio jogo para cada categoria (decisão do usuário,
+-- CollectiblePins icons: os ícones do próprio jogo para cada categoria (decisão do usuário,
 -- 2026-12-06: "use os icones do proprio game primeiro"). Só o ícone, sem fundo (pedido do
 -- usuário no mesmo dia), então só texturas de ícone branco sobre transparente (pintadas com a
 -- cor da categoria) ou os pinos azuis do próprio mapa (sem pintar). Os ícones scan_* têm um

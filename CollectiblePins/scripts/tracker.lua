@@ -1,4 +1,4 @@
--- OutfitPins tracker: sabe o que você já pegou, o que está indisponível agora e onde cada
+-- CollectiblePins tracker: sabe o que você já pegou, o que está indisponível agora e onde cada
 -- objeto está de verdade.
 --   * Lê o save: conquistas (Acquire_Item_* = item obtido, Ach_Album_Unlock_* = registro lido:
 --     documento, pen drive, senha), inventário e o estado de cada objeto do mundo (aberto,
