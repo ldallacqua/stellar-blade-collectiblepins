@@ -1,5 +1,70 @@
 # HANDOFF: exactly where work stopped
 
+## Release v1.0.0 (2026-12-06, evening)
+
+Done: the first public release, on GitHub and as a Nexus Mods draft.
+
+| | State |
+|---|---|
+| Repository | Public. History rewritten so every commit uses the noreply address. MIT license. |
+| GitHub release | [v1.0.0](https://github.com/ldallacqua/stellar-blade-collectiblepins/releases/tag/v1.0.0), built and attested by `release.yml` from tag `v1.0.0` (commit `1bbecd5`) |
+| Archive | `CollectiblePins-1.0.0.zip`, SHA-256 `45f63fd7…9765c30`; a local `node tools/package.js` gives the same bytes |
+| Nexus Mods | [mod 4280](https://www.nexusmods.com/stellarblade/mods/4280), **unpublished draft**. Same zip uploaded through the API with MD5. Description, gallery, UE4SS requirement set; virus scan "Safe to use" |
+| Waiting on the user | The OK to click Publish; the Permissions step (empty); optionally the header banner (`header.jpg`, see RELEASING) |
+
+How to cut the next release, the Nexus API steps and their pitfalls: docs/RELEASING.md.
+
+What changed in the mod for 1.0.0:
+- **English texts.** The game's culture is read once per world load
+  (`KismetInternationalizationLibrary:GetCurrentCulture()`): `pt*` → Portuguese, anything else →
+  English. `out/lang.txt` (`en`/`pt`) forces one.
+  - Item, record and enemy names come from the game in both languages (`name_en`, `title_en`,
+    `enemy_en` in `collect_db.lua`, collected by `devcmds/names_collect.lua`).
+  - `devcmds/culture.lua` switches the game and the mod live, for tests and screenshots.
+  - Verified in game: compass ("Document: The Xion #2 · d…", "Remaining: 140", "+15
+    unavailable"), map legend, hover ("Racer's High / Outfit"), and back to Portuguese.
+- The compass name is cut at 26 characters (`NAME_MAX`). At 30 it ran into the distance.
+- `VERSION` in `main.lua`. The load line reads `v1.0.0 carregado: ...`.
+
+### Check against Game8 before the release
+
+Category counts for the three open worlds, Game8's interactive map vs ours (Game8 data stays in
+the scratchpad):
+
+| | Xion G8 / ours | Terras Áridas G8 / ours | Grande Deserto G8 / ours |
+|---|---|---|---|
+| Can (+ NieR "Stellar Tear") | 8 / 8 | 15+8 / 23 | 16+7 / 23 |
+| Memory stick | 5 / 5 | 37 / 37 | 52 / 46 |
+| Document | 30 / 30 | 11 / 13 | 18 / 19 |
+| Outfit | 3 / 9 | 7 / 8 | 5 / 5 |
+| Gear | 2 / 7 | 9 / 12 | 7 / 8 |
+| Body / beta / weapon core | 1 / 0 / 0 vs 0 / 0 / 1 | 2 / 4 / 4 vs 3 / 4 / 4 | 3 / 3 / 3 vs 3 / 3 / 3 |
+| Drone / tumbler module | – | 4 / 1 vs 5 / 1 | 4 / 1 vs 4 / 1 |
+| Exospine | – | 2 / 3 | 2 / 2 |
+| Passcode | 6 / 1 | 8 / 4 | 11 / 5 |
+
+- Where ours is higher, the extra markers are boxes and chests whose best item is in that
+  category. Game8 pins those as chests or not at all.
+- Where Game8 is higher:
+  - Memory sticks, the Xion body core: rewards of side missions with no fixed place.
+  - Passcodes: Game8 also pins where each code is *used*.
+- The position match of the same data is in "Comparison with Game8's map" below.
+
+### What to test in game (v1.0.0)
+
+1. **Install from the release zip**, as a player would:
+   - Close the game and move the current `ue4ss\Mods\CollectiblePins\` aside, keeping `out\`.
+   - Extract `CollectiblePins-1.0.0.zip` into `ue4ss\Mods\` and copy `out\` back.
+   - Start. The log shows `[CollectiblePins] v1.0.0 carregado: ...` and `idioma: pt-BR -> pt`.
+2. **Portuguese** (normal): compass and map as before.
+3. **English**:
+   - Create `out\lang.txt` with `en` and enter a world (Continue or fast travel).
+   - The compass shows "Remaining: N", the legend "REMAINING" and English category words.
+   - Hover shows English item names.
+   - Delete the file to go back to Portuguese.
+4. **Compass names**: long names end in "…" before the distance and never touch it.
+5. **F6** hides and shows everything.
+
 ## Performance pass (2026-12-06, branch perf/measure-and-optimize)
 
 Done and measured in game. The method, tools, every run and what made the difference are in

@@ -122,6 +122,7 @@ Start with [`AGENTS.md`](AGENTS.md). Everything learned so far is in [`docs/`](d
 | [PERFORMANCE](docs/PERFORMANCE.md) | How the mod's cost is measured, and the results |
 | [DEV-WORKFLOW](docs/DEV-WORKFLOW.md) | Deploy, in-game dev channel, screenshots, crash dumps |
 | [HISTORY](docs/HISTORY.md) | Bugs and crashes so far, with root causes |
+| [RELEASING](docs/RELEASING.md) | Cutting a release: package, tag, attestation, Nexus Mods upload |
 
 The game's raw data is **not** in this repo. Regenerate it from your own copy of the game: see
 DATA-PIPELINE.
