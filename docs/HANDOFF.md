@@ -34,6 +34,11 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
        fire, so a pickup showed up only at the next save (HISTORY 19).
      - The investigation crashed the game once (native hooks on engine sound functions,
        HISTORY 20). Never again: ENGINE notes §2.
+  - **Testing setup (2026-12-06, user request):** the save was restored to the test base (the
+    backup of the 00:48 save), so the failed pickups can be repeated on the same items. Repeat
+    this whenever needed: DEV-WORKFLOW, "Repeat tests with the same items". The user's real
+    progress before the restore is in `SaveBackup\*_antes-de-restaurar.*`. Restore it at the end,
+    after asking the user.
   3. **Next steps, in this order** (user, 2026-12-06: "deixa esse do som pra depois ... depois do
      resto que é mais importante"):
      1. Check in game. User test results, 2026-12-06 (second round):
