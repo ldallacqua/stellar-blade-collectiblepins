@@ -163,6 +163,7 @@ end
 -- Consultas ---------------------------------------------------------------------
 
 function M.has(alias) return alias ~= nil and obtained[alias] == true end
+function M.hasAch(ach) return ach ~= nil and achDone[ach] == true end
 
 function M.isDone(m)
     local recs = m.records

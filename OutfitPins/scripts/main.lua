@@ -1,6 +1,7 @@
--- OutfitPins: mostra no topo da tela as roupas e acessórios que você ainda não pegou no
--- mapa atual, com direção e distância, e um rótulo sobre a caixa quando ela está à vista.
---   F6  liga/desliga a bússola de roupas
+-- OutfitPins: mostra os colecionáveis que você ainda não pegou no mapa atual (roupas, latas,
+-- pen drives, documentos, senhas, exospines, equipamentos, núcleos, módulos, caixas e baús):
+-- uma bússola no topo da tela, com direção e distância, e pins no mapa do jogo.
+--   F6  liga/desliga a bússola e os pins
 --   F7  grava sua posição em out/positions.txt (útil para relatar um marcador errado)
 -- Desenvolvimento: se out/dev.txt existir, out/cmd.lua roda na thread do jogo e o
 -- resultado vai para out/cmd_result.txt.
@@ -29,7 +30,17 @@ local function readFile(name)
     return t
 end
 
-local db = dofile(scriptDir .. "outfit_db.lua")
+-- Banco de marcadores: collect_db.lua (todos os colecionáveis, gerado por
+-- tools/build-collect-db.js). Se ele não carregar, volta ao banco antigo só de roupas para o
+-- mod continuar funcionando.
+local dbName = "collect_db.lua"
+local okDb, db = pcall(dofile, scriptDir .. dbName)
+if not (okDb and type(db) == "table" and type(db.markers) == "table") then
+    log("collect_db.lua não carregou (%s); usando outfit_db.lua", tostring(db))
+    dbName = "outfit_db.lua"
+    db = dofile(scriptDir .. dbName)
+end
+local labels = dofile(scriptDir .. "labels.lua")
 local tracker = dofile(scriptDir .. "tracker.lua")
 local ui = dofile(scriptDir .. "ui.lua")
 local mappins = dofile(scriptDir .. "mappins.lua")
@@ -78,37 +89,17 @@ local function getPc()
     return pc
 end
 
--- Nomes ----------------------------------------------------------------------
--- Os nomes vêm prontos no outfit_db.lua (extraídos uma vez da StringTable do jogo, no
--- idioma dele). Nada de chamar funções de texto do jogo durante o jogo.
-
-local function itemName(item)
-    local n = (item.name and item.name ~= "") and item.name or item.alias
-    if item.cat == "Recipe" then n = n:gsub("^[^:]+:%s*", "") end -- "Padrão de Design: X" -> "X"
-    return n
-end
-
-local function markerName(m)
-    local first
-    local extra = 0
-    for _, it in ipairs(m.items) do
-        if not (tracker.has(it.alias) or tracker.has(it.equip)) then
-            if not first then first = it else extra = extra + 1 end
-        end
-    end
-    first = first or m.items[1]
-    local n = itemName(first)
-    if extra > 0 then n = n .. string.format(" (+%d)", extra) end
-    return n
-end
-
--- Estado compartilhado com a bússola ---------------------------------------------
+-- Estado compartilhado com a bússola e os pins -------------------------------------
+-- Nomes e cores por categoria ficam em labels.lua.
 
 local shared = {
     enabled = true,
     maxShown = 4,
     log = log,
-    name = markerName,
+    name = function(m) return labels.name(m, tracker) end,
+    category = labels.category,
+    word = labels.word,
+    color = labels.color,
     isDone = function(m) return tracker.isDone(m) end,
     isBlocked = function(m) return tracker.isOff(m) end,
     currentMarkers = function() return current.worldAlias and byWorld[current.worldAlias] or nil end,
@@ -230,7 +221,7 @@ end)
 
 RegisterKeyBind(Key.F6, function()
     shared.enabled = not shared.enabled
-    log("bússola de roupas: %s", shared.enabled and "ligada" or "desligada")
+    log("bússola e pins: %s", shared.enabled and "ligados" or "desligados")
 end)
 
 RegisterKeyBind(Key.F7, function()
@@ -276,4 +267,4 @@ if readFile("dev.txt") then
     log("modo de desenvolvimento ligado")
 end
 
-log("carregado: %d marcadores em %d mundos", #db.markers, (function() local c = 0 for _ in pairs(byWorld) do c = c + 1 end return c end)())
+log("carregado: %d marcadores em %d mundos (%s)", #db.markers, (function() local c = 0 for _ in pairs(byWorld) do c = c + 1 end return c end)(), dbName)

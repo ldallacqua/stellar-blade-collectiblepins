@@ -1,6 +1,6 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (second session, by Claude: steps 1 and 2 done).
+Last updated: 2026-12-06 (second session, by Claude: steps 1–3 done).
 
 Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
@@ -22,8 +22,9 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
   2. ✅ `tracker.lua` generalized: records, states, disabled objects, reward switches, loose
      pickups. Tested in the game's Lua through the dev channel against the user's save (see
      step 2 below). **Not deployed yet.** The running game still has the session-1 code.
+  3. ✅ `main.lua` loads `collect_db.lua`, with `outfit_db.lua` as a fallback. The new module
+     `labels.lua` holds the names and colours per category; see step 3 below. Not deployed yet.
 - **Not done yet:**
-  3. Wire `collect_db.lua` into `main.lua` in place of `outfit_db.lua`.
   4. Give each category its own color and label in `ui.lua` and `mappins.lua`, and reduce clutter
      on the map.
   5. Test in game.
@@ -178,7 +179,25 @@ Implementation notes:
 - `ServerRequest_ZoneEnvChangeState` gives `(guid, envName, stateTag)`. Look up `envName` in
   `markersById` through all of its names.
 
-### Step 3: `main.lua`
+### Step 3: `main.lua` ✅ DONE (2026-12-06)
+
+What was done:
+- `main.lua`:
+  - loads `collect_db.lua`, falling back to `outfit_db.lua`;
+  - exposes `shared.category/word/color`;
+  - `shared.name` = `labels.name(m, tracker)`;
+  - the F6 and `carregado:` log texts are generic now.
+- Names and colours live in the new `labels.lua`, with the table below and the colours of step 4.
+- **Deviation from the plan:** passcodes show only `"Senha"`, because the record title is the
+  code itself and showing it would spoil it. A corpse with a passcode and a memory stick shows
+  `"Senha + Pen drive: <title>"`.
+- `devcmds/test_labels.lua` loads the modules from `out\test\` in the game's Lua. All 4 files
+  compile; all 696 markers have a name; no `<tag>` or passcode leaks. Xion names were checked
+  by eye.
+- `outfit_db.lua` and `tools/build-db.js` stay until step 5 verifies the new database in game.
+- `ui.lua` still says `"Roupas aqui"` and draws every pin pink. That is step 4.
+
+The original plan follows for reference.
 
 - `dofile(scriptDir .. "collect_db.lua")` instead of `outfit_db.lua`. Keep the old file until the
   new one is verified, then delete `outfit_db.lua` and `tools/build-db.js`.

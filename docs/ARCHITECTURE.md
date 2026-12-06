@@ -1,17 +1,20 @@
 # Architecture of the mod
 
 ```
-main.lua ── dofile ──► outfit_db.lua (→ collect_db.lua)   markers per world
+main.lua ── dofile ──► collect_db.lua (fallback: outfit_db.lua)   markers per world
+   │                    labels.lua     names and colours per category
    │                    tracker.lua    collected state
    │                    ui.lua         compass (HUD)
    │                    mappins.lua    map pins
-   └── shared table: { enabled, maxShown, log, name(m), isDone(m), isBlocked(m),
-                       currentMarkers(), worldPath(), getPc(), ktl, pendingJob }
+   └── shared table: { enabled, maxShown, log, name(m), category(m), word(cat), color(cat),
+                       isDone(m), isBlocked(m), currentMarkers(), worldPath(), getPc(), ktl,
+                       pendingJob }
 ```
 
 ## main.lua
 
-- Loads the database and groups markers by `world`.
+- Loads `collect_db.lua`. If that fails, it loads `outfit_db.lua` so the mod keeps working, and
+  logs it. The `carregado:` line names the database used. Markers are grouped by `world`.
 - Detects the current world on a 1 s `LoopAsync` + `ExecuteInGameThread` loop:
   `PlayerController:GetWorld():GetFullName()` → path → `db.worlds[path]` alias.
 - **PlayerController:** cached. It comes from `RegisterInitGameStatePostHook` +
@@ -36,8 +39,24 @@ main.lua ── dofile ──► outfit_db.lua (→ collect_db.lua)   markers pe
   is loaded, deleted, and run in the game thread with this env:
   `{writeFile, log, db, tracker, ui, shared, current, scriptDir, outDir, getPc, out(...)}` plus
   globals. `out()` lines and errors go to `out/cmd_result.txt`, ending with `-- fim (Ns)`.
-- `markerName(m)`: the first not-yet-owned item name, plus `(+N)`. It must become
-  category-aware (HANDOFF step 3).
+- `shared.name(m)` = `labels.name(m, tracker)`.
+
+## labels.lua
+
+- `CATS[cat] = { word, color }` for the 14 categories (PT-BR word, RGB 0–1). `category(m)`
+  returns `"outfit"` for old `outfit_db` markers, which have no `cat`.
+- `name(m, tracker)`:
+  - Records: `"Pen drive: <title>"` / `"Documento: <title>"`, showing the first unread record
+    plus `(+N)` for the others.
+    - **Passcodes show only `"Senha"`.** The record title is the code itself, and showing it
+      would give the code away before the corpse is found.
+    - A corpse with a passcode and a memory stick: `"Senha + Pen drive: <title>"`.
+  - NieR cans: `"Lata NieR"`. Boxes and chests: the category word.
+  - Item-based markers: the first unique item not yet owned, plus `(+N)`.
+    - `"Padrão de Design: "` is stripped.
+    - Cans get `"Lata: "`.
+    - If there is no name, the category word is used.
+- Tested with `devcmds/test_labels.lua`: every marker has a name, and no tag or passcode leaks.
 
 ## tracker.lua
 
