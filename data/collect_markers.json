@@ -228,7 +228,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_AYL_Memory_01",
-    "title": ""
+    "title": "Matem a Mãe Esfera"
    }
   ],
   "names": [
@@ -255,7 +255,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_AYL_Memory_02",
-    "title": ""
+    "title": "Experimento com Cultivo"
    }
   ],
   "names": [
@@ -282,7 +282,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_AYL_Memory_03",
-    "title": ""
+    "title": "Ataque Detectado"
    }
   ],
   "names": [
@@ -309,7 +309,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_AYL_Memory_04",
-    "title": ""
+    "title": "Produção em Massa"
    }
   ],
   "names": [
@@ -336,13 +336,67 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_AYL_Memory_05",
-    "title": ""
+    "title": "Falha de Quarentena?"
    }
   ],
   "names": [
    "AYL_06_EnvS_013"
   ],
   "cat": "document"
+ },
+ {
+  "id": "AYL_01_E_ItemS_015",
+  "world": "AbyssLab",
+  "env": "Pickup",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_01_E_ItemS_015"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "AYL_04_E_ItemS_023",
+  "world": "AbyssLab",
+  "env": "Pickup",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_04_E_ItemS_023"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
  },
  {
   "id": "AYL_02_EnvS_011",
@@ -373,6 +427,69 @@
    "AYL_02_EnvS_011"
   ],
   "cat": "outfit"
+ },
+ {
+  "id": "AYL_05_E_CharS_012",
+  "world": "AbyssLab",
+  "env": "Enemy",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_05_E_CharS_012"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   2205024012
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "AYL_06_E_CharS_002",
+  "world": "AbyssLab",
+  "env": "Enemy",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "AYL_06_E_CharS_002"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   2206024002
+  ],
+  "ach": "",
+  "enemy": "Sorvedouro",
+  "cat": "weaponcore"
  },
  {
   "id": "ATL_02_EnvS_047",
@@ -540,7 +657,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_03",
-    "title": ""
+    "title": "Você é uma Farsa"
    }
   ],
   "names": [
@@ -567,7 +684,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_02",
-    "title": ""
+    "title": "Sequência de Inicialização"
    }
   ],
   "names": [
@@ -594,7 +711,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_06",
-    "title": ""
+    "title": "Frente de Libertação da Humanidade"
    }
   ],
   "names": [
@@ -621,12 +738,42 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_05",
-    "title": ""
+    "title": "Guia de Procedimento de Segurança"
    }
   ],
   "names": [
    "ATL_01_EnvS_115"
   ],
+  "cat": "document"
+ },
+ {
+  "id": "ATL_02_E_CharS_029",
+  "world": "AltesLab",
+  "env": "Enemy",
+  "x": -10389,
+  "y": 18403,
+  "z": -8439,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_04",
+    "title": "Promoção da Companhia Eidos"
+   }
+  ],
+  "names": [
+   "ATL_02_E_CharS_029"
+  ],
+  "items": [],
+  "npcs": [
+   1902024029
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "document"
  },
  {
@@ -648,13 +795,67 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ATL_Memory_01",
-    "title": ""
+    "title": "Informações de Visitante"
    }
   ],
   "names": [
    "ATL_02_EnvS_040"
   ],
   "cat": "document"
+ },
+ {
+  "id": "ATL_02_E_ItemS_003",
+  "world": "AltesLab",
+  "env": "Pickup",
+  "x": -9602,
+  "y": 14201,
+  "z": -8457,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_02_E_ItemS_003"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "ATL_03_E_ItemS_005",
+  "world": "AltesLab",
+  "env": "Pickup",
+  "x": -12182,
+  "y": 4904,
+  "z": -30846,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_03_E_ItemS_005"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
  },
  {
   "id": "ATL_03_EnvS_089",
@@ -675,13 +876,107 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_ATL_Passcode_01",
-    "title": ""
+    "title": "μηλαμη"
    }
   ],
   "names": [
    "ATL_03_EnvS_089"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "ATL_03_E_CharS_029",
+  "world": "AltesLab",
+  "env": "Enemy",
+  "x": -11935,
+  "y": -3709,
+  "z": -32594,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_03_E_CharS_029"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1903024029
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ATL_03_E_CharS_014",
+  "world": "AltesLab",
+  "env": "Enemy",
+  "x": -11916,
+  "y": -6419,
+  "z": -30821,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ATL_03_E_CharS_014"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1903024014
+  ],
+  "ach": "",
+  "enemy": "Sorvedouro",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "SD_10_E_CharS_026",
+  "world": "Beach",
+  "env": "Enemy",
+  "x": null,
+  "y": null,
+  "z": null,
+  "init": "",
+  "cats": [
+   "weaponcore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SD_10_E_CharS_026"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1710024026
+  ],
+  "ach": "",
+  "enemy": "Brutamontes",
+  "cat": "weaponcore"
  },
  {
   "id": "DED40_EnvS_005",
@@ -1167,6 +1462,36 @@
   "cat": "chest"
  },
  {
+  "id": "DED40_E_CharS_151",
+  "world": "DEDA",
+  "env": "Enemy",
+  "x": -34132,
+  "y": -81331,
+  "z": 11940,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_11",
+    "title": "Eidos 9, Sobre Você e a Mãe"
+   }
+  ],
+  "names": [
+   "DED40_E_CharS_151"
+  ],
+  "items": [],
+  "npcs": [
+   2140024151
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "DED40_EnvS_131",
   "world": "DEDA",
   "env": "Env_EnvState_CallPuzzle",
@@ -1185,7 +1510,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_12",
-    "title": ""
+    "title": "O que você escolherá?"
    }
   ],
   "names": [
@@ -1212,7 +1537,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_13",
-    "title": ""
+    "title": "Passagem para os Céus"
    }
   ],
   "names": [
@@ -1239,13 +1564,67 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_14",
-    "title": ""
+    "title": "Livro de Citações 2"
    }
   ],
   "names": [
    "DED40_EnvS_133"
   ],
   "cat": "document"
+ },
+ {
+  "id": "DED40_E_ItemS_039",
+  "world": "DEDA",
+  "env": "Pickup",
+  "x": -19568,
+  "y": -97087,
+  "z": 13780,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_ItemS_039"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "DED40_E_ItemS_057",
+  "world": "DEDA",
+  "env": "Pickup",
+  "x": -23072,
+  "y": -73318,
+  "z": 12000,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_ItemS_057"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
  },
  {
   "id": "DED40_EnvS_143",
@@ -1265,7 +1644,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Continuação de Combate"
    }
   ],
   "states": [
@@ -1296,7 +1675,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_01",
-    "title": ""
+    "title": "Memória do Legionário 158"
    }
   ],
   "names": [
@@ -1323,7 +1702,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_02",
-    "title": ""
+    "title": "Relatório do Legionário 196"
    }
   ],
   "names": [
@@ -1350,7 +1729,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_03",
-    "title": ""
+    "title": "Memória do Legionário 192"
    }
   ],
   "names": [
@@ -1377,7 +1756,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_04",
-    "title": ""
+    "title": "Lembrança do Legionário 292"
    }
   ],
   "names": [
@@ -1404,7 +1783,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_05",
-    "title": ""
+    "title": "Resignação do Legionário 230"
    }
   ],
   "names": [
@@ -1431,7 +1810,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_09",
-    "title": ""
+    "title": "Pedido do Legionário 207"
    }
   ],
   "names": [
@@ -1458,7 +1837,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED40_Memory_10",
-    "title": ""
+    "title": "Memória do Legionário 282"
    }
   ],
   "names": [
@@ -1569,6 +1948,66 @@
    "DED40_EnvS_135"
   ],
   "cat": "outfit"
+ },
+ {
+  "id": "DED40_E_CharS_055",
+  "world": "DEDA",
+  "env": "Enemy",
+  "x": -49846,
+  "y": -107129,
+  "z": 17609,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_CharS_055"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_DEDA_M_GrubShooterElite_01",
+  "enemy": "Corruptor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "DED40_E_CharS_056",
+  "world": "DEDA",
+  "env": "Enemy",
+  "x": -48729,
+  "y": -106989,
+  "z": 17613,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED40_E_CharS_056"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_DEDA_M_GrubDashWithBoss_01",
+  "enemy": "",
+  "cat": "weaponcore"
  },
  {
   "id": "DEDN_10_EnvS_004",
@@ -1859,7 +2298,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -1887,7 +2326,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -1915,7 +2354,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -1943,7 +2382,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -1971,7 +2410,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -1999,7 +2438,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -2027,7 +2466,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -2055,7 +2494,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -2083,7 +2522,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -2111,7 +2550,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -2643,7 +3082,7 @@
     "alias": "Can_025",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Elixir Cenoura"
    }
   ],
   "states": [],
@@ -2669,7 +3108,7 @@
     "alias": "Can_033",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Explosão Potencial"
    }
   ],
   "states": [],
@@ -2683,9 +3122,9 @@
   "id": "DED20_EnvS_248",
   "world": "DrownedEidosDistrict",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": 35020,
+  "y": -11677,
+  "z": 16558,
   "init": "Off",
   "cats": [
    "can"
@@ -2695,7 +3134,7 @@
     "alias": "Can_001",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Cryo Original"
    }
   ],
   "states": [],
@@ -2703,6 +3142,7 @@
   "names": [
    "DED20_EnvS_248"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -2871,7 +3311,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_07",
-    "title": ""
+    "title": "Memorando"
    }
   ],
   "names": [
@@ -2898,7 +3338,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_08",
-    "title": ""
+    "title": "As Palavras do Devoto Felix"
    }
   ],
   "names": [
@@ -2925,7 +3365,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_09",
-    "title": ""
+    "title": "Corações de Plástico, Vol. 3"
    }
   ],
   "names": [
@@ -2952,7 +3392,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED00_Memory_01",
-    "title": ""
+    "title": "A VERDADE, Artigo 3"
    }
   ],
   "names": [
@@ -2979,7 +3419,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_14",
-    "title": ""
+    "title": ": : : ALERTA : : :"
    }
   ],
   "names": [
@@ -3006,7 +3446,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_13",
-    "title": ""
+    "title": "Diário de Sobrevivência"
    }
   ],
   "names": [
@@ -3033,13 +3473,102 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_19",
-    "title": ""
+    "title": "Livro da Fé e Sabedoria 2:3-6"
    }
   ],
   "names": [
    "DED20_EnvS_236"
   ],
   "cat": "document"
+ },
+ {
+  "id": "DED10_E_CharS_145",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 27142,
+  "y": -47457,
+  "z": 13860,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED10_E_CharS_145"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1110024145
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "DED20_E_ItemS_040",
+  "world": "DrownedEidosDistrict",
+  "env": "Pickup",
+  "x": 14673,
+  "y": -8529,
+  "z": 19890,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_ItemS_040"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "DED30_E_CharS_031",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": -4878,
+  "y": -25994,
+  "z": 17790,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED30_E_CharS_031"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1130024031
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "DED10_EnvS_018",
@@ -3059,7 +3588,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Cadeia"
    }
   ],
   "states": [
@@ -3089,7 +3618,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Proteção"
    }
   ],
   "states": [
@@ -3119,7 +3648,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Granadeira"
    }
   ],
   "states": [
@@ -3149,7 +3678,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Dano Fixo"
    }
   ],
   "states": [
@@ -3179,7 +3708,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento de Ataque em Seq."
    }
   ],
   "states": [
@@ -3209,7 +3738,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento Beta"
    }
   ],
   "states": [
@@ -3239,7 +3768,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aumento de Velocidade"
    }
   ],
   "states": [
@@ -3270,7 +3799,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_10",
-    "title": ""
+    "title": "Súplica aos Céus"
    }
   ],
   "names": [
@@ -3297,7 +3826,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_02",
-    "title": ""
+    "title": "Testemunho de Louis"
    }
   ],
   "names": [
@@ -3324,7 +3853,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_03",
-    "title": ""
+    "title": "Lamento de Desespero"
    }
   ],
   "names": [
@@ -3351,7 +3880,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_05",
-    "title": ""
+    "title": "Pedido à Mãe Esfera"
    }
   ],
   "names": [
@@ -3378,7 +3907,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_11",
-    "title": ""
+    "title": "Resolução do Legionário 451"
    }
   ],
   "names": [
@@ -3405,7 +3934,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_04",
-    "title": ""
+    "title": "Memória do Legionário 204"
    }
   ],
   "names": [
@@ -3432,7 +3961,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_12",
-    "title": ""
+    "title": "Lamento do Legionário 302"
    }
   ],
   "names": [
@@ -3459,7 +3988,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_06",
-    "title": ""
+    "title": "Memória de Max"
    }
   ],
   "names": [
@@ -3486,7 +4015,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_03",
-    "title": ""
+    "title": "Memória de uma Pessoa de Fé"
    }
   ],
   "names": [
@@ -3513,7 +4042,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_08",
-    "title": ""
+    "title": "Ordens de Ártemis 132"
    }
   ],
   "names": [
@@ -3540,7 +4069,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_01",
-    "title": ""
+    "title": "Memória do Legionário 244"
    }
   ],
   "names": [
@@ -3567,7 +4096,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_02",
-    "title": ""
+    "title": "Depoimento de Testemunha do Legionário 272"
    }
   ],
   "names": [
@@ -3594,7 +4123,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_15",
-    "title": ""
+    "title": "Transmissão do Legionário 326"
    }
   ],
   "names": [
@@ -3621,7 +4150,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_04",
-    "title": ""
+    "title": "Memória do Legionário 249"
    }
   ],
   "names": [
@@ -3648,7 +4177,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_16",
-    "title": ""
+    "title": "Questão do Legionário 212"
    }
   ],
   "names": [
@@ -3675,7 +4204,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_05",
-    "title": ""
+    "title": "Mensagem de Suicídio Amarga"
    }
   ],
   "names": [
@@ -3702,7 +4231,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_09",
-    "title": ""
+    "title": "Resposta de Ártemis 49"
    }
   ],
   "names": [
@@ -3729,7 +4258,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_22",
-    "title": ""
+    "title": "Clamor Melancólico"
    }
   ],
   "names": [
@@ -3756,7 +4285,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_17",
-    "title": ""
+    "title": "Memória de Desespero"
    }
   ],
   "names": [
@@ -3783,7 +4312,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_18",
-    "title": ""
+    "title": "Socorro"
    }
   ],
   "names": [
@@ -3810,7 +4339,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_20",
-    "title": ""
+    "title": "Ela Está Aqui"
    }
   ],
   "names": [
@@ -3837,7 +4366,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_21",
-    "title": ""
+    "title": "Voz da Discórdia"
    }
   ],
   "names": [
@@ -3864,7 +4393,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_10",
-    "title": ""
+    "title": "Testamento do Legionário 214"
    }
   ],
   "names": [
@@ -3891,7 +4420,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_12",
-    "title": ""
+    "title": "Ordem de Atena 82"
    }
   ],
   "names": [
@@ -3918,7 +4447,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_11",
-    "title": ""
+    "title": "Lembrança do Legionário 286"
    }
   ],
   "names": [
@@ -3945,7 +4474,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED30_Memory_05",
-    "title": ""
+    "title": "Lamento de Decepção"
    }
   ],
   "names": [
@@ -3972,7 +4501,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED30_Memory_04",
-    "title": ""
+    "title": "Memória do Legionário 274"
    }
   ],
   "names": [
@@ -3999,7 +4528,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED30_Memory_03",
-    "title": ""
+    "title": "Prece do Legionário 268"
    }
   ],
   "names": [
@@ -4026,7 +4555,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED30_Memory_01",
-    "title": ""
+    "title": "Memória do Legionário 220"
    }
   ],
   "names": [
@@ -4053,7 +4582,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED30_Memory_02",
-    "title": ""
+    "title": "Reclamação do Legionário 248"
    }
   ],
   "names": [
@@ -4080,7 +4609,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED30_Memory_06",
-    "title": ""
+    "title": "Desejo do Legionário 498"
    }
   ],
   "names": [
@@ -4263,6 +4792,7 @@
   "names": [
    "DED30_EnvS_002"
   ],
+  "reward": true,
   "cat": "outfit"
  },
  {
@@ -4284,7 +4814,7 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Passcode_03",
-    "title": ""
+    "title": "γθαγθα"
    }
   ],
   "names": [
@@ -4312,12 +4842,12 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Passcode_01",
-    "title": ""
+    "title": "βθακθγ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_01",
-    "title": ""
+    "title": "Últimas Palavras de Desalento"
    }
   ],
   "names": [
@@ -4345,17 +4875,47 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Passcode_02",
-    "title": ""
+    "title": "δβμκδβ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED10_Memory_06",
-    "title": ""
+    "title": "O Alívio dos Esperançosos"
    }
   ],
   "names": [
    "DED10_EnvS_Corpse06"
   ],
+  "cat": "passcode"
+ },
+ {
+  "id": "DED20_E_CharS_175",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 30208,
+  "y": -17830,
+  "z": 18221,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_01",
+    "title": "αααδδκ"
+   }
+  ],
+  "names": [
+   "DED20_E_CharS_175"
+  ],
+  "items": [],
+  "npcs": [
+   1120024175
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "passcode"
  },
  {
@@ -4378,12 +4938,12 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Passcode_02",
-    "title": ""
+    "title": "λμακθκ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_07",
-    "title": ""
+    "title": "Ordens de Ártemis 8"
    }
   ],
   "names": [
@@ -4410,13 +4970,233 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Passcode_05",
-    "title": ""
+    "title": "ααμθβθ"
    }
   ],
   "names": [
    "DED20_EnvS_216"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "DED10_E_CharS_142",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 40047,
+  "y": -71318,
+  "z": 14944,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED10_E_CharS_142"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1110024142
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED20_E_CharS_157",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 21887,
+  "y": -3362,
+  "z": 19308,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_CharS_157"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1120024157
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED20_E_CharS_159",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 5284,
+  "y": -12895,
+  "z": 19345,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_CharS_159"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1120024159
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED30_E_CharS_030",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": -5210,
+  "y": -19495,
+  "z": 19121,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED30_E_CharS_030"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1130024030
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "DED10_E_CharS_003",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 31922,
+  "y": -49253,
+  "z": 15498,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED10_E_CharS_003"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1110024003
+  ],
+  "ach": "",
+  "enemy": "Abaddon",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "DED20_E_CharS_015",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": 12087,
+  "y": -10877,
+  "z": 19316,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED20_E_CharS_015"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1120024015
+  ],
+  "ach": "",
+  "enemy": "Corruptor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "DED30_E_CharS_027",
+  "world": "DrownedEidosDistrict",
+  "env": "Enemy",
+  "x": -6038,
+  "y": -44097,
+  "z": 16139,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "DED30_E_CharS_027"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1130024027
+  ],
+  "ach": "",
+  "enemy": "Gigas",
+  "cat": "weaponcore"
  },
  {
   "id": "FA_01_EnvS_006",
@@ -4476,7 +5256,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -4504,7 +5284,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -4532,7 +5312,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -4560,7 +5340,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -4588,7 +5368,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -4616,7 +5396,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -4644,7 +5424,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -4672,7 +5452,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -5078,7 +5858,7 @@
     "alias": "Can_013",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Café de Baunilha Cryo"
    }
   ],
   "states": [],
@@ -5104,7 +5884,7 @@
     "alias": "Can_047",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Cerveja Ale Corsair"
    }
   ],
   "states": [],
@@ -5130,7 +5910,7 @@
     "alias": "Can_005",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Aromatizado da Terra Nova"
    }
   ],
   "states": [],
@@ -5330,6 +6110,66 @@
   "cat": "chest"
  },
  {
+  "id": "ME_01_E_CharS_065",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 36565,
+  "y": 34486,
+  "z": -1166,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_07",
+    "title": "Aviso de Atraso de Transporte"
+   }
+  ],
+  "names": [
+   "ME_01_E_CharS_065"
+  ],
+  "items": [],
+  "npcs": [
+   1201024065
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
+  "id": "ME_04_E_CharS_060",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 38210,
+  "y": -82708,
+  "z": 4068,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_15",
+    "title": "Ao Pequeno Drone"
+   }
+  ],
+  "names": [
+   "ME_04_E_CharS_060"
+  ],
+  "items": [],
+  "npcs": [
+   1204024060
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "ME_04_EnvS_105",
   "world": "MatrixEleven",
   "env": "Env_EnvState_CallPuzzle",
@@ -5348,7 +6188,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_09",
-    "title": ""
+    "title": "Diário de Z"
    }
   ],
   "names": [
@@ -5375,7 +6215,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_10",
-    "title": ""
+    "title": "Memorando de J"
    }
   ],
   "names": [
@@ -5403,7 +6243,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_14",
-    "title": ""
+    "title": "Capítulo da Provação 1-β"
    }
   ],
   "names": [
@@ -5430,13 +6270,191 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_16",
-    "title": ""
+    "title": "Fissura"
    }
   ],
   "names": [
    "ME_04_EnvS_132"
   ],
   "cat": "document"
+ },
+ {
+  "id": "ME_01_E_CharS_066",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 37017,
+  "y": 15691,
+  "z": -1736,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_01_E_CharS_066"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1201024066
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_01_E_ItemS_027",
+  "world": "MatrixEleven",
+  "env": "Pickup",
+  "x": 34557,
+  "y": 18260,
+  "z": -1943,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_01_E_ItemS_027"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_02_E_CharS_001",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 28198,
+  "y": -14054,
+  "z": -2386,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_02_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1202024001
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_04_E_CharS_086",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 59688,
+  "y": -82809,
+  "z": 1800,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_04_E_CharS_086"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1204024086
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_05_E_ItemS_017",
+  "world": "MatrixEleven",
+  "env": "Pickup",
+  "x": 94552,
+  "y": -78446,
+  "z": -8549,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_05_E_ItemS_017"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "ME_06_E_CharS_006",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 105081,
+  "y": -105116,
+  "z": -26361,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_06_E_CharS_006"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1206024006
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "ME_01_EnvS_019",
@@ -5456,7 +6474,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Reflexo"
    }
   ],
   "states": [
@@ -5486,7 +6504,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Transe Explosivo"
    }
   ],
   "states": [
@@ -5516,7 +6534,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Transe Beta"
    }
   ],
   "states": [
@@ -5546,7 +6564,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Proteção Corpo a Corpo"
    }
   ],
   "states": [
@@ -5576,7 +6594,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento Crít."
    }
   ],
   "states": [
@@ -5606,7 +6624,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aumento de Velocidade"
    }
   ],
   "states": [
@@ -5636,7 +6654,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Destruição de Escudo"
    }
   ],
   "states": [
@@ -5666,7 +6684,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento Explosivo"
    }
   ],
   "states": [
@@ -5697,7 +6715,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_01",
-    "title": ""
+    "title": "Memória do Funcionário 38"
    }
   ],
   "names": [
@@ -5724,7 +6742,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_02",
-    "title": ""
+    "title": "Testemunho do Legionário 547"
    }
   ],
   "names": [
@@ -5751,7 +6769,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_03",
-    "title": ""
+    "title": "Lembrança do Legionário 569"
    }
   ],
   "names": [
@@ -5778,7 +6796,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_06",
-    "title": ""
+    "title": "Arrependimento do Legionário 507"
    }
   ],
   "names": [
@@ -5805,7 +6823,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_05",
-    "title": ""
+    "title": "Determinação do Funcionário 33"
    }
   ],
   "names": [
@@ -5832,7 +6850,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME03_Memory_01",
-    "title": ""
+    "title": "Memória de Alex"
    }
   ],
   "names": [
@@ -5859,7 +6877,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME03_Memory_02",
-    "title": ""
+    "title": "Despedida Final de Robert"
    }
   ],
   "names": [
@@ -5886,7 +6904,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_06",
-    "title": ""
+    "title": "Memória de Harry"
    }
   ],
   "names": [
@@ -5913,7 +6931,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_17",
-    "title": ""
+    "title": "Aviso de Pascal"
    }
   ],
   "names": [
@@ -5940,7 +6958,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_07",
-    "title": ""
+    "title": "Memória de Jessie"
    }
   ],
   "names": [
@@ -5967,7 +6985,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_12",
-    "title": ""
+    "title": "Discurso de Jake"
    }
   ],
   "names": [
@@ -5994,7 +7012,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_11",
-    "title": ""
+    "title": "Aviso de Susan"
    }
   ],
   "names": [
@@ -6021,7 +7039,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_08",
-    "title": ""
+    "title": "Conselho de Leona"
    }
   ],
   "names": [
@@ -6048,7 +7066,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_01",
-    "title": ""
+    "title": "Memória do Legionário 514"
    }
   ],
   "names": [
@@ -6075,7 +7093,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_02",
-    "title": ""
+    "title": "Memória de Paul"
    }
   ],
   "names": [
@@ -6102,7 +7120,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_04",
-    "title": ""
+    "title": "Conselho de Norman"
    }
   ],
   "names": [
@@ -6129,7 +7147,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_05",
-    "title": ""
+    "title": "Memória de Daisy"
    }
   ],
   "names": [
@@ -6156,7 +7174,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_13",
-    "title": ""
+    "title": "Testamento de Katherine"
    }
   ],
   "names": [
@@ -6183,7 +7201,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_03",
-    "title": ""
+    "title": "Apelo de Jamie"
    }
   ],
   "names": [
@@ -6210,7 +7228,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME05_Memory_01",
-    "title": ""
+    "title": "Resignação de Sam"
    }
   ],
   "names": [
@@ -6237,7 +7255,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME06_Memory_01",
-    "title": ""
+    "title": "Prece do Legionário 511"
    }
   ],
   "names": [
@@ -6264,7 +7282,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME05_Memory_02",
-    "title": ""
+    "title": "Memória do Legionário 516"
    }
   ],
   "names": [
@@ -6472,17 +7490,47 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Passcode_01",
-    "title": ""
+    "title": "αγδμθδ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ME01_Memory_04",
-    "title": ""
+    "title": "Conselho do Legionário 552"
    }
   ],
   "names": [
    "ME_01_EnvS_023"
   ],
+  "cat": "passcode"
+ },
+ {
+  "id": "ME_04_E_CharS_085",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 52312,
+  "y": -79799,
+  "z": 2050,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_09",
+    "title": "λβκβδβ"
+   }
+  ],
+  "names": [
+   "ME_04_E_CharS_085"
+  ],
+  "items": [],
+  "npcs": [
+   1204024085
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "passcode"
  },
  {
@@ -6504,7 +7552,7 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Passcode_01",
-    "title": ""
+    "title": "εκακδζ"
    }
   ],
   "names": [
@@ -6531,13 +7579,233 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_ME05_Passcode_01",
-    "title": ""
+    "title": "μηλδκα"
    }
   ],
   "names": [
    "ME_05_EnvS_Corpse01"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "ME_01_E_CharS_025",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 36047,
+  "y": 22720,
+  "z": -1347,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_01_E_CharS_025"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1201024025
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_03_E_CharS_082",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 33781,
+  "y": -67818,
+  "z": 5138,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_03_E_CharS_082"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1203024082
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_04_E_CharS_020",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 50395,
+  "y": -73695,
+  "z": 1966,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_04_E_CharS_020"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1204024020
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_05_E_CharS_041",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 77890,
+  "y": -84712,
+  "z": -8367,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_05_E_CharS_041"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1205024041
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "ME_03_E_CharS_018",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 33153,
+  "y": -63522,
+  "z": 4393,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_03_E_CharS_018"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1203024018
+  ],
+  "ach": "",
+  "enemy": "Perseguidor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "ME_05_E_CharS_017",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 74881,
+  "y": -85574,
+  "z": -4522,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_05_E_CharS_017"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1205024017
+  ],
+  "ach": "",
+  "enemy": "Compressor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "ME_06_E_CharS_001",
+  "world": "MatrixEleven",
+  "env": "Enemy",
+  "x": 123970,
+  "y": -106179,
+  "z": -23274,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "ME_06_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1206024001
+  ],
+  "ach": "",
+  "enemy": "Tachy",
+  "cat": "weaponcore"
  },
  {
   "id": "SE_02_EnvS_009",
@@ -6555,7 +7823,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -6583,7 +7851,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -6611,7 +7879,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -6639,7 +7907,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -6667,7 +7935,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -6695,7 +7963,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -6723,7 +7991,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -6751,7 +8019,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -7241,7 +8509,7 @@
     "alias": "Can_007",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Milky Pop"
    }
   ],
   "states": [],
@@ -7267,7 +8535,7 @@
     "alias": "Can_031",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Relâmpago Líquido"
    }
   ],
   "states": [],
@@ -7293,7 +8561,7 @@
     "alias": "Can_023",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Néctar de Maçã"
    }
   ],
   "states": [],
@@ -7307,9 +8575,9 @@
   "id": "SE_07_EnvS_090",
   "world": "SpaceElevator",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 0,
+  "x": 258451,
+  "y": -212241,
+  "z": 73000,
   "init": "Off",
   "cats": [
    "can"
@@ -7319,7 +8587,7 @@
     "alias": "Can_037",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Fonte Lunar"
    }
   ],
   "states": [],
@@ -7327,6 +8595,7 @@
   "names": [
    "SE_07_EnvS_090"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -7414,6 +8683,36 @@
   "cat": "chest"
  },
  {
+  "id": "SE_06_E_CharS_076",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 245163,
+  "y": -216931,
+  "z": 122,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_11",
+    "title": "Promoção da Companhia Aeroespacial Orca"
+   }
+  ],
+  "names": [
+   "SE_06_E_CharS_076"
+  ],
+  "items": [],
+  "npcs": [
+   1306024076
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "SE_06_EnvS_076",
   "world": "SpaceElevator",
   "env": "Env_RecordsObject",
@@ -7432,13 +8731,129 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_10",
-    "title": ""
+    "title": "Boas-vindas ao Centro Espacial Raphael!"
    }
   ],
   "names": [
    "SE_06_EnvS_076"
   ],
   "cat": "document"
+ },
+ {
+  "id": "SE_05_E_ItemS_023",
+  "world": "SpaceElevator",
+  "env": "Pickup",
+  "x": 223834,
+  "y": -207317,
+  "z": 97,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_05_E_ItemS_023"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "SE_05_E_ItemS_033",
+  "world": "SpaceElevator",
+  "env": "Pickup",
+  "x": 235361,
+  "y": -212623,
+  "z": -96,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_05_E_ItemS_033"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "SE_06_E_CharS_028",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 248509,
+  "y": -211406,
+  "z": 118,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_06_E_CharS_028"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1306024028
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "SE_07_E_CharS_035",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 256336,
+  "y": -212068,
+  "z": 74296,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_07_E_CharS_035"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1307024035
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "SE_05_EnvS_089",
@@ -7458,7 +8873,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Julgamento"
    }
   ],
   "states": [
@@ -7488,7 +8903,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Combate Perfeito"
    }
   ],
   "states": [
@@ -7518,7 +8933,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Proteção Corpo a Corpo"
    }
   ],
   "states": [
@@ -7548,7 +8963,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Carga Explosiva"
    }
   ],
   "states": [
@@ -7578,7 +8993,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Recuperação Beta"
    }
   ],
   "states": [
@@ -7608,7 +9023,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento Explosivo"
    }
   ],
   "states": [
@@ -7638,7 +9053,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Riscos"
    }
   ],
   "states": [
@@ -7669,7 +9084,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Memory_06",
-    "title": ""
+    "title": "Memória do Legionário 466"
    }
   ],
   "names": [
@@ -7696,7 +9111,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Memory_01",
-    "title": ""
+    "title": "Memória do Legionário 753"
    }
   ],
   "names": [
@@ -7723,7 +9138,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Memory_03",
-    "title": ""
+    "title": "Ordem do Legionário 717"
    }
   ],
   "names": [
@@ -7750,7 +9165,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Memory_04",
-    "title": ""
+    "title": "Memória do Legionário 712"
    }
   ],
   "names": [
@@ -7777,7 +9192,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Memory_05",
-    "title": ""
+    "title": "Proposta do Legionário 716"
    }
   ],
   "names": [
@@ -7804,7 +9219,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE02_Memory_01",
-    "title": ""
+    "title": "Conselho do Legionário 798"
    }
   ],
   "names": [
@@ -7831,7 +9246,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE04_Memory_01",
-    "title": ""
+    "title": "Grito do Legionário 708"
    }
   ],
   "names": [
@@ -7858,7 +9273,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE05_Memory_01",
-    "title": ""
+    "title": "Apelo do Legionário 721"
    }
   ],
   "names": [
@@ -7885,7 +9300,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE05_Memory_03",
-    "title": ""
+    "title": "Apelo do Legionário 775"
    }
   ],
   "names": [
@@ -7912,7 +9327,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE05_Memory_02",
-    "title": ""
+    "title": "Questão do Legionário 725"
    }
   ],
   "names": [
@@ -7939,7 +9354,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_01",
-    "title": ""
+    "title": "Memória do Legionário 738"
    }
   ],
   "names": [
@@ -7966,7 +9381,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_02",
-    "title": ""
+    "title": "Testamento do Legionário 749"
    }
   ],
   "names": [
@@ -7993,7 +9408,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_04",
-    "title": ""
+    "title": "Conselho do Legionário 715"
    }
   ],
   "names": [
@@ -8020,7 +9435,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_09",
-    "title": ""
+    "title": "Testamento do Legionário 751"
    }
   ],
   "names": [
@@ -8047,7 +9462,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_08",
-    "title": ""
+    "title": "Grito do Legionário 754"
    }
   ],
   "names": [
@@ -8074,7 +9489,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_05",
-    "title": ""
+    "title": "Resignação de Terry"
    }
   ],
   "names": [
@@ -8101,7 +9516,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_06",
-    "title": ""
+    "title": "Resolução de Jim"
    }
   ],
   "names": [
@@ -8128,7 +9543,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_07",
-    "title": ""
+    "title": "Memória do Legionário 729"
    }
   ],
   "names": [
@@ -8155,7 +9570,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_12",
-    "title": ""
+    "title": "Resolução do Legionário 251"
    }
   ],
   "names": [
@@ -8182,7 +9597,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_13",
-    "title": ""
+    "title": "Fim do Legionário 212"
    }
   ],
   "names": [
@@ -8209,7 +9624,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE07_Memory_02",
-    "title": ""
+    "title": "Pedido do Legionário 761"
    }
   ],
   "names": [
@@ -8236,7 +9651,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE07_Memory_04",
-    "title": ""
+    "title": "Choque do Legionário 743"
    }
   ],
   "names": [
@@ -8263,7 +9678,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE07_Memory_06",
-    "title": ""
+    "title": "Retrospecção de John"
    }
   ],
   "names": [
@@ -8290,7 +9705,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE07_Memory_05",
-    "title": ""
+    "title": "Memória do Legionário 719"
    }
   ],
   "names": [
@@ -8317,7 +9732,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE07_Memory_03",
-    "title": ""
+    "title": "Memória do Legionário 760"
    }
   ],
   "names": [
@@ -8344,7 +9759,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE07_Memory_01",
-    "title": ""
+    "title": "Resignação do Legionário 759"
    }
   ],
   "names": [
@@ -8552,12 +9967,12 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Passcode_01",
-    "title": ""
+    "title": "ιθγηκλ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE01_Memory_02",
-    "title": ""
+    "title": "Reclamação do Legionário 742"
    }
   ],
   "names": [
@@ -8585,18 +10000,205 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Passcode_01",
-    "title": ""
+    "title": "ηεγβεγ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_SE06_Memory_03",
-    "title": ""
+    "title": "Memória de Kane"
    }
   ],
   "names": [
    "SE_06_EnvS_Corpse05"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "SE_02_E_CharS_012",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 4563,
+  "y": 2508,
+  "z": -70,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_02_E_CharS_012"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1302024012
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "SE_05_E_CharS_012",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 234157,
+  "y": -214800,
+  "z": -17,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_05_E_CharS_012"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1305024012
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "SE_07_E_CharS_034",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 260033,
+  "y": -222216,
+  "z": 2490,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_07_E_CharS_034"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1307024034
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "SE_06_E_CharS_001",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 261584,
+  "y": -204964,
+  "z": 141,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_06_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1306024001
+  ],
+  "ach": "",
+  "enemy": "Belial",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "SE_08_E_CharS_004",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": 284156,
+  "y": -144688,
+  "z": 145868,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_08_E_CharS_004"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1308024004
+  ],
+  "ach": "",
+  "enemy": "Karakuri",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "SE_10_E_CharS_002",
+  "world": "SpaceElevator",
+  "env": "Enemy",
+  "x": -67042,
+  "y": 44126,
+  "z": 40926,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "SE_10_E_CharS_002"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_M_Gorgon",
+  "enemy": "Demogorgon",
+  "cat": "weaponcore"
  },
  {
   "id": "WLA_10_EnvS_086",
@@ -8614,7 +10216,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -8642,7 +10244,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -8670,7 +10272,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -8698,7 +10300,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -8726,7 +10328,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -8754,7 +10356,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -8782,7 +10384,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -9293,7 +10895,7 @@
     "alias": "Can_012",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Café Original Cryo"
    }
   ],
   "states": [],
@@ -9319,7 +10921,7 @@
     "alias": "Can_041",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Brilho da Montanha Halla"
    }
   ],
   "states": [],
@@ -9345,7 +10947,7 @@
     "alias": "Can_017",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "O Chá Verde de Haven"
    }
   ],
   "states": [],
@@ -9371,7 +10973,7 @@
     "alias": "Can_002",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Cryo Zero"
    }
   ],
   "states": [],
@@ -9397,7 +10999,7 @@
     "alias": "Can_021",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Néctar de Laranja"
    }
   ],
   "states": [],
@@ -9423,7 +11025,7 @@
     "alias": "Can_028",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Beemote Verde"
    }
   ],
   "states": [],
@@ -9449,7 +11051,7 @@
     "alias": "Can_034",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Tormenta Potencial"
    }
   ],
   "states": [],
@@ -9463,9 +11065,9 @@
   "id": "WLA_10_EnvS_201",
   "world": "WasteLandA",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 0,
+  "x": 815,
+  "y": 13099,
+  "z": 407,
   "init": "Off",
   "cats": [
    "can"
@@ -9475,7 +11077,7 @@
     "alias": "Can_020",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Grão-Chá de Milho"
    }
   ],
   "states": [],
@@ -9483,6 +11085,7 @@
   "names": [
    "WLA_10_EnvS_201"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -9501,11 +11104,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9531,11 +11133,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9561,11 +11162,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9591,11 +11191,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9621,7 +11220,7 @@
     "alias": "Can_004",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Fada Zero"
    }
   ],
   "states": [],
@@ -9647,7 +11246,7 @@
     "alias": "Can_010",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "O Caffè Latte Machinetta"
    }
   ],
   "states": [],
@@ -9674,7 +11273,7 @@
     "alias": "Can_018",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Grão-Chá de Cevada"
    }
   ],
   "states": [
@@ -9702,11 +11301,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9732,7 +11330,7 @@
     "alias": "Can_026",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Elixir Verde"
    }
   ],
   "states": [],
@@ -9758,7 +11356,7 @@
     "alias": "Can_046",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Cerveja Lager Corsair"
    }
   ],
   "states": [],
@@ -9784,7 +11382,7 @@
     "alias": "Can_042",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Cryo Cristalina"
    }
   ],
   "states": [],
@@ -9798,9 +11396,9 @@
   "id": "WLA_40_EnvS_172",
   "world": "WasteLandA",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": 33171,
+  "y": 21202,
+  "z": -5574,
   "init": "Off",
   "cats": [
    "can"
@@ -9810,7 +11408,7 @@
     "alias": "Can_044",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Bayern Hefe Weissbier"
    }
   ],
   "states": [],
@@ -9818,6 +11416,7 @@
   "names": [
    "WLA_40_EnvS_172"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -9836,11 +11435,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9866,11 +11464,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9896,11 +11493,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -10121,6 +11717,36 @@
   "cat": "chest"
  },
  {
+  "id": "WLA_10_E_CharS_165",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 13432,
+  "y": -12663,
+  "z": 3125,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_08",
+    "title": "Xion nº 2"
+   }
+  ],
+  "names": [
+   "WLA_10_E_CharS_165"
+  ],
+  "items": [],
+  "npcs": [
+   1410024165
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "WLA_10_EnvS_048",
   "world": "WasteLandA",
   "env": "Env_EnvState_CallPuzzle",
@@ -10139,7 +11765,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_26",
-    "title": ""
+    "title": "Registro de Busca"
    }
   ],
   "names": [
@@ -10166,7 +11792,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_27",
-    "title": ""
+    "title": "Diário de Investigação"
    }
   ],
   "names": [
@@ -10194,7 +11820,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_04",
-    "title": ""
+    "title": "Capítulo da Provação 5-δ"
    }
   ],
   "names": [
@@ -10222,7 +11848,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_06",
-    "title": ""
+    "title": "Capítulo da Salvação 0-Ω"
    }
   ],
   "names": [
@@ -10250,7 +11876,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_05",
-    "title": ""
+    "title": "Capítulo da Provação 6-ζ"
    }
   ],
   "names": [
@@ -10277,7 +11903,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_32",
-    "title": ""
+    "title": "A VERDADE, Artigo 1"
    }
   ],
   "names": [
@@ -10304,7 +11930,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_36",
-    "title": ""
+    "title": "Dados de S3RV1C0-7812"
    }
   ],
   "names": [
@@ -10331,7 +11957,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_35",
-    "title": ""
+    "title": "Não Perturbe"
    }
   ],
   "names": [
@@ -10358,7 +11984,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_33",
-    "title": ""
+    "title": "A VERDADE, Artigo 5"
    }
   ],
   "names": [
@@ -10385,7 +12011,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_40",
-    "title": ""
+    "title": "Diário de Arin"
    }
   ],
   "names": [
@@ -10412,7 +12038,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_47",
-    "title": ""
+    "title": "Informações Estranhas"
    }
   ],
   "names": [
@@ -10439,13 +12065,129 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_30",
-    "title": ""
+    "title": "Estou Partindo"
    }
   ],
   "names": [
    "WLA_50_EnvS_035"
   ],
   "cat": "document"
+ },
+ {
+  "id": "WLA_10_E_CharS_138",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -20706,
+  "y": 16034,
+  "z": -2387,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_E_CharS_138"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1410024138
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLA_30_E_ItemS_015",
+  "world": "WasteLandA",
+  "env": "Pickup",
+  "x": -6255,
+  "y": 26969,
+  "z": 820,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_E_ItemS_015"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLA_30_E_ItemS_023",
+  "world": "WasteLandA",
+  "env": "Pickup",
+  "x": -27978,
+  "y": 27203,
+  "z": -3941,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_E_ItemS_023"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLA_40_E_CharS_077",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -6866,
+  "y": 39129,
+  "z": 594,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_077"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1440024077
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "WLA_40_EnvS_036",
@@ -10465,7 +12207,7 @@
     "cat": "dronecore",
     "unique": false,
     "equip": "",
-    "name": ""
+    "name": "Módulo de Melhoria de Drone"
    }
   ],
   "states": [
@@ -10495,7 +12237,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Impacto"
    }
   ],
   "states": [
@@ -10525,7 +12267,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Camuflagem"
    }
   ],
   "states": [
@@ -10555,7 +12297,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Olho de Águia"
    }
   ],
   "states": [
@@ -10585,7 +12327,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Treinamento"
    }
   ],
   "states": [
@@ -10615,7 +12357,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Suprimento de Combate"
    }
   ],
   "states": [
@@ -10645,7 +12387,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Dano Fixo"
    }
   ],
   "states": [
@@ -10679,7 +12421,7 @@
     "alias": "Gear_KillEnemyHealHP_Rare",
     "cat": "gear",
     "unique": true,
-    "name": ""
+    "name": "Componente de Suprimento de Combate"
    }
   ],
   "cat": "gear"
@@ -10706,7 +12448,7 @@
     "alias": "Gear_KillEnemyHealHP_Rare",
     "cat": "gear",
     "unique": true,
-    "name": ""
+    "name": "Componente de Suprimento de Combate"
    }
   ],
   "cat": "gear"
@@ -10733,7 +12475,7 @@
     "alias": "Gear_KillEnemyHealHP_Rare",
     "cat": "gear",
     "unique": true,
-    "name": ""
+    "name": "Componente de Suprimento de Combate"
    }
   ],
   "cat": "gear"
@@ -10756,7 +12498,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento à Distância"
    }
   ],
   "states": [
@@ -10786,7 +12528,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Ouro"
    }
   ],
   "states": [
@@ -10817,7 +12559,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_14",
-    "title": ""
+    "title": "Lembrança de Marco"
    }
   ],
   "names": [
@@ -10844,7 +12586,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_38",
-    "title": ""
+    "title": "Relatório da Sentinela 82"
    }
   ],
   "names": [
@@ -10871,7 +12613,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_06",
-    "title": ""
+    "title": "Despedida do Coletor 103"
    }
   ],
   "names": [
@@ -10898,7 +12640,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_18",
-    "title": ""
+    "title": "Decisão do Coletor 102"
    }
   ],
   "names": [
@@ -10925,7 +12667,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_19",
-    "title": ""
+    "title": "Conselho do Coletor 160"
    }
   ],
   "names": [
@@ -10952,7 +12694,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_20",
-    "title": ""
+    "title": "Memória do Coletor 131"
    }
   ],
   "names": [
@@ -10979,7 +12721,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_39",
-    "title": ""
+    "title": "Desespero do Coletor 248"
    }
   ],
   "names": [
@@ -11006,7 +12748,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_01",
-    "title": ""
+    "title": "Resignação do Cidadão 439"
    }
   ],
   "names": [
@@ -11033,7 +12775,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_02",
-    "title": ""
+    "title": "Consolação da Sentinela 78"
    }
   ],
   "names": [
@@ -11060,7 +12802,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_03",
-    "title": ""
+    "title": "Memória do Cidadão 224"
    }
   ],
   "names": [
@@ -11087,7 +12829,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_05",
-    "title": ""
+    "title": "Testamento do Cidadão 275"
    }
   ],
   "names": [
@@ -11114,7 +12856,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_07",
-    "title": ""
+    "title": "Conselho do Coletor 188"
    }
   ],
   "names": [
@@ -11141,7 +12883,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_08",
-    "title": ""
+    "title": "Testemunho de Yohan"
    }
   ],
   "names": [
@@ -11168,7 +12910,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_09",
-    "title": ""
+    "title": "Memória do Cidadão 212"
    }
   ],
   "names": [
@@ -11195,7 +12937,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_10",
-    "title": ""
+    "title": "Apelo do Cidadão 303"
    }
   ],
   "names": [
@@ -11222,7 +12964,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_11",
-    "title": ""
+    "title": "A Procura por um Paraíso"
    }
   ],
   "names": [
@@ -11249,7 +12991,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_12",
-    "title": ""
+    "title": "Resolução do Legionário 311"
    }
   ],
   "names": [
@@ -11276,7 +13018,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_13",
-    "title": ""
+    "title": "Aviso do Legionário 323"
    }
   ],
   "names": [
@@ -11303,7 +13045,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_21",
-    "title": ""
+    "title": "Testamento do Coletor 212"
    }
   ],
   "names": [
@@ -11330,7 +13072,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Quest_Request_006_01",
-    "title": ""
+    "title": "Memória de Donna"
    }
   ],
   "names": [
@@ -11357,7 +13099,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Quest_Request_006_02",
-    "title": ""
+    "title": "Memória de Amanda"
    }
   ],
   "names": [
@@ -11384,7 +13126,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_04",
-    "title": ""
+    "title": "Testemunho da Sentinela 27"
    }
   ],
   "names": [
@@ -11411,7 +13153,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_16",
-    "title": ""
+    "title": "Ordem do Legionário 295"
    }
   ],
   "names": [
@@ -11438,7 +13180,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_15",
-    "title": ""
+    "title": "Conselho do Coletor 216"
    }
   ],
   "names": [
@@ -11465,7 +13207,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_25",
-    "title": ""
+    "title": "Testamento da Sentinela 65"
    }
   ],
   "names": [
@@ -11492,7 +13234,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_45",
-    "title": ""
+    "title": "Memória de Go"
    }
   ],
   "names": [
@@ -11519,7 +13261,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_46",
-    "title": ""
+    "title": "Memória de Luke"
    }
   ],
   "names": [
@@ -11546,7 +13288,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_23",
-    "title": ""
+    "title": "Resignação da Sentinela 90"
    }
   ],
   "names": [
@@ -11573,7 +13315,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_22",
-    "title": ""
+    "title": "Decisão da Sentinela 47"
    }
   ],
   "names": [
@@ -11600,7 +13342,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_17",
-    "title": ""
+    "title": "Memória de Albert"
    }
   ],
   "names": [
@@ -11627,7 +13369,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_41",
-    "title": ""
+    "title": "Reclamação de Lee"
    }
   ],
   "names": [
@@ -11654,7 +13396,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_42",
-    "title": ""
+    "title": "Gritos de Young"
    }
   ],
   "names": [
@@ -11681,7 +13423,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_43",
-    "title": ""
+    "title": "Registro de Woo"
    }
   ],
   "names": [
@@ -11708,7 +13450,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_44",
-    "title": ""
+    "title": "Testamento de Tommy"
    }
   ],
   "names": [
@@ -11735,7 +13477,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_24",
-    "title": ""
+    "title": "Prece do Cidadão 290"
    }
   ],
   "names": [
@@ -11762,7 +13504,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_37",
-    "title": ""
+    "title": "Desejo do Coletor 114"
    }
   ],
   "names": [
@@ -12011,6 +13753,96 @@
   "cat": "outfit"
  },
  {
+  "id": "WLA_10_E_CharS_253",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -31956,
+  "y": -31609,
+  "z": 169,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_04",
+    "title": "θηγγγζ"
+   }
+  ],
+  "names": [
+   "WLA_10_E_CharS_253"
+  ],
+  "items": [],
+  "npcs": [
+   1410024253
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "WLA_40_E_CharS_135",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 14170,
+  "y": 41556,
+  "z": 285,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_05",
+    "title": "γβθαλα"
+   }
+  ],
+  "names": [
+   "WLA_40_E_CharS_135"
+  ],
+  "items": [],
+  "npcs": [
+   1440024135
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "WLA_40_E_CharS_136",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 26653,
+  "y": 776,
+  "z": 3303,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_03",
+    "title": "μλκιαβ"
+   }
+  ],
+  "names": [
+   "WLA_40_E_CharS_136"
+  ],
+  "items": [],
+  "npcs": [
+   1440024136
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
   "id": "WLA_40_EnvS_021",
   "world": "WasteLandA",
   "env": "Env_Corpse_CallPuzzle",
@@ -12030,18 +13862,453 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Passcode_01",
-    "title": ""
+    "title": "αζαζαζ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLA_Memory_28",
-    "title": ""
+    "title": "Memória de Aaron"
    }
   ],
   "names": [
    "WLA_40_EnvS_021"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "WLA_10_EnvS_217",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -31954,
+  "y": -31982,
+  "z": 767,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_EnvS_217"
+  ],
+  "ach": "PhotoChallenge_Butterfly_1",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Vibrante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_10_EnvS_218",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -15208,
+  "y": -34521,
+  "z": 1783,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_EnvS_218"
+  ],
+  "ach": "PhotoChallenge_Butterfly_2",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Rara"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_10_EnvS_219",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -13537,
+  "y": -40051,
+  "z": 2624,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_EnvS_219"
+  ],
+  "ach": "PhotoChallenge_Butterfly_3",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Extravagante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_30_EnvS_122",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -21511,
+  "y": 43296,
+  "z": 1213,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_EnvS_122"
+  ],
+  "ach": "PhotoChallenge_Butterfly_10",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Sonhadora"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_30_EnvS_123",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": -3393,
+  "y": 22775,
+  "z": -500,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_30_EnvS_123"
+  ],
+  "ach": "PhotoChallenge_Butterfly_7",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Alegre"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_187",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 8747,
+  "y": 39202,
+  "z": -6870,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_187"
+  ],
+  "ach": "PhotoChallenge_Butterfly_8",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Pura"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_188",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 23970,
+  "y": 10685,
+  "z": 990,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_188"
+  ],
+  "ach": "PhotoChallenge_Butterfly_9",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Misteriosa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_189",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 46893,
+  "y": -2024,
+  "z": 2567,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_189"
+  ],
+  "ach": "PhotoChallenge_Butterfly_4",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Fofa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_190",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 2639,
+  "y": 44041,
+  "z": 1199,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_190"
+  ],
+  "ach": "PhotoChallenge_Butterfly_5",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Graciosa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_40_EnvS_191",
+  "world": "WasteLandA",
+  "env": "Photo",
+  "x": 9788,
+  "y": 27806,
+  "z": 972,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_EnvS_191"
+  ],
+  "ach": "PhotoChallenge_Butterfly_6",
+  "need": "PhotoChallenge_Butterfly_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Borboleta Preciosa"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLA_10_E_CharS_137",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -22264,
+  "y": -33710,
+  "z": -1257,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_E_CharS_137"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1410024137
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "WLA_10_E_CharS_252",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": -52582,
+  "y": -38086,
+  "z": -2481,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_10_E_CharS_252",
+   "WLA_10_E_CharS_156"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1410024252,
+   1410024156
+  ],
+  "ach": "",
+  "enemy": "Raven",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLA_40_E_CharS_073",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 49041,
+  "y": 4421,
+  "z": 163,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_073"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_WLA_M_GorillaBBrokenHead_01",
+  "enemy": "Gigas",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLA_40_E_CharS_076",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 10015,
+  "y": 42804,
+  "z": -12679,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_076"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_WLA_M_HedgeBoarBrute_01",
+  "enemy": "Brutamontes",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLA_40_E_CharS_098",
+  "world": "WasteLandA",
+  "env": "Enemy",
+  "x": 36623,
+  "y": 32477,
+  "z": -8698,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLA_40_E_CharS_098"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [],
+  "ach": "Kill_Character_WLA_M_GrubShooterEliteB_01",
+  "enemy": "Corruptor",
+  "cat": "weaponcore"
  },
  {
   "id": "WLB_10_EnvS_065",
@@ -12059,7 +14326,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -12087,7 +14354,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -12115,7 +14382,7 @@
     "alias": "betacore",
     "cat": "betacore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Beta"
    }
   ],
   "states": [
@@ -12143,7 +14410,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -12171,7 +14438,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -12199,7 +14466,7 @@
     "alias": "BodyCore",
     "cat": "bodycore",
     "unique": false,
-    "name": ""
+    "name": "Núcleo Corporal"
    }
   ],
   "states": [
@@ -12899,7 +15166,7 @@
     "alias": "Can_006",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Aromatizado da Terra Nova Zero"
    }
   ],
   "states": [],
@@ -12925,7 +15192,7 @@
     "alias": "Can_008",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Milky Pop Zero"
    }
   ],
   "states": [],
@@ -12951,7 +15218,7 @@
     "alias": "Can_038",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Fonte Estelar"
    }
   ],
   "states": [],
@@ -12977,7 +15244,7 @@
     "alias": "Can_024",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Néctar de Oxicoco"
    }
   ],
   "states": [],
@@ -12991,9 +15258,9 @@
   "id": "WLB_10_EnvS_151",
   "world": "WasteLandB",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 5,
+  "x": 29978,
+  "y": 6837,
+  "z": -20672,
   "init": "Off",
   "cats": [
    "can"
@@ -13003,7 +15270,7 @@
     "alias": "Can_022",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Néctar de Uva"
    }
   ],
   "states": [],
@@ -13011,6 +15278,7 @@
   "names": [
    "WLB_10_EnvS_151"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -13029,7 +15297,7 @@
     "alias": "Can_015",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "O Earl Grey de Haven"
    }
   ],
   "states": [],
@@ -13055,11 +15323,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13085,11 +15352,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13115,11 +15381,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13145,7 +15410,7 @@
     "alias": "Can_048",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Highball de Johnson de Limão"
    }
   ],
   "states": [],
@@ -13171,11 +15436,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13201,7 +15465,7 @@
     "alias": "Can_014",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Café Mocha Cryo"
    }
   ],
   "states": [],
@@ -13227,11 +15491,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13257,7 +15520,7 @@
     "alias": "Can_035",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Geada Potencial"
    }
   ],
   "states": [],
@@ -13283,7 +15546,7 @@
     "alias": "Can_043",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Cryo Malte"
    }
   ],
   "states": [],
@@ -13309,7 +15572,7 @@
     "alias": "Can_040",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Brilho da Montanha Everest"
    }
   ],
   "states": [],
@@ -13335,7 +15598,7 @@
     "alias": "Can_030",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Fogo Líquido"
    }
   ],
   "states": [],
@@ -13361,7 +15624,7 @@
     "alias": "Can_016",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "O Chá com Leite de Haven"
    }
   ],
   "states": [],
@@ -13387,7 +15650,7 @@
     "alias": "Can_029",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Beemote Preto"
    }
   ],
   "states": [],
@@ -13413,7 +15676,7 @@
     "alias": "Can_032",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Radiação Líquida"
    }
   ],
   "states": [],
@@ -13427,9 +15690,9 @@
   "id": "WLB_50_EnvS_219",
   "world": "WasteLandB",
   "env": "Env_Can_Item",
-  "x": 62,
-  "y": 13,
-  "z": 6,
+  "x": 43662,
+  "y": 41278,
+  "z": -19876,
   "init": "Off",
   "cats": [
    "can"
@@ -13439,7 +15702,7 @@
     "alias": "Can_049",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Highball de Johnson de Gengibre"
    }
   ],
   "states": [],
@@ -13447,6 +15710,7 @@
   "names": [
    "WLB_50_EnvS_219"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -13465,11 +15729,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13495,11 +15758,10 @@
     "alias": "Money_Nier",
     "cat": "can",
     "unique": false,
-    "name": ""
+    "name": "Lágrima Estelar"
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13741,6 +16003,36 @@
   "cat": "chest"
  },
  {
+  "id": "WLB_10_E_CharS_098",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": -15518,
+  "y": -26835,
+  "z": -20662,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_10",
+    "title": "Xion nº 4"
+   }
+  ],
+  "names": [
+   "WLB_10_E_CharS_098"
+  ],
+  "items": [],
+  "npcs": [
+   1510024098
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "document"
+ },
+ {
   "id": "WLB_10_EnvS_098",
   "world": "WasteLandB",
   "env": "Env_EnvState_CallPuzzle",
@@ -13759,7 +16051,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_42",
-    "title": ""
+    "title": "Eu ouvi"
    }
   ],
   "names": [
@@ -13786,7 +16078,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_63",
-    "title": ""
+    "title": "Herança Danificada"
    }
   ],
   "names": [
@@ -13813,7 +16105,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_28",
-    "title": ""
+    "title": "Anúncio da Equipe de Exploração e Travessia do Grande Deserto"
    }
   ],
   "names": [
@@ -13840,7 +16132,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_33",
-    "title": ""
+    "title": "Dados de S3RV1C0-875687"
    }
   ],
   "names": [
@@ -13868,7 +16160,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_02",
-    "title": ""
+    "title": "Capítulo da Provação 3-α"
    }
   ],
   "names": [
@@ -13895,7 +16187,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_31",
-    "title": ""
+    "title": "A VERDADE, Artigo 4"
    }
   ],
   "names": [
@@ -13922,12 +16214,42 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_04",
-    "title": ""
+    "title": "Observações sobre o Protocolo EVE 4"
    }
   ],
   "names": [
    "WLB_20_EnvS_192"
   ],
+  "cat": "document"
+ },
+ {
+  "id": "WLB_30_E_CharS_017",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 50837,
+  "y": -71143,
+  "z": -19381,
+  "init": "",
+  "cats": [
+   "document"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "document",
+    "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_12",
+    "title": "Corações de Plástico, Vol. 4"
+   }
+  ],
+  "names": [
+   "WLB_30_E_CharS_017"
+  ],
+  "items": [],
+  "npcs": [
+   1530024017
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "document"
  },
  {
@@ -13949,7 +16271,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_43",
-    "title": ""
+    "title": "Eu vi"
    }
   ],
   "names": [
@@ -13982,6 +16304,7 @@
   "names": [
    "WLB_30_EnvS_042"
   ],
+  "reward": true,
   "cat": "document"
  },
  {
@@ -14009,6 +16332,7 @@
   "names": [
    "WLB_30_EnvS_043"
   ],
+  "reward": true,
   "cat": "document"
  },
  {
@@ -14030,7 +16354,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_50",
-    "title": ""
+    "title": "Pioneiros da Tec-Arca desenvolvendo a terra verde!"
    }
   ],
   "names": [
@@ -14057,7 +16381,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_52",
-    "title": ""
+    "title": "Terceira Estrada"
    }
   ],
   "names": [
@@ -14084,7 +16408,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_34",
-    "title": ""
+    "title": "Dados de S3RV1C0-99991"
    }
   ],
   "names": [
@@ -14112,7 +16436,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_01",
-    "title": ""
+    "title": "Capítulo da Provação 2-θ"
    }
   ],
   "names": [
@@ -14140,7 +16464,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_03",
-    "title": ""
+    "title": "Capítulo da Provação 4-λ"
    }
   ],
   "names": [
@@ -14167,7 +16491,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_32",
-    "title": ""
+    "title": "A VERDADE, Artigo 6"
    }
   ],
   "names": [
@@ -14194,13 +16518,129 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_55",
-    "title": ""
+    "title": "Sistema de Hipertubos da Companhia Aeroespacial Orca"
    }
   ],
   "names": [
    "WLB_50_EnvS_162"
   ],
   "cat": "document"
+ },
+ {
+  "id": "WLB_10_E_ItemS_007",
+  "world": "WasteLandB",
+  "env": "Pickup",
+  "x": 58590,
+  "y": 13116,
+  "z": -19421,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_E_ItemS_007"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLB_10_E_ItemS_022",
+  "world": "WasteLandB",
+  "env": "Pickup",
+  "x": 86944,
+  "y": -17423,
+  "z": -18740,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_E_ItemS_022"
+  ],
+  "pickup": "DroneCore",
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLB_30_E_CharS_122",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 86871,
+  "y": -46266,
+  "z": -19780,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_E_CharS_122"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1530024122
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
+ },
+ {
+  "id": "WLB_50_E_CharS_016",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 30951,
+  "y": 38710,
+  "z": -19723,
+  "init": "",
+  "cats": [
+   "dronecore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_E_CharS_016"
+  ],
+  "items": [
+   {
+    "alias": "DroneCore",
+    "cat": "dronecore",
+    "unique": false,
+    "name": "Módulo de Melhoria de Drone"
+   }
+  ],
+  "npcs": [
+   1550024016
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "dronecore"
  },
  {
   "id": "WLB_20_EnvS_171",
@@ -14220,7 +16660,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Recuperação"
    }
   ],
   "states": [
@@ -14250,7 +16690,7 @@
     "cat": "exospine",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Exoespinha Tipo Supressão"
    }
   ],
   "states": [
@@ -14280,7 +16720,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Treinamento"
    }
   ],
   "states": [
@@ -14310,7 +16750,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Proteção à Distância"
    }
   ],
   "states": [
@@ -14340,7 +16780,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento à Distância"
    }
   ],
   "states": [
@@ -14370,7 +16810,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento de Ataque em Seq."
    }
   ],
   "states": [
@@ -14400,7 +16840,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Ouro"
    }
   ],
   "states": [
@@ -14431,7 +16871,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_01",
-    "title": ""
+    "title": "Resolução do Cidadão 109"
    }
   ],
   "names": [
@@ -14458,7 +16898,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_02",
-    "title": ""
+    "title": "Memória do Cidadão 206"
    }
   ],
   "names": [
@@ -14485,7 +16925,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_03",
-    "title": ""
+    "title": "Lembrança do Cidadão 246"
    }
   ],
   "names": [
@@ -14512,7 +16952,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_05",
-    "title": ""
+    "title": "Lamento de Emil"
    }
   ],
   "names": [
@@ -14539,7 +16979,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_14",
-    "title": ""
+    "title": "Arrependimento da Sentinela 95"
    }
   ],
   "names": [
@@ -14566,7 +17006,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_16",
-    "title": ""
+    "title": "Memória da Sentinela 82"
    }
   ],
   "names": [
@@ -14593,7 +17033,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_17",
-    "title": ""
+    "title": "Memória do Coletor 390"
    }
   ],
   "names": [
@@ -14620,7 +17060,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_21",
-    "title": ""
+    "title": "Decisão da Sentinela 55"
    }
   ],
   "names": [
@@ -14647,7 +17087,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_22",
-    "title": ""
+    "title": "Lembrança de Harry"
    }
   ],
   "names": [
@@ -14674,7 +17114,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_44",
-    "title": ""
+    "title": "Eu senti"
    }
   ],
   "names": [
@@ -14701,7 +17141,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_35",
-    "title": ""
+    "title": "Fé de Jerome"
    }
   ],
   "names": [
@@ -14728,7 +17168,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_06",
-    "title": ""
+    "title": "Memória do Cidadão 218"
    }
   ],
   "names": [
@@ -14755,7 +17195,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_07",
-    "title": ""
+    "title": "Conselho da Sentinela 58"
    }
   ],
   "names": [
@@ -14782,7 +17222,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_08",
-    "title": ""
+    "title": "Memória da Sentinela 41"
    }
   ],
   "names": [
@@ -14809,7 +17249,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_13",
-    "title": ""
+    "title": "Conselho do Coletor 404"
    }
   ],
   "names": [
@@ -14836,7 +17276,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_25",
-    "title": ""
+    "title": "Apelo da Sentinela 15"
    }
   ],
   "names": [
@@ -14863,7 +17303,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_26",
-    "title": ""
+    "title": "Lamento de Sentinela Fracassada"
    }
   ],
   "names": [
@@ -14890,7 +17330,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_27",
-    "title": ""
+    "title": "Whiiir Whiiir"
    }
   ],
   "names": [
@@ -14917,7 +17357,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_14",
-    "title": ""
+    "title": "Lamento do Isolado"
    }
   ],
   "names": [
@@ -14944,7 +17384,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_54",
-    "title": ""
+    "title": "O Último Teorema de um Desconhecido"
    }
   ],
   "names": [
@@ -14971,7 +17411,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_58",
-    "title": ""
+    "title": "Palavras Faladas: Encontrando a Paz Antes da Morte"
    }
   ],
   "names": [
@@ -14998,7 +17438,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_59",
-    "title": ""
+    "title": "Palavras Faladas: Abraçando a Morte com um Sorriso"
    }
   ],
   "names": [
@@ -15025,7 +17465,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_18",
-    "title": ""
+    "title": "Consolação do Cidadão 779"
    }
   ],
   "names": [
@@ -15052,7 +17492,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_19",
-    "title": ""
+    "title": "Memória do Coletor 103"
    }
   ],
   "names": [
@@ -15079,7 +17519,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_20",
-    "title": ""
+    "title": "Lamento do Coletor 173"
    }
   ],
   "names": [
@@ -15106,7 +17546,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_39",
-    "title": ""
+    "title": "Lamento de Echo"
    }
   ],
   "names": [
@@ -15133,7 +17573,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_48",
-    "title": ""
+    "title": "Gritos do Fiel"
    }
   ],
   "names": [
@@ -15160,7 +17600,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_49",
-    "title": ""
+    "title": "Precisamos Encontrá-los"
    }
   ],
   "names": [
@@ -15187,7 +17627,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_51",
-    "title": ""
+    "title": "Resolução de Exílio"
    }
   ],
   "names": [
@@ -15214,7 +17654,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_04",
-    "title": ""
+    "title": "Resolução da Sentinela 39"
    }
   ],
   "names": [
@@ -15241,7 +17681,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_09",
-    "title": ""
+    "title": "Apelo do Coletor 388"
    }
   ],
   "names": [
@@ -15268,7 +17708,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_10",
-    "title": ""
+    "title": "Apelo da Sentinela 477"
    }
   ],
   "names": [
@@ -15295,7 +17735,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_11",
-    "title": ""
+    "title": "Reclamação do Cidadão 360"
    }
   ],
   "names": [
@@ -15322,7 +17762,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_12",
-    "title": ""
+    "title": "Testamento de Naomi"
    }
   ],
   "names": [
@@ -15349,7 +17789,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_15",
-    "title": ""
+    "title": "Resignação da Sentinela 71"
    }
   ],
   "names": [
@@ -15376,7 +17816,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_23",
-    "title": ""
+    "title": "Memória da Sentinela 46"
    }
   ],
   "names": [
@@ -15403,7 +17843,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_24",
-    "title": ""
+    "title": "Apelo do Coletor 438"
    }
   ],
   "names": [
@@ -15430,7 +17870,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_36",
-    "title": ""
+    "title": "Memória de May"
    }
   ],
   "names": [
@@ -15457,7 +17897,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_37",
-    "title": ""
+    "title": "Memória de July"
    }
   ],
   "names": [
@@ -15484,7 +17924,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_38",
-    "title": ""
+    "title": "Memória de August"
    }
   ],
   "names": [
@@ -15511,7 +17951,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_53",
-    "title": ""
+    "title": "Risada da Isolada"
    }
   ],
   "names": [
@@ -15538,7 +17978,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_56",
-    "title": ""
+    "title": "Divagação de quem Ascendeu"
    }
   ],
   "names": [
@@ -15565,7 +18005,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_57",
-    "title": ""
+    "title": "Lamento de quem Teme"
    }
   ],
   "names": [
@@ -15592,7 +18032,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_64",
-    "title": ""
+    "title": "Revelação de Luther"
    }
   ],
   "names": [
@@ -15751,6 +18191,36 @@
   "cat": "outfit"
  },
  {
+  "id": "WLB_10_E_CharS_235",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 57673,
+  "y": 35029,
+  "z": -20681,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_06",
+    "title": "λβιιδα"
+   }
+  ],
+  "names": [
+   "WLB_10_E_CharS_235"
+  ],
+  "items": [],
+  "npcs": [
+   1510024235
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
   "id": "WLB_10_EnvS_076",
   "world": "WasteLandB",
   "env": "Env_Corpse_CallPuzzle",
@@ -15770,17 +18240,47 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Passcode_02",
-    "title": ""
+    "title": "λλλλαθ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_30",
-    "title": ""
+    "title": "Lamento de Galáxia Alan"
    }
   ],
   "names": [
    "WLB_10_EnvS_076"
   ],
+  "cat": "passcode"
+ },
+ {
+  "id": "WLB_20_E_CharS_130",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": -14798,
+  "y": 10475,
+  "z": -20688,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_07",
+    "title": "μηζεεγ"
+   }
+  ],
+  "names": [
+   "WLB_20_E_CharS_130"
+  ],
+  "items": [],
+  "npcs": [
+   1520024130
+  ],
+  "ach": "",
+  "enemy": "drone",
   "cat": "passcode"
  },
  {
@@ -15803,18 +18303,455 @@
    {
     "kind": "passcode",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Passcode_01",
-    "title": ""
+    "title": "ηαεδγγ"
    },
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_WLB_Memory_29",
-    "title": ""
+    "title": "Memória de Teddy"
    }
   ],
   "names": [
    "WLB_20_EnvS_080"
   ],
   "cat": "passcode"
+ },
+ {
+  "id": "WLB_50_E_CharS_002",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 43556,
+  "y": 48228,
+  "z": -21956,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_08",
+    "title": "ηηαμμδ"
+   }
+  ],
+  "names": [
+   "WLB_50_E_CharS_002"
+  ],
+  "items": [],
+  "npcs": [
+   1550024002
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "WLB_10_EnvS_164",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 35948,
+  "y": 10243,
+  "z": -20441,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_EnvS_164"
+  ],
+  "ach": "PhotoChallenge_Fish_1",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Vibrante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_10_EnvS_165",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 17203,
+  "y": 18296,
+  "z": -19025,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_EnvS_165"
+  ],
+  "ach": "PhotoChallenge_Fish_2",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Raro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_10_EnvS_166",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 17713,
+  "y": -32663,
+  "z": -19038,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_10_EnvS_166"
+  ],
+  "ach": "PhotoChallenge_Fish_3",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Extravagante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_20_EnvS_196",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": -8822,
+  "y": 16692,
+  "z": -18855,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_EnvS_196"
+  ],
+  "ach": "PhotoChallenge_Fish_6",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Precioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_20_EnvS_197",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 11068,
+  "y": 53623,
+  "z": -18748,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_EnvS_197"
+  ],
+  "ach": "PhotoChallenge_Fish_7",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Alegre"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_30_EnvS_082",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 53130,
+  "y": -63227,
+  "z": -19165,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_EnvS_082"
+  ],
+  "ach": "PhotoChallenge_Fish_4",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Fofo"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_30_EnvS_083",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 95646,
+  "y": -61457,
+  "z": -18476,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_EnvS_083"
+  ],
+  "ach": "PhotoChallenge_Fish_5",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Gracioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_50_EnvS_244",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 39103,
+  "y": 30620,
+  "z": -18345,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_EnvS_244"
+  ],
+  "ach": "PhotoChallenge_Fish_8",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Puro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_50_EnvS_245",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 44646,
+  "y": 36276,
+  "z": -19411,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_EnvS_245"
+  ],
+  "ach": "PhotoChallenge_Fish_9",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Misterioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_50_EnvS_246",
+  "world": "WasteLandB",
+  "env": "Photo",
+  "x": 49445,
+  "y": 52932,
+  "z": -19456,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_EnvS_246"
+  ],
+  "ach": "PhotoChallenge_Fish_10",
+  "need": "PhotoChallenge_Fish_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Peixe Sonhador"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "WLB_20_E_CharS_044",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 11238,
+  "y": 53534,
+  "z": -18783,
+  "init": "",
+  "cats": [
+   "tumblercore"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_E_CharS_044"
+  ],
+  "items": [
+   {
+    "alias": "TumblerCore",
+    "cat": "tumblercore",
+    "unique": false,
+    "name": "Módulo de Expansão do Cantil"
+   }
+  ],
+  "npcs": [
+   1520024044
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "tumblercore"
+ },
+ {
+  "id": "WLB_20_E_CharS_022",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": -30968,
+  "y": 29964,
+  "z": -20413,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_20_E_CharS_022"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [
+   1520024022
+  ],
+  "ach": "",
+  "enemy": "Perseguidor",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLB_30_E_CharS_002",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 90840,
+  "y": -70042,
+  "z": -19937,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_30_E_CharS_002"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [
+   1530024002
+  ],
+  "ach": "",
+  "enemy": "Beemote",
+  "cat": "weaponcore"
+ },
+ {
+  "id": "WLB_50_E_CharS_001",
+  "world": "WasteLandB",
+  "env": "Enemy",
+  "x": 41806,
+  "y": 38126,
+  "z": -16819,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "WLB_50_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore_Damaged",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma Danificado"
+   }
+  ],
+  "npcs": [
+   1550024001
+  ],
+  "ach": "",
+  "enemy": "Abaddon",
+  "cat": "weaponcore"
  },
  {
   "id": "WLAN_10_EnvS_001",
@@ -16048,27 +18985,6 @@
   "cat": "box"
  },
  {
-  "id": "Xion_10_EnvS_235",
-  "world": "Xion",
-  "env": "Env_SupplyBox_Recipe01_Down",
-  "x": -1047,
-  "y": 36,
-  "z": 452,
-  "init": "Close",
-  "cats": [
-   "box"
-  ],
-  "items": [],
-  "states": [
-   "Open"
-  ],
-  "records": [],
-  "names": [
-   "Xion_10_EnvS_235"
-  ],
-  "cat": "box"
- },
- {
   "id": "Xion_10_EnvS_239",
   "world": "Xion",
   "env": "Env_SupplyBox_Recipe01_Down",
@@ -16147,7 +19063,7 @@
     "alias": "Can_003",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Fada"
    }
   ],
   "states": [],
@@ -16173,7 +19089,7 @@
     "alias": "Can_036",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Dionísio C"
    }
   ],
   "states": [],
@@ -16199,7 +19115,7 @@
     "alias": "Can_019",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Grão-Chá Oolong"
    }
   ],
   "states": [],
@@ -16225,7 +19141,7 @@
     "alias": "Can_045",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Bayern Weissbier Dunkel"
    }
   ],
   "states": [],
@@ -16239,9 +19155,9 @@
   "id": "Xion_10_EnvS_182",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 81,
-  "y": 5,
-  "z": 8,
+  "x": -475,
+  "y": 4935,
+  "z": 220,
   "init": "Off",
   "cats": [
    "can"
@@ -16251,7 +19167,7 @@
     "alias": "Can_009",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "O Americano Machinetta"
    }
   ],
   "states": [],
@@ -16259,15 +19175,16 @@
   "names": [
    "Xion_10_EnvS_182"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
   "id": "Xion_10_EnvS_183",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": 9216,
+  "y": 3469,
+  "z": 1501,
   "init": "Off",
   "cats": [
    "can"
@@ -16277,7 +19194,7 @@
     "alias": "Can_011",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "O Macchiato de Caramelo Machinetta"
    }
   ],
   "states": [],
@@ -16285,15 +19202,16 @@
   "names": [
    "Xion_10_EnvS_183"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
   "id": "Xion_10_EnvS_184",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": 4,
+  "x": -3366,
+  "y": -2662,
+  "z": 454,
   "init": "Off",
   "cats": [
    "can"
@@ -16303,7 +19221,7 @@
     "alias": "Can_027",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Beemote Vermelho"
    }
   ],
   "states": [],
@@ -16311,15 +19229,16 @@
   "names": [
    "Xion_10_EnvS_184"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
   "id": "Xion_10_EnvS_185",
   "world": "Xion",
   "env": "Env_Can_Item",
-  "x": 63,
-  "y": 0,
-  "z": -14,
+  "x": -9785,
+  "y": -2447,
+  "z": 622,
   "init": "Off",
   "cats": [
    "can"
@@ -16329,7 +19248,7 @@
     "alias": "Can_039",
     "cat": "can",
     "unique": true,
-    "name": ""
+    "name": "Brilho da Montanha Mont Blanc"
    }
   ],
   "states": [],
@@ -16337,6 +19256,7 @@
   "names": [
    "Xion_10_EnvS_185"
   ],
+  "vending": true,
   "cat": "can"
  },
  {
@@ -16421,7 +19341,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_09",
-    "title": ""
+    "title": "Apresentando a Arca da Tec-Arca!"
    }
   ],
   "names": [
@@ -16448,7 +19368,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_10",
-    "title": ""
+    "title": "Experimente a Arca da Tec-Arca!"
    }
   ],
   "names": [
@@ -16475,7 +19395,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_20",
-    "title": ""
+    "title": "A Tec-Arca fornece o melhor serviço protegendo seus consumidores!"
    }
   ],
   "names": [
@@ -16502,7 +19422,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_19",
-    "title": ""
+    "title": "A VERDADE, Artigo 2"
    }
   ],
   "names": [
@@ -16529,7 +19449,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Quest_Request_008_01",
-    "title": ""
+    "title": "DB372-25"
    }
   ],
   "names": [
@@ -16556,7 +19476,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_12",
-    "title": ""
+    "title": "Carta de Solicitação"
    }
   ],
   "names": [
@@ -16583,7 +19503,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_13",
-    "title": ""
+    "title": "Procura-se Ajuda"
    }
   ],
   "names": [
@@ -16610,7 +19530,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_14",
-    "title": ""
+    "title": "Panfleto da Aliança de Libertação de Xion"
    }
   ],
   "names": [
@@ -16637,7 +19557,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_15",
-    "title": ""
+    "title": "Diário de Aaron"
    }
   ],
   "names": [
@@ -16664,7 +19584,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_13",
-    "title": ""
+    "title": "Corações de Plástico, Vol. 5"
    }
   ],
   "names": [
@@ -16691,7 +19611,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_26",
-    "title": ""
+    "title": "Aos meus aliados"
    }
   ],
   "names": [
@@ -16718,7 +19638,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_07",
-    "title": ""
+    "title": "Xion nº 1"
    }
   ],
   "names": [
@@ -16745,7 +19665,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_09",
-    "title": ""
+    "title": "Xion nº 3"
    }
   ],
   "names": [
@@ -16772,7 +19692,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_11",
-    "title": ""
+    "title": "Xion nº 5"
    }
   ],
   "names": [
@@ -16799,7 +19719,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_27",
-    "title": ""
+    "title": "Livro da Fé e Sabedoria 2:1-4"
    }
   ],
   "names": [
@@ -16826,7 +19746,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_28",
-    "title": ""
+    "title": "Como Falar com Estilo"
    }
   ],
   "names": [
@@ -16853,7 +19773,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_15",
-    "title": ""
+    "title": "Memorando de Kasim"
    }
   ],
   "names": [
@@ -16880,7 +19800,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_34",
-    "title": ""
+    "title": "Atenção, Cidadãos 2"
    }
   ],
   "names": [
@@ -16907,7 +19827,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_33",
-    "title": ""
+    "title": "Atenção, Cidadãos 1"
    }
   ],
   "names": [
@@ -16934,7 +19854,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_09",
-    "title": ""
+    "title": "Maldita seja a Realeza dos Céus!"
    }
   ],
   "names": [
@@ -16961,7 +19881,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_10",
-    "title": ""
+    "title": "Anúncio de Arrecadação: Foguete para a Colônia"
    }
   ],
   "names": [
@@ -16988,7 +19908,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_11",
-    "title": ""
+    "title": "Anjos Manipulados"
    }
   ],
   "names": [
@@ -17015,7 +19935,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_12",
-    "title": ""
+    "title": "Guia do Encontro de Oração"
    }
   ],
   "names": [
@@ -17042,7 +19962,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_13",
-    "title": ""
+    "title": "Para os Idiotas que Ainda Acreditam na Mãe Esfera"
    }
   ],
   "names": [
@@ -17069,7 +19989,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_01",
-    "title": ""
+    "title": "Observações sobre o Protocolo EVE 1"
    }
   ],
   "names": [
@@ -17096,7 +20016,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_05",
-    "title": ""
+    "title": "Os 72 Anos Perdidos - Parte 1"
    }
   ],
   "names": [
@@ -17123,7 +20043,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_06",
-    "title": ""
+    "title": "Os 72 Anos Perdidos - Parte 2"
    }
   ],
   "names": [
@@ -17150,7 +20070,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_07",
-    "title": ""
+    "title": "Os 72 Anos Perdidos - Parte 3"
    }
   ],
   "names": [
@@ -17177,7 +20097,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Day1_Memory_08",
-    "title": ""
+    "title": "Os 72 Anos Perdidos - Parte 4"
    }
   ],
   "names": [
@@ -17204,7 +20124,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_Quest_Request_001_01",
-    "title": ""
+    "title": "CT27932"
    }
   ],
   "names": [
@@ -17230,7 +20150,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Riscos"
    }
   ],
   "states": [
@@ -17260,7 +20180,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Proteção à Distância"
    }
   ],
   "states": [
@@ -17289,7 +20209,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Proteção"
    }
   ],
   "states": [],
@@ -17297,6 +20217,7 @@
   "names": [
    "Xion_10_EnvS_080"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17316,7 +20237,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento Crít."
    }
   ],
   "states": [],
@@ -17324,6 +20245,7 @@
   "names": [
    "Xion_10_EnvS_121"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17343,7 +20265,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Proteção"
    }
   ],
   "states": [],
@@ -17351,6 +20273,7 @@
   "names": [
    "Xion_10_EnvS_122"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17370,7 +20293,7 @@
     "cat": "gear",
     "unique": true,
     "equip": "",
-    "name": ""
+    "name": "Componente de Aprimoramento Beta"
    }
   ],
   "states": [],
@@ -17378,6 +20301,7 @@
   "names": [
    "Xion_10_EnvS_123"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17399,7 +20323,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_11",
-    "title": ""
+    "title": "Lamento dos Encurralados"
    }
   ],
   "names": [
@@ -17426,7 +20350,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Quest_Request_005_01",
-    "title": ""
+    "title": "Memória de Matthew"
    }
   ],
   "names": [
@@ -17453,7 +20377,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_30",
-    "title": ""
+    "title": "Quem São Vocês?"
    }
   ],
   "names": [
@@ -17480,7 +20404,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_32",
-    "title": ""
+    "title": "Monólogo de um Homem Preso"
    }
   ],
   "names": [
@@ -17507,7 +20431,7 @@
    {
     "kind": "memory",
     "ach": "Ach_Album_Unlock_Item_Records_Xion_Memory_31",
-    "title": ""
+    "title": "Deixa Eu Sair"
    }
   ],
   "names": [
@@ -17644,7 +20568,9 @@
     "name": "Brincos de Guirlanda"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_231"
@@ -17671,7 +20597,9 @@
     "name": "Protetor de Orelhas do Trenó"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_232"
@@ -17698,7 +20626,9 @@
     "name": "Garota Natalina"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_233"
@@ -17725,10 +20655,42 @@
     "name": "Óculos de Cristais de Neve"
    }
   ],
-  "states": [],
+  "states": [
+   "B"
+  ],
   "records": [],
   "names": [
    "Xion_10_EnvS_234"
+  ],
+  "cat": "outfit"
+ },
+ {
+  "id": "Xion_10_EnvS_235",
+  "world": "Xion",
+  "env": "Env_SupplyBox_Recipe01_Down",
+  "x": -1047,
+  "y": 36,
+  "z": 452,
+  "init": "Close",
+  "cats": [
+   "outfit",
+   "box"
+  ],
+  "items": [
+   {
+    "alias": "BS_Christmas_01",
+    "cat": "outfit",
+    "unique": true,
+    "equip": "BS_Christmas_01",
+    "name": "Vestido Natalino"
+   }
+  ],
+  "states": [
+   "Open"
+  ],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_235"
   ],
   "cat": "outfit"
  },
@@ -17798,5 +20760,375 @@
    "Xion_10_EnvS_240"
   ],
   "cat": "outfit"
+ },
+ {
+  "id": "Xion_10_E_CharS_174",
+  "world": "Xion",
+  "env": "Enemy",
+  "x": 13193,
+  "y": 987,
+  "z": 1567,
+  "init": "",
+  "cats": [
+   "passcode"
+  ],
+  "states": [],
+  "records": [
+   {
+    "kind": "passcode",
+    "ach": "Ach_Album_Unlock_Item_Records_Xion_Passcode_02",
+    "title": "θθκκκε"
+   }
+  ],
+  "names": [
+   "Xion_10_E_CharS_174"
+  ],
+  "items": [],
+  "npcs": [
+   1610024174
+  ],
+  "ach": "",
+  "enemy": "drone",
+  "cat": "passcode"
+ },
+ {
+  "id": "Xion_10_EnvS_220",
+  "world": "Xion",
+  "env": "Photo",
+  "x": 6814,
+  "y": -1574,
+  "z": 2466,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_220"
+  ],
+  "ach": "PhotoChallenge_MemoryOfXion_Complete",
+  "need": "PhotoChallenge_MemoryOfXion_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Dentro das Memórias"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_222",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -5404,
+  "y": -3082,
+  "z": -79,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_222"
+  ],
+  "ach": "PhotoChallenge_Cat_2",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Raro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_223",
+  "world": "Xion",
+  "env": "Photo",
+  "x": 10268,
+  "y": -2683,
+  "z": 1438,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_223"
+  ],
+  "ach": "PhotoChallenge_Cat_3",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Extravagante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_224",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -317,
+  "y": 5891,
+  "z": 1188,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_224"
+  ],
+  "ach": "PhotoChallenge_Cat_4",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Fofo"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_225",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -13247,
+  "y": 12354,
+  "z": -1785,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_225"
+  ],
+  "ach": "PhotoChallenge_Cat_5",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Gracioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_226",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -5038,
+  "y": 4090,
+  "z": 386,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_226"
+  ],
+  "ach": "PhotoChallenge_Cat_6",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Precioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_227",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -6121,
+  "y": -2331,
+  "z": 746,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_227"
+  ],
+  "ach": "PhotoChallenge_Cat_7",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Alegre"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_228",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -9937,
+  "y": 3873,
+  "z": 317,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_228"
+  ],
+  "ach": "PhotoChallenge_Cat_8",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Puro"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_229",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -20299,
+  "y": 17732,
+  "z": 903,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_229"
+  ],
+  "ach": "PhotoChallenge_Cat_9",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Misterioso"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_10_EnvS_230",
+  "world": "Xion",
+  "env": "Photo",
+  "x": -14246,
+  "y": 18753,
+  "z": 117,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_10_EnvS_230"
+  ],
+  "ach": "PhotoChallenge_Cat_10",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Sonhador"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_12_EnvS_004",
+  "world": "Xion",
+  "env": "Photo",
+  "x": 3098,
+  "y": 3544,
+  "z": 23,
+  "init": "",
+  "cats": [
+   "photo"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_12_EnvS_004"
+  ],
+  "ach": "PhotoChallenge_Cat_1",
+  "need": "PhotoChallenge_Cat_Acquire",
+  "items": [
+   {
+    "alias": "",
+    "cat": "photo",
+    "unique": false,
+    "name": "Gato Vibrante"
+   }
+  ],
+  "cat": "photo"
+ },
+ {
+  "id": "Xion_21_E_CharS_001",
+  "world": "Xion",
+  "env": "Enemy",
+  "x": 34284,
+  "y": -1326,
+  "z": -34652,
+  "init": "",
+  "cats": [
+   "weaponcore",
+   "gear"
+  ],
+  "states": [],
+  "records": [],
+  "names": [
+   "Xion_21_E_CharS_001"
+  ],
+  "items": [
+   {
+    "alias": "WeaponCore",
+    "cat": "weaponcore",
+    "unique": false,
+    "name": "Núcleo de Arma"
+   }
+  ],
+  "npcs": [
+   1621024001
+  ],
+  "ach": "",
+  "enemy": "Naytiba Não Identificado",
+  "cat": "weaponcore"
  }
 ]
