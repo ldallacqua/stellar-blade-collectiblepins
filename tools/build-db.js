@@ -1,5 +1,5 @@
 // Builds the marker database for the mod from the exported tables and the level harvests.
-// Output: OutfitPins/scripts/outfit_db.lua (a Lua table the mod loads) and data/markers.json.
+// Output: CollectiblePins/scripts/outfit_db.lua (a Lua table the mod loads) and data/markers.json.
 // Usage: node tools/build-db.js
 const fs = require('fs');
 const path = require('path');
@@ -86,7 +86,7 @@ const lua = [
   '}',
   '',
 ].join('\n');
-fs.writeFileSync(path.join(ROOT, 'OutfitPins', 'scripts', 'outfit_db.lua'), lua);
+fs.writeFileSync(path.join(ROOT, 'CollectiblePins', 'scripts', 'outfit_db.lua'), lua);
 
 const perWorld = {};
 for (const m of list) perWorld[m.world] = (perWorld[m.world] || 0) + 1;

@@ -5,7 +5,7 @@
 shared.pendingJob = function()
     local lines = {}
     local function add(...) lines[#lines + 1] = table.concat({ ... }, "\t") end
-    local root = _G.OUTFITPINS_UI_ROOT
+    local root = _G.COLLECTIBLEPINS_UI_ROOT
     if not (root and root:IsValid()) then writeFile("hud_compass.txt", "no compass root\n"); return end
     local target
     local seen = 0

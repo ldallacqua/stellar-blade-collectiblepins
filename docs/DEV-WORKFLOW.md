@@ -2,21 +2,21 @@
 
 Paths below use placeholders:
 - `GAME` = `<SteamLibrary>\steamapps\common\StellarBlade\SB\Binaries\Win64`;
-- `MOD` = `GAME\ue4ss\Mods\OutfitPins`.
+- `MOD` = `GAME\ue4ss\Mods\CollectiblePins`.
 
 On the original machine `<SteamLibrary>` is `C:\Program Files (x86)\Steam`.
 
 ## Deploy
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\deploy.ps1            # copies OutfitPins\scripts\*.lua to MOD\scripts
+powershell -ExecutionPolicy Bypass -File tools\deploy.ps1            # copies CollectiblePins\scripts\*.lua to MOD\scripts
 powershell -ExecutionPolicy Bypass -File tools\deploy.ps1 -Game "D:\SteamLibrary\steamapps\common\StellarBlade\SB\Binaries\Win64"
 ```
 
 - UE4SS loads mods at game start.
 - To pick up changes, either restart the game (ask the user first) or hot-load through the dev
   channel.
-- `MOD\..\mods.txt` must contain `OutfitPins : 1`.
+- `MOD\..\mods.txt` must contain `CollectiblePins : 1`.
 
 Launch and kill. Kill only with the user's OK, since it loses unsaved progress:
 
@@ -43,7 +43,7 @@ vezes os mesmos itens, fala isso pra próxima IA também". To test pickups again
 3. Copy the backup over `%LOCALAPPDATA%\SB\Saved\SaveGames\<id>\StellarBladeSave00.sav` and set
    its date to now, so Steam Cloud treats the local file as the newest. Never print or commit the
    `<id>` folder name.
-4. Delete `Mods\OutfitPins\out\collected.txt`. The mod only ever *adds* collected facts, so
+4. Delete `Mods\CollectiblePins\out\collected.txt`. The mod only ever *adds* collected facts, so
    without this the restored items would stay hidden. It is rebuilt from the save file on the
    first parse (log `save no disco: +N novos [...]`).
 5. Start the game. Check that the first parse matches the chosen checkpoint. Confirm the
@@ -91,7 +91,7 @@ Ready-made commands are in `devcmds/`; see its README for which ones are safe.
 
 ## Logs
 
-- `GAME\ue4ss\UE4SS.log` holds the mod's lines (`[OutfitPins] ...`), hook registrations, and Lua
+- `GAME\ue4ss\UE4SS.log` holds the mod's lines (`[CollectiblePins] ...`), hook registrations, and Lua
   errors.
 - Useful lines:
   - `carregado: N marcadores em M mundos`;
@@ -141,7 +141,7 @@ The game's Lua 5.4 can run pure-Lua tests through the dev channel. `devcmds/test
 loads fresh copies of the modules from `MOD\out\test\`, never the running mod's scripts. It
 registers no hook and touches no game object.
 
-1. Copy `OutfitPins\scripts\{main,tracker,collect_db}.lua` to `MOD\out\test\`.
+1. Copy `CollectiblePins\scripts\{main,tracker,collect_db}.lua` to `MOD\out\test\`.
 2. Write `MOD\out\test\test_state.txt` with `savestate.js` from a save copy.
 3. Run `test_tracker.lua` through the dev channel. It checks that the files compile and runs the
    live-rule checks.

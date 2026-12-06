@@ -1,9 +1,9 @@
--- Read-only, runs once on the next map Tick (wraps _G.OUTFITPINS_MAP_TICK, then restores it).
+-- Read-only, runs once on the next map Tick (wraps _G.COLLECTIBLEPINS_MAP_TICK, then restores it).
 -- Goal: learn how the game's own map icons do hover (cursor position, hovered icon, sound) so our
 -- pins can show their label on hover and play the same sound. Writes out\map_hover.txt.
 -- Safe reads only: class/function/property NAMES, object properties, a few typed fields
 -- (generic value dumps crashed the game once, see probe_map3).
-local orig = _G.OUTFITPINS_MAP_TICK
+local orig = _G.COLLECTIBLEPINS_MAP_TICK
 local PAT = { "hover", "cursor", "focus", "select", "sound", "tooltip", "info", "near", "pointer", "mouse", "click", "pin", "detail", "desc", "name" }
 local lines = {}
 local function add(...) local t = {} for i = 1, select("#", ...) do t[#t + 1] = tostring((select(i, ...))) end lines[#lines + 1] = table.concat(t, " ") end
@@ -105,8 +105,8 @@ local function probe(map)
     log("sonda do mapa: %d linhas em out\\map_hover.txt", #lines)
 end
 
-_G.OUTFITPINS_MAP_TICK = function(ctx)
-    _G.OUTFITPINS_MAP_TICK = orig
+_G.COLLECTIBLEPINS_MAP_TICK = function(ctx)
+    _G.COLLECTIBLEPINS_MAP_TICK = orig
     local ok, err = pcall(probe, unwrap(ctx))
     if not ok then writeFile("map_hover.txt", table.concat(lines, "\n") .. "\nERRO " .. tostring(err) .. "\n"); log("sonda do mapa: erro %s", tostring(err)) end
     if orig then orig(ctx) end

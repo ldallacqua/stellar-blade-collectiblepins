@@ -284,7 +284,7 @@ loaded in a world (ENGINE notes §8).
 - `volumeFor(alias)`: the `SBWorldMapVolume` whose `MapAlias` matches. Cached per world+alias.
 - Placement formula and container details: see MAP-WIDGET.
 
-## Files the mod writes (in `Mods/OutfitPins/out/`)
+## Files the mod writes (in `Mods/CollectiblePins/out/`)
 
 | File | Content |
 |---|---|

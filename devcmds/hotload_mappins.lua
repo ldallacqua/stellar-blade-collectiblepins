@@ -1,5 +1,5 @@
 -- Hot-loads mappins.lua (and icons.lua) from out\test\ into the running game. The map Tick hook
--- calls _G.OUTFITPINS_MAP_TICK, so install() only swaps that function; nothing is re-hooked.
+-- calls _G.COLLECTIBLEPINS_MAP_TICK, so install() only swaps that function; nothing is re-hooked.
 -- The new module removes the old module's widgets from the map by name when it first builds
 -- (removeStale). The compass (ui.lua) cannot be swapped like this: it needs a game restart.
 local dir = outDir .. "test\\"

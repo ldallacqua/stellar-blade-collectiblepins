@@ -4,8 +4,8 @@
 -- Every object handed to live.lua is valid only during the tick in which it was returned, like
 -- a game object that streaming may unload and GC may free afterwards. Touching one in a later
 -- tick raises "objeto de outro tick", the test's stand-in for the UObject::IsUnreachable crash.
--- Setup: copy OutfitPins\scripts\live.lua to MOD\out\test\ (and the old one as live_old.lua:
--- git show 6c9561a:OutfitPins/scripts/live.lua > MOD\out\test\live_old.lua).
+-- Setup: copy CollectiblePins\scripts\live.lua to MOD\out\test\ (and the old one as live_old.lua:
+-- git show 6c9561a:CollectiblePins/scripts/live.lua > MOD\out\test\live_old.lua).
 local dir = outDir .. "test\\"
 local ALLOWED = { string = 1, table = 1, math = 1, pairs = 1, ipairs = 1, next = 1, type = 1,
     tostring = 1, tonumber = 1, select = 1, pcall = 1, error = 1, assert = 1, setmetatable = 1,

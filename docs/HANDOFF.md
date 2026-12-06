@@ -186,7 +186,7 @@ boxes. These are baseline observations.
   The player confirmed the vending pins and collected Beemote Vermelho from another
   machine. The log recorded the acquisition actor going Off to On at 1 m before the save.
 - The user decided to start a new playthrough. The repeatable 00:48 test base is
-  now stored as `Mods/OutfitPins/out/test-base/StellarBladeSave00_0048.sav`, outside
+  now stored as `Mods/CollectiblePins/out/test-base/StellarBladeSave00_0048.sav`, outside
   the game's rolling backup folder. Two surviving copies of the base matched byte
   for byte before setting aside this reference. The original real-progress save
   could not be located after the test restart. The corresponding collected cache
@@ -196,10 +196,10 @@ boxes. These are baseline observations.
 
 | Test | Setup | Result |
 | --- | --- | --- |
-| Xion → Terras Áridas | OutfitPins enabled with the original mod configuration | Crash. Local UE4SS symbols point to remote object property access (`UObjectBase::IsA`). |
-| Xion → Terras Áridas | First OutfitPins guard. ConsoleEnablerMod and CheatManagerEnablerMod disabled | Crash. Local symbols point to `UObject::IsUnreachable` during a Lua `IsValid()` check. |
-| Xion → Terras Áridas | OutfitPins and both auxiliary mods disabled | Entered Terras Áridas. Saved and verified the reusable checkpoint. |
-| Continue → Terras Áridas | Old LoadMap guard. OutfitPins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
+| Xion → Terras Áridas | CollectiblePins enabled with the original mod configuration | Crash. Local UE4SS symbols point to remote object property access (`UObjectBase::IsA`). |
+| Xion → Terras Áridas | First CollectiblePins guard. ConsoleEnablerMod and CheatManagerEnablerMod disabled | Crash. Local symbols point to `UObject::IsUnreachable` during a Lua `IsValid()` check. |
+| Xion → Terras Áridas | CollectiblePins and both auxiliary mods disabled | Entered Terras Áridas. Saved and verified the reusable checkpoint. |
+| Continue → Terras Áridas | Old LoadMap guard. CollectiblePins enabled, both auxiliary mods disabled | Reached the map and the game stayed responsive. The compass did not return. The log had only recognized `LobbyWorld`. |
 | Continue → Terras Áridas | Fix below. Same mod config | **Passed (test A, 2026-12-06).** The guard released, the compass returned and the map hook attached, with no errors. Log order below. The player still has to confirm the map pins and hover by eye. |
 | Terras Áridas → Xion → Terras Áridas, walking | Fix below. Same mod config | First walk to Xion **crashed** in `live.lua` (HISTORY #23, not the transition). With that fixed, **passed (test B, 2026-12-06)**: cycles #2 and #3, compass and map pins back each time (section "Night session"). |
 
@@ -214,7 +214,7 @@ cached actor and widget references, and queued work checks the world address aga
 - Cause: in this UE4SS build each LoadMap callback reaches only the first mod that registered
   it. This is upstream issue #1142, fixed by PR #1143 in Jan 2026, long after 47477f8.
   `BPModLoaderMod` (`Mods/BPModLoaderMod/Scripts/main.lua:292`) is enabled, loads before
-  OutfitPins and registers `RegisterLoadMapPostHook`. No earlier mod registers a pre hook.
+  CollectiblePins and registers `RegisterLoadMapPostHook`. No earlier mod registers a pre hook.
 - Lua hooks present in this build: LoadMap, InitGameState, BeginPlay and EndPlay pre/post.
   There is no EngineTick, ActorTick or ViewportTick hook. `HookBeginPlay = 0`.
 - `GameplayStatics:GetRealTimeSeconds(viewport world)` read 913 s and then 916 s in Terras
@@ -253,14 +253,14 @@ that was running on 2026-12-06, the save watcher saw only the arrival autosave, 
 numbers can shift if the Lobby's own InitGameState is counted as #1):
 
 ```
-[OutfitPins] mundo: /Game/Lobby/Lobby -> LobbyWorld (0 marcadores)
-[OutfitPins] ciclo: #1 LoadMap pre: troca de mapa começou; ...
-[OutfitPins] ciclo: #1 viewport ... / InitGameState pre / InitGameState post
-[OutfitPins] ciclo: #1 viewport aponta para outro mundo (relógio do mundo em 0.0 s; ...)
-[OutfitPins] ciclo: #1 mundo estável: ... LoadMap post não veio; retomando (+X s)
-[OutfitPins] mundo: /Game/Art/BG/WorldMap/E03_WasteLand_P/E03_WasteLand_P -> WasteLandA (N marcadores)
-[OutfitPins] bússola atualizada pelo tick de ... / bússola presa ao HUD: ...
-[OutfitPins] pins do mapa: ligados            (after opening the menu → Mapa)
+[CollectiblePins] mundo: /Game/Lobby/Lobby -> LobbyWorld (0 marcadores)
+[CollectiblePins] ciclo: #1 LoadMap pre: troca de mapa começou; ...
+[CollectiblePins] ciclo: #1 viewport ... / InitGameState pre / InitGameState post
+[CollectiblePins] ciclo: #1 viewport aponta para outro mundo (relógio do mundo em 0.0 s; ...)
+[CollectiblePins] ciclo: #1 mundo estável: ... LoadMap post não veio; retomando (+X s)
+[CollectiblePins] mundo: /Game/Art/BG/WorldMap/E03_WasteLand_P/E03_WasteLand_P -> WasteLandA (N marcadores)
+[CollectiblePins] bússola atualizada pelo tick de ... / bússola presa ao HUD: ...
+[CollectiblePins] pins do mapa: ligados            (after opening the menu → Mapa)
 ```
 
 The player checks that the compass appears and that the map shows pins and hover labels.
@@ -297,11 +297,11 @@ If the game crashes, analyze the minidump (DEV-WORKFLOW) and compare the last `c
 with the stack.
 
 The active test save was left in Terras Áridas. Both repeatable test saves are held under
-`Mods/OutfitPins/out/test-base/` outside UE4SS's rotating `SaveBackup` folder.
+`Mods/CollectiblePins/out/test-base/` outside UE4SS's rotating `SaveBackup` folder.
 `StellarBladeSave00_0048.sav` is the Xion baseline. `StellarBladeSave00_TerrasAridas.sav`
 is the successful Terras Áridas checkpoint. Use the restore procedure in
 `docs/DEV-WORKFLOW.md`. The original mod configuration and crash evidence remain local.
-The current session has OutfitPins enabled and both auxiliary mods disabled.
+The current session has CollectiblePins enabled and both auxiliary mods disabled.
 
 ## Enemy drops, ground modules and photo challenges
 
@@ -404,7 +404,8 @@ and probably fishing spots, which are unclear but treated as excluded.
 
 ## 2. Local development setup
 
-- Repo: `C:\dev\stellar-blade-outfitpins`.
+- Repo: `C:\dev\stellar-blade-outfitpins` (the local folder kept its old name), GitHub
+  `ldallacqua/stellar-blade-collectiblepins`.
 - Use `docs/DEV-WORKFLOW.md` for deploy, screenshots, the dev channel and safe save
   restores. Dev mode was active in the session used to inspect the stuck guard.
 - The mod folder holds local exports of the game tables. Use `tools/sync-raw.ps1`
@@ -692,7 +693,7 @@ Original checklist:
 The user is in **Xion**. The current database has there: about 30 documents, 8 cans, 5 memory
 sticks, 8 outfits, 6 gear, plus boxes and chests.
 
-1. Deploy with `tools/deploy.ps1`. It copies all `OutfitPins/scripts/*.lua`, including the new
+1. Deploy with `tools/deploy.ps1`. It copies all `CollectiblePins/scripts/*.lua`, including the new
    `labels.lua` and `collect_db.lua`. The running game keeps the old code until it restarts.
 2. **Ask the user before restarting the game.** Suggest saving at a camp first. Do not
    hot-load: all four modules changed, and their hooks cannot be unregistered.
@@ -716,7 +717,7 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
 
 - **1 s hitch when closing a menu.** The user asked whether the mod causes it. It is not the old
   map-widget leak, which came later. F6 is *not* a valid test because the hooks still run. Test by
-  setting `OutfitPins : 0` in `mods.txt` and comparing. Not done yet.
+  setting `CollectiblePins : 0` in `mods.txt` and comparing. Not done yet.
 - Whether plain supply boxes and chests should show by default. They are the bulk: 233
   boxes/chests vs 463 real collectibles.
 - Seen in `UE4SS.log` during session 2, with the old code. Neither crashed the game:
