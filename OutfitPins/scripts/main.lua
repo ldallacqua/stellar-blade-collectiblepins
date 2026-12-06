@@ -147,19 +147,28 @@ end
 -- Achar o save exige uma busca geral (~0,4 s, uma vez). Se ele já tiver sumido, vale o que
 -- ficou gravado em out/collected.txt; viagens entre mapas não leem de novo, e os ganchos ao
 -- vivo do tracker acompanham itens e caixas.
+-- O jogo também grava ao chegar no mapa (o arquivo do save muda nessa hora), e isso pode
+-- segurar o contexto até ~19 s: aí a leitura aos 22 s já não acha o save completo. Enquanto
+-- nenhum save completo tiver sido lido desde o menu principal, cada gravação que termina arma
+-- mais uma tentativa, sempre com a mesma espera de 3 s com o jogo livre.
 local SCAN_AFTER = 9
+local IDLE_BEFORE_READ = 3
 local lastWorldName = nil
 local worldEnteredAt = 0
 local armed, fullSinceLobby, idleSince = false, false, nil
+local ctxBusy, ctxSince = false, 0
 local checking = false
 
 local function readSaves()
+    -- A leitura roda no tick seguro, um pouco depois de agendada: confere de novo.
+    if #tracker.contextSaves() > 0 then armed = true; idleSince = nil; return end
     local t0 = os.clock()
     local all = FindAllOf("SBSaveGame") or {}
     local findMs = (os.clock() - t0) * 1000
     local ok, added, report, full = pcall(tracker.scanList, all)
     if ok and full then fullSinceLobby = true end
-    log("save em memória: %s (busca %.0f ms)%s", ok and string.format("+%d itens [%s]", added, report) or tostring(added),
+    log("save em memória (%d s no mapa): %s (busca %.0f ms)%s", os.time() - worldEnteredAt,
+        ok and string.format("+%d novos [%s]", added, report) or tostring(added),
         findMs, (ok and not full) and " (sem save completo)" or "")
 end
 
@@ -179,6 +188,7 @@ LoopAsync(1000, function()
                 log("mundo: %s -> %s (%d marcadores)", tostring(current.worldPath), tostring(current.worldAlias), n)
                 worldEnteredAt = os.time()
                 idleSince = nil
+                ctxBusy = false
                 if current.worldPath and current.worldPath:find("Lobby") then fullSinceLobby = false end
                 armed = not fullSinceLobby
             end
@@ -189,11 +199,26 @@ LoopAsync(1000, function()
                 ui.attach(p)
                 if okM then pcall(mappins.attach, p) end
             end
+            -- Só olha os ponteiros de contexto (barato); nunca lê o save enquanto estão ativos.
+            local busy = #tracker.contextSaves() > 0
+            if busy ~= ctxBusy then
+                ctxBusy = busy
+                if busy then
+                    ctxSince = os.time()
+                    log("save: jogo carregando/gravando (%d s no mapa)", os.time() - worldEnteredAt)
+                else
+                    log("save: jogo livre (%d s no mapa, ocupado por %d s)", os.time() - worldEnteredAt, os.time() - ctxSince)
+                    if not fullSinceLobby and not armed then
+                        armed = true
+                        log("save: nova tentativa de leitura depois da gravação")
+                    end
+                end
+            end
             if not armed then return end
             if os.time() - worldEnteredAt < SCAN_AFTER then return end
-            if #tracker.contextSaves() > 0 then idleSince = nil; return end
+            if busy then idleSince = nil; return end
             idleSince = idleSince or os.time()
-            if os.time() - idleSince < 3 then return end
+            if os.time() - idleSince < IDLE_BEFORE_READ then return end
             armed = false
             -- Ler o save também no tick seguro, quando houver um.
             if ui.hasTick() then shared.pendingJob = readSaves else readSaves() end

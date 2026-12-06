@@ -103,7 +103,25 @@ Never touch the original. Then:
 ```bash
 node tools/debug/savescan.js copy.sav > envs.tsv        # alias \t state \t dropped
 node tools/analysis/statejoin.js . envs.tsv 'Corpse|Records|SupplyBox'
+node tools/debug/savestate.js copy.sav > state.txt      # collected.txt format: I/A/E/S/D/P lines
+node tools/analysis/donecheck.js state.txt [World] [--list]   # tracker rules, counts per world+category
 ```
+
+Keep the copy and `state.txt` outside the repo, e.g. in a temp folder. They hold the user's
+progress.
+
+## Testing tracker logic without restarting the game
+
+The game's Lua 5.4 can run pure-Lua tests through the dev channel. `devcmds/test_tracker.lua`
+loads fresh copies of the modules from `MOD\out\test\`, never the running mod's scripts. It
+registers no hook and touches no game object.
+
+1. Copy `OutfitPins\scripts\{main,tracker,collect_db}.lua` to `MOD\out\test\`.
+2. Write `MOD\out\test\test_state.txt` with `savestate.js` from a save copy.
+3. Run `test_tracker.lua` through the dev channel. It checks that the files compile and runs the
+   live-rule checks.
+4. Diff `MOD\out\test\result.tsv` against `donecheck.js` columns 1–6. They must be identical.
+   They were on 2026-12-06.
 
 ## Analysis scripts
 

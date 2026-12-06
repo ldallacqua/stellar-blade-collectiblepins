@@ -2979,7 +2979,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_DED20_Memory_14",
-    "title": "<StoryTitle_1>: : : ALERTA : : :</>"
+    "title": ": : : ALERTA : : :"
    }
   ],
   "names": [
@@ -4263,6 +4263,7 @@
   "names": [
    "DED30_EnvS_002"
   ],
+  "reward": true,
   "cat": "outfit"
  },
  {
@@ -5403,7 +5404,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ME04_Memory_14",
-    "title": "Capítulo da Provação 1-<StoryTitle_1>β</>"
+    "title": "Capítulo da Provação 1-β"
    }
   ],
   "names": [
@@ -9505,7 +9506,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9535,7 +9535,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9565,7 +9564,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9595,7 +9593,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9706,7 +9703,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9840,7 +9836,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9870,7 +9865,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -9900,7 +9894,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -10194,7 +10187,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_04",
-    "title": "Capítulo da Provação 5-<StoryTitle_1>δ</>"
+    "title": "Capítulo da Provação 5-δ"
    }
   ],
   "names": [
@@ -10222,7 +10215,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_06",
-    "title": "Capítulo da Salvação 0-<StoryTitle_1>Ω</>"
+    "title": "Capítulo da Salvação 0-Ω"
    }
   ],
   "names": [
@@ -10250,7 +10243,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_05",
-    "title": "Capítulo da Provação 6-<StoryTitle_1>ζ</>"
+    "title": "Capítulo da Provação 6-ζ"
    }
   ],
   "names": [
@@ -13059,7 +13052,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13089,7 +13081,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13119,7 +13110,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13175,7 +13165,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13231,7 +13220,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13469,7 +13457,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13499,7 +13486,6 @@
    }
   ],
   "states": [
-   "On",
    "GetCan"
   ],
   "records": [],
@@ -13868,7 +13854,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_02",
-    "title": "Capítulo da Provação 3-<StoryTitle_1>α</>"
+    "title": "Capítulo da Provação 3-α"
    }
   ],
   "names": [
@@ -13974,7 +13960,7 @@
     "cat": "document",
     "unique": true,
     "equip": "",
-    "name": "<Item_Records_WLB_Memory_40_Name>"
+    "name": ""
    }
   ],
   "states": [],
@@ -13982,6 +13968,7 @@
   "names": [
    "WLB_30_EnvS_042"
   ],
+  "reward": true,
   "cat": "document"
  },
  {
@@ -14001,7 +13988,7 @@
     "cat": "document",
     "unique": true,
     "equip": "",
-    "name": "<Item_Records_WLB_Memory_41_Name>"
+    "name": ""
    }
   ],
   "states": [],
@@ -14009,6 +13996,7 @@
   "names": [
    "WLB_30_EnvS_043"
   ],
+  "reward": true,
   "cat": "document"
  },
  {
@@ -14112,7 +14100,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_01",
-    "title": "Capítulo da Provação 2-<StoryTitle_1>θ</>"
+    "title": "Capítulo da Provação 2-θ"
    }
   ],
   "names": [
@@ -14140,7 +14128,7 @@
    {
     "kind": "document",
     "ach": "Ach_Album_Unlock_Item_Records_ETC_Memory_03",
-    "title": "Capítulo da Provação 4-<StoryTitle_1>λ</>"
+    "title": "Capítulo da Provação 4-λ"
    }
   ],
   "names": [
@@ -17297,6 +17285,7 @@
   "names": [
    "Xion_10_EnvS_080"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17324,6 +17313,7 @@
   "names": [
    "Xion_10_EnvS_121"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17351,6 +17341,7 @@
   "names": [
    "Xion_10_EnvS_122"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17378,6 +17369,7 @@
   "names": [
    "Xion_10_EnvS_123"
   ],
+  "reward": true,
   "cat": "gear"
  },
  {
@@ -17649,6 +17641,7 @@
   "names": [
    "Xion_10_EnvS_231"
   ],
+  "reward": true,
   "cat": "outfit"
  },
  {
@@ -17676,6 +17669,7 @@
   "names": [
    "Xion_10_EnvS_232"
   ],
+  "reward": true,
   "cat": "outfit"
  },
  {
@@ -17703,6 +17697,7 @@
   "names": [
    "Xion_10_EnvS_233"
   ],
+  "reward": true,
   "cat": "outfit"
  },
  {
@@ -17730,6 +17725,7 @@
   "names": [
    "Xion_10_EnvS_234"
   ],
+  "reward": true,
   "cat": "outfit"
  },
  {

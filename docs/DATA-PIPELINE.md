@@ -83,13 +83,22 @@ Builder rules in short:
   - `AlbumTable` → achievement → (ChangeState, ZoneEnvSpawnAlias, EnvState) → world object.
   - Category = MemoryStick → `memory`, Document → `document`, PassCode → `passcode`.
   - Done = all of the marker's record achievements.
-- Cans: `CanTable` → Acquire/Detect object. Done = item owned. NieR cans: state `On`/`GetCan`.
+- Cans: `CanTable` → Acquire/Detect object. Done = item owned.
+  - NieR cans: done = state `GetCan` or dropped.
+  - They start `On`. Until 2026-12-06 the builder also counted `On` as done, which would have
+    hidden every NieR can.
 - Boxes:
   - Every `Env_SupplyBox*`, plus any object whose reward groups (resolved through nested groups)
     contain a notable item.
   - Category = best item: outfit > exospine > cores > gear > passcode > can > document > memory.
     Otherwise `chest` for locked/puzzle/countdown boxes, or `box`.
   - Done = `Open`/dropped, or all *direct, unique* items owned.
+  - A non-box object that grants notable items is a **reward switch**: `reward = true`. The
+    tracker counts it as unavailable while it is `Off`; see GAME-DATA.
+- Text: rich-text markup is stripped, e.g. `Capítulo 1-<StoryTitle_1>β</>` → `Capítulo 1-β`.
+  Unfilled placeholders such as `<Item_Records_WLB_Memory_40_Name>` become `''`, and the mod
+  falls back to the category word.
+- Sanity check: no marker may count its own `init` state as done. On 2026-12-06 the count was 0.
 - Angel remains: `bodycore`/`betacore`, done = state `On`.
 - Loose pickups (EventItemTable, SaveType Save): gear, exospine, cores. Done = picked near the
   marker (live).
@@ -104,3 +113,7 @@ Builder rules in short:
 - `node tools/debug/savescan.js <copy of save>.sav > envs.tsv` writes alias, state and dropped.
 - `node tools/analysis/statejoin.js . envs.tsv '<regex on env type>'` shows the state
   distribution per object type.
+- `node tools/debug/savestate.js <copy>.sav > state.txt` writes the full collected state in the
+  `collected.txt` format.
+- `node tools/analysis/donecheck.js state.txt [World] [--list]` applies the tracker rules and
+  prints done / unavailable / open per world and category.

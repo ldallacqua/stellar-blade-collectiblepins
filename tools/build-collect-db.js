@@ -53,10 +53,16 @@ if (fs.existsSync(nm2)) for (const l of fs.readFileSync(nm2, 'utf8').split(/\r?\
   if (key && local && local !== key) text.set(key, local);
 }
 const needKeys = new Map(); // key -> string table
+// Game text can carry rich-text markup ("Capítulo 1-<StoryTitle_1>β</>") or be an unfilled
+// placeholder ("<Item_Records_WLB_Memory_40_Name>"). Keep only plain text; '' means "no name".
+function cleanText(t) {
+  if (!t || /^<[^<>]*>$/.test(t)) return '';
+  return t.replace(/<[^<>]*>/g, '').trim();
+}
 function str(table, key) {
   if (!key || key === 'None') return '';
   if (!text.has(key)) needKeys.set(key, table);
-  return text.get(key) || '';
+  return cleanText(text.get(key) || '');
 }
 const itemName = (alias) => {
   const it = items.get(alias);
@@ -172,8 +178,8 @@ for (const c of cans) {
   m.cats.add('can');
   if (/Nier/.test(c._row)) {
     // NieR cans all give the same currency item, so only the object's state says it was picked.
+    // Env_Can_Nier starts On (InitStateTag) and drops its reward on GetCan: On is NOT "picked".
     m.nier = true;
-    m.states.add('On');
     m.states.add('GetCan');
     m.items.push({ alias: c.ItemAlias, cat: 'can', unique: false, name: str('ItemStringTable', items.get(c.ItemAlias) ? items.get(c.ItemAlias).Name : '') });
   } else {
@@ -218,6 +224,11 @@ for (const s of spawns) {
   if (isBox) {
     m.cats.add(CHEST_RE.test(s.EnvAlias) ? 'chest' : 'box');
     m.states.add('Open');
+  } else {
+    // A switch that grants items when an action happens elsewhere (Env_EnvState_*Phase: quest
+    // drones, Christmas target drones, epilogue NPCs). Not a pickup: while it is Off the reward is
+    // not available, so the mod counts it as unavailable (as the outfit-only mod did).
+    m.reward = true;
   }
 }
 
@@ -261,6 +272,8 @@ const lua = [
   '-- cat: categoria; ach: conquista que marca como pego; states: estados do objeto que contam como pego;',
   '-- init: estado inicial do objeto; names: outros nomes do mesmo objeto (save e ganchos);',
   '-- items: itens que decidem o nome e, se unique, contam como pego quando você já tem todos.',
+  '-- pickup: item solto no chão; nier: lata NieR (só o estado diz se foi pega);',
+  '-- reward: recompensa de uma ação em outro lugar (drone, NPC): desligada = indisponível.',
   'return {',
   '  worlds = {',
   ...worldPaths.map(([p, a]) => `    [${L(p)}] = ${L(a)},`),
@@ -272,6 +285,7 @@ const lua = [
     + (m.names.size > 1 ? `, names = { ${[...m.names].filter((n) => n !== m.id).map(L).join(', ')} }` : '')
     + (m.pickup ? `, pickup = ${L(m.pickup)}` : '')
     + (m.nier ? ', nier = true' : '')
+    + (m.reward && !m.records.length ? ', reward = true' : '')
     + `, items = { ${luaItems(m)} } },`),
   '  },',
   '}',

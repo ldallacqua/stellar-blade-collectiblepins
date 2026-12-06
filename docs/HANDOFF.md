@@ -1,6 +1,6 @@
 # HANDOFF: exactly where work stopped
 
-Last updated: 2026-12-06 (second session, by Claude: step 1 done).
+Last updated: 2026-12-06 (second session, by Claude: steps 1 and 2 done).
 
 Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only mod.
 
@@ -19,8 +19,10 @@ Work happens on branch `feat/all-collectibles`. `main` still has the outfit-only
 - **Done in session 2:**
   1. ✅ Localized names. All 379 keys were read in game (`devcmds/names_collect.lua`), and the
      builder now prints `name keys still needed: 0`.
+  2. ✅ `tracker.lua` generalized: records, states, disabled objects, reward switches, loose
+     pickups. Tested in the game's Lua through the dev channel against the user's save (see
+     step 2 below). **Not deployed yet.** The running game still has the session-1 code.
 - **Not done yet:**
-  2. Generalize `tracker.lua` to the new marker schema.
   3. Wire `collect_db.lua` into `main.lua` in place of `outfit_db.lua`.
   4. Give each category its own color and label in `ui.lua` and `mappins.lua`, and reduce clutter
      on the map.
@@ -48,12 +50,17 @@ and probably fishing spots, which are unclear but treated as excluded.
   folder; do not look for it.
 - The game is running in Xion, still with the session-1 code (outfit-only, hot-loaded
   `mappins.lua`).
-- Session 2 left `out/name_keys.tsv` and `out/names_collect.tsv` in the mod's `out/` folder.
-  `sync-raw.ps1` copies the second one into `data/raw/`.
+- Session 2 left these files in the mod's `out/` folder:
+  - `name_keys.tsv` and `names_collect.tsv`. `sync-raw.ps1` copies the second one into
+    `data/raw/`.
+  - `out/test/`: copies of the modules and `test_state.txt` (the user's progress) for
+    `devcmds/test_tracker.lua`. Delete `out/test/` when it is no longer needed.
 - **Dev mode is ON.** `Mods/OutfitPins/out/dev.txt` exists. Leave it on while developing. Turn it
   off at the end by deleting `dev.txt` and tell the user.
-- Deployed `scripts/` match the repo's `OutfitPins/scripts/`, except `collect_db.lua`, which is new
-  and not deployed or loaded.
+- Deployed `scripts/` are the session-1 versions. Not deployed yet:
+  - `collect_db.lua`;
+  - the new `tracker.lua`;
+  - the `main.lua` save-timing change.
 - The mod's `out/` folder in the game directory also holds every raw dump. Copy them into
   `data/raw/` with `tools/sync-raw.ps1` before running the builders. This includes the new
   `tbl_AlbumTable.tsv`, `tbl_AchievementTable.tsv` and the matching `rows_*.txt`.
@@ -82,7 +89,39 @@ to re-run it are in `docs/DATA-PIPELINE.md` §3. The original plan follows for r
 4. `tools/sync-raw.ps1`, then `node tools/build-collect-db.js` again. The "name keys still needed"
    count should drop to ~0.
 
-### Step 2: generalize `tracker.lua`
+### Step 2: generalize `tracker.lua` ✅ DONE (2026-12-06)
+
+What was done, beyond the plan below:
+- The rules are at the top of `tracker.lua` and in `docs/ARCHITECTURE.md`.
+  `tools/analysis/donecheck.js` is the same logic in Node. Keep them in sync.
+- **Builder fixes**, found by checking against the user's save:
+  - NieR cans start `On`, so `On` no longer counts as picked; only `GetCan` does. Before the
+    fix, every NieR can would have vanished.
+  - New flag `reward = true` for reward switches, which grant items for an action elsewhere:
+    Christmas target drones, epilogue NPCs, quest drones. They count as unavailable while `Off`,
+    as in the outfit-only mod. Without the flag, 4 late-game NPC gear rewards and 4 Christmas
+    outfits would show as available in Xion.
+  - Rich-text markup is stripped from names.
+- **`EnvActivate`** is read as a number; 2 = Disable (`devcmds/probe_enum.lua`).
+  - Disable on a marker that is not done → unavailable. These are quest-gated objects.
+  - Opened boxes are Disable too, but done is checked first.
+  - A live state change clears it.
+- **Save timing:** until a full save has been read since the Lobby, each save/load context that
+  ends re-arms the read. The 3 s idle wait is unchanged. Context transitions are logged. See
+  ENGINE notes §7. The SaveObjectManager idea was probed and does not work.
+- **Verification**, done without touching the running mod:
+  - `tools/debug/savestate.js` turned a copy of the save into a state file;
+  - `devcmds/test_tracker.lua` ran the new `tracker.lua` + `collect_db.lua` in the game's
+    Lua: the files compile and 10/10 live-rule checks pass;
+  - its per world+category counts are identical to `donecheck.js` (81 rows).
+- With the save from the moment the user arrived in Xion, the mod would show in Xion:
+  - available: 22 documents, 4 cans, 2 gear, 2 outfits, 9 boxes, 3 chests;
+  - unavailable: 25, quest/event/NPC-gated;
+  - done: 2 outfit boxes.
+- `main.lua` still loads `outfit_db.lua`. The new tracker also accepts the old schema: items
+  without `unique` count as unique, and markers without `init` are blocked when `Off`.
+
+The original plan follows for reference.
 
 The new marker schema, from `collect_db.lua`:
 
@@ -230,18 +269,27 @@ sticks, 8 outfits, 6 gear, plus boxes and chests.
   setting `OutfitPins : 0` in `mods.txt` and comparing. Not done yet.
 - Whether plain supply boxes and chests should show by default. They are the bulk: 233
   boxes/chests vs 463 real collectibles.
-- Seen in `UE4SS.log` during session 2, with the old code. Neither crashed the game; check both
-  in steps 2 and 4:
+- Seen in `UE4SS.log` during session 2, with the old code. Neither crashed the game:
   - **Save read missed the full save.** Entering Xion from the lobby, the read happened about
     22 s after entering (`01:06:29` → `01:06:51` UTC). It found only a stub:
-    `env=18 ... (sem save completo)`. The plan is about 12 s. Find out why it ran late, maybe
-    the tick-queued `pendingJob`. Until then, achievements from the save would be missing on
-    that load. Step 2 depends on the save for records, so this matters more now.
+    `env=18 ... (sem save completo)`.
+    - Cause: the game saves on arrival; the save file's time matches. The context stayed busy
+      until about 19 s, and the 3 s idle wait pushed the read past the point where the full
+      save is gone.
+    - Mitigated in step 2: each later save re-arms the read until one full read succeeds, and
+      the context timings are now logged.
+    - **In step 5, check the log lines `save: jogo carregando/gravando`, `save: jogo livre` and
+      `save em memória (N s no mapa)`.**
+    - If reads keep missing, consider parsing the save file (ENGINE notes §7). Do not shorten
+      the idle wait without evidence: reading during a load/save crashed the game.
   - **`mappins.lua:51` error.** `Tried calling a member function but the UObject instance is
     nullptr`, in `build` → `AddChildToOverlay`, from the map tick. `pcall` caught it. The
     overlay or container probably went away while the map was closing. Guard it with
     `IsValid()` before building.
 - Fishing spots: probably not wanted, since the game map shows them. Confirm.
+- Reward switches, e.g. the Christmas target-drone outfits in Xion, are hidden while `Off`
+  (counted as unavailable). If the user wants to know they exist, show them in a different
+  style instead of hiding them. Ask.
 - Known gaps:
   - Records unlocked by items with no fixed place (tumbler drops, quest rewards, Xion NPCs) are
     intentionally not mapped.

@@ -17,10 +17,16 @@ main.lua ── dofile ──► outfit_db.lua (→ collect_db.lua)   markers pe
 - **PlayerController:** cached. It comes from `RegisterInitGameStatePostHook` +
   `GameplayStatics:GetPlayerController(gs, 0)`. `FindFirstOf` is a fallback at most every 60 s.
 - **Save read timing** (see ENGINE notes §7):
-  - `SCAN_AFTER = 9` s after entering a world, plus 3 s with no load/save context.
+  - `SCAN_AFTER = 9` s after entering a world, plus `IDLE_BEFORE_READ = 3` s with no load/save
+    context.
   - Then `FindAllOf("SBSaveGame")` → `tracker.scanList`.
-  - Queued into the safe tick via `shared.pendingJob` when a tick hook exists.
+  - Queued into the safe tick via `shared.pendingJob` when a tick hook exists. `readSaves`
+    checks the contexts again before reading.
   - Armed once per load; re-armed after passing through the Lobby.
+  - Until a full save has been read since the Lobby, each save/load context that ends re-arms
+    the read.
+  - Context transitions are logged: `save: jogo carregando/gravando (N s no mapa)` and
+    `save: jogo livre (N s no mapa, ocupado por M s)`.
 - Starting 3 s after entering a world, every second: `ui.attach(p)` and `mappins.attach(p)`. These
   register the tick hooks once.
 - Keys:
@@ -35,24 +41,49 @@ main.lua ── dofile ──► outfit_db.lua (→ collect_db.lua)   markers pe
 
 ## tracker.lua
 
-- State:
+The rules are documented at the top of the file. `tools/analysis/donecheck.js` implements the same
+rules in Node for offline checks; keep the two in sync.
+
+- State, keyed by marker id:
   - `obtained[itemAlias]`;
-  - `opened[envId]`;
-  - `envState[envId]`;
+  - `achDone[achievement]`, only achievements some marker uses;
+  - `opened[id]`;
+  - `envState[id]`;
+  - `disabled[id]`, from the save's `EnvActivate == 2` (Disable);
   - marker positions from the save (`fromSave`).
+- Indexes:
+  - `byName`: every name of an object (`m.id` plus `m.names`) → markers;
+  - `wantAch`: achievement → markers;
+  - `pickupBy`: loose-pickup item → markers.
 - **Save scan** (`scanList` → `scanOne`):
-  - achievements `Acquire_Item_*` → items;
+  - achievements: `Acquire_Item_*` → items, unless `bCompleted == false`;
+    `Ach_Album_Unlock_*` with `bCompleted` → `achDone`;
   - inventory items;
-  - `DataMap_SBEnv` entries for marker envs: state, `bDropedReward` → opened, and
-    `ActorLocation` → position (unless state `Off`).
+  - `DataMap_SBEnv` entries of marker objects:
+    - state;
+    - `bDropedReward` → opened;
+    - `EnvActivate` (enum byte; 2 = Disable) → disabled;
+    - `ActorLocation` → position, unless the state is `Off`.
 - **Live hooks:**
-  - `ServerRequest_ItemBucketItemAdd` → `markItem`;
-  - `ServerRequest_ZoneEnvChangeState` → `setEnvState`, plus opened if the tag contains
-    open/complete.
-- **Persistence:** `out/collected.txt` lines `I <item>`, `E <env>`, `S <env> <state>`,
-  `P <env> x y z`. Written every 5 s if dirty, and after scans. Loaded at start.
-- `isDone(m)`: opened, or all items (or their equip alias) owned.
-- `isOff(m)`: `envState == "Off"`.
+  - `ServerRequest_ItemBucketItemAdd` → `markItem`. If the item is a loose pickup within 15 m of
+    the player, that marker is opened too.
+  - `ServerRequest_ZoneEnvChangeState` → `envChanged`:
+    - sets the state and clears `disabled`;
+    - entering one of `m.states`, or a state containing open/complete, opens the marker and
+      completes its record achievements.
+- **Persistence:** `out/collected.txt`. Line types: `I <item>`, `A <achievement>`, `E <env>`,
+  `S <env> <state>`, `D <env>`, `P <env> x y z`. The file is written every 5 s if dirty, and after
+  scans. It is loaded at start. Old files (I/E/S/P only) still load.
+- `isDone(m)` is true if any of these holds:
+  1. all of the marker's records are read;
+  2. the marker is opened;
+  3. its state is in `m.states`;
+  4. it has at least one unique item and all of them (or their equip alias) are owned.
+- `isBlocked(m)` (alias `isOff`) is true if either holds:
+  - the marker is disabled;
+  - its state is `Off` and (`m.init ~= "Off"` or `m.reward`).
+- `init(opts)`: index and load, with no hooks. The dev test uses it with `opts.file`.
+  `install(opts)` = `init` + hooks + the persist loop.
 - `contextSaves()`: the cheap check of the PC's load/save context pointers.
 
 ## ui.lua (compass)

@@ -94,12 +94,35 @@ Observed in the user's real save (`tools/debug/savescan.js` + `tools/analysis/st
 | Angel remains (body/beta core) | `Off` | `On` |
 | `Env_RecordsObject` (documents) | `Off` | **stays `Off`**: use the record achievement |
 | `Env_Can`, `Env_Can_Item`, Fake_Can | `Off` | no reliable change seen; use the can item / achievement |
-| `Env_Can_Nier` | `Off` | states `On` / `GetCan` |
+| `Env_Can_Nier` | **`On`** (table `InitStateTag`) | `GetCan`, which drops the reward. `On` is the untouched state. Not seen in a real save yet: the user has not reached the Wasteland. |
+| `Env_EnvState_2Phase` / `_3Phase` reward switches | `Off` | `On` / `A` / `B`, the reward tag (see below) |
 
 - The **transient state `CallPuzzle`** is entered while reading a record. The record achievement
   fires on it.
 - A state of `Off` on an object whose initial state is not `Off` means "not available now" (event
-  disabled, not reached yet). Examples: Xion `Xion_10_EnvS_231..234` boxes, stored underground.
+  disabled, not reached yet).
+- **Reward switches** (`Env_EnvState_2Phase/3Phase` without records) are not pickups. They grant
+  items when something happens elsewhere. The builder marks them `reward = true`, and the
+  tracker counts them as unavailable while they are `Off`. Examples, from the Korean
+  `Description`:
+  - Xion `Xion_10_EnvS_231..234`: Christmas target drone 1–4 rewards;
+  - Xion `Xion_10_EnvS_080/121..123`: epilogue NPC rewards ("after phase 5");
+  - `WLB_30_EnvS_042/043`: sub-quest 039 drone rewards;
+  - `DED30_EnvS_002`: request 015 drop pod.
+- **`EnvActivate`** (`ESBObjectState`: None 0, Enable 1, Disable 2) works together with
+  `ZoneEnvSpawnTable.InitActivate`:
+  - Objects that a quest or request turns on start Disabled. Examples, from the Korean
+    `Description`:
+    - Xion memory sticks `[SQ21] 방주 미션6 시체`;
+    - `[의뢰008]` request terminals;
+    - `[SQ39]` records.
+  - Opened boxes also become Disabled, e.g. Xion `Xion_10_EnvS_143`, `Open` + Disable. So Disable
+    alone does not mean "unavailable". The tracker checks done first, then treats Disable on a
+    marker that is not done as unavailable.
+- The user's save on 2026-12-06, arriving in Xion, counted with `tools/debug/savestate.js`:
+  - 372 achievements, 345 completed, 69 of them `Ach_Album_Unlock_*`;
+  - no `Acquire_Item_*` entry with `bCompleted == false`;
+  - 720 env entries: EnvActivate Enable 468 / Disable 251 / None 1.
 
 ## Rewards: `RewardGroupTable`
 

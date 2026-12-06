@@ -82,6 +82,10 @@ rate limit.
   `map:ForEach(function(k, v) v:get() ... end)`.
 - FText to string: `:ToString()`. FName from a string: `FName("x")`. Text from a Lua string:
   `KismetTextLibrary:Conv_StringToText(s)`.
+- An enum ByteProperty reads as a **number**. To map numbers to names, use
+  `StaticFindObject("/Script/SB.<EnumName>"):ForEachName(function(name, value) end)`, or
+  `:GetNameByValue(v)`; both work (`devcmds/probe_enum.lua`).
+  - Example: `ESBObjectState` is None 0, Enable 1, Disable 2, the save's `EnvActivate`.
 
 ## 6. Assets and loading
 
@@ -104,6 +108,24 @@ rate limit.
   total). Then one `FindAllOf("SBSaveGame")`.
   - A save with more than 100 env entries is the "full" one. The lobby/menu one is a stub.
   - Travel between maps does not re-read. Live hooks plus `out/collected.txt` cover it.
+  - Since 2026-12-06: until a full save has been read since the Lobby, every load/save context
+    that ends arms another attempt, with the same 3 s idle wait. Context transitions are logged.
+- **The game also saves right after arriving in a world.** Seen on 2026-12-06: the save file's
+  modification time matched the arrival in Xion from the Lobby. The read ran at 22 s and found
+  only the stub, because the context was busy until about 19 s and then the 3 s wait ran out.
+  The new context log will show how long this takes.
+- `GameInstance.SaveObjectManager` (`SBSaveManager`) has `SaveObjectList`
+  (`{SaveSlotName, SaveObjectType, SaveGameObject}`). Probed while idle in a world
+  (`devcmds/probe_savemgr.lua`, 2026-12-06): the list was **empty**. The manager does not keep
+  the save around and offers no way around the timing window.
+- An alternative not tried: parse the save **file** (`%LOCALAPPDATA%\SB\Saved\SaveGames\
+  <SteamID64>\StellarBladeSave00.sav`, ~3.4 MB GVAS) from Lua. It involves no engine objects
+  and no crash risk, and it is updated on every save. Open problems:
+  - finding the `<SteamID64>` folder without listing directories (`io.popen` would flash a
+    console window);
+  - parsing ~3.4 MB without holding the Lua lock for long, since hooks on the game thread wait
+    for it. Use `string.find` with plain search, or split the work across ticks.
+  - `tools/debug/savestate.js` shows what to extract.
 
 ## 8. Widgets: construction recipes that work
 

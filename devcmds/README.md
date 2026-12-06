@@ -12,6 +12,9 @@ Every command runs inside `ExecuteInGameThread`. **Never modify widgets from a c
 | `dump_more.lua` | More tables (quests, gifts, achievement…) | **Has LoadAsset**; never run while loading. Probably the probe that crashed once. |
 | `names.lua`, `names2.lua` | Item names from ItemStringTable, current language + English | Safe |
 | `names_collect.lua` | Names for `data/name_keys.tsv` (records + items) → `out/names_collect.tsv`. Needs `out/name_keys.tsv`. Skips string tables that are not in memory | Safe (in a world) |
+| `probe_savemgr.lua` | Lists `GameInstance.SaveObjectManager.SaveObjectList`. It was empty when idle (2026-12-06) | Safe; aborts during load/save |
+| `probe_enum.lua` | Numeric values of `ESBObjectState` (None 0, Enable 1, Disable 2) | Safe |
+| `test_tracker.lua` | Pure-Lua test of `tracker.lua` + `collect_db.lua` loaded from `out\test\`, with a state file. No hooks, no game objects | Safe |
 | `probe_text.lua` | Text and string-table experiments | Safe |
 | `probe_save.lua` | Reads the in-memory save step by step, logging each step to `out/probe.txt` first | Only in the save window (~9–20 s after entering a world) |
 | `probe_ctx.lua`, `probe_all.lua`, `probe_mgr.lua` | Save-context / manager probes | Mostly safe; `probe_all` uses FindAllOf (~0.4 s) |
